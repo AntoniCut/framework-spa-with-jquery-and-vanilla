@@ -27,9 +27,11 @@
     <!--  ----------  Configuración móvil  ----------  -->
     <meta name="theme-color" content="#c3c4f9">
         
-    <!--  -----  Themes jQuery UI (framework jq-spa-core)  -----  -->
+    <!--  -----  Themes jQuery UI (solo motor jquery)  -----  -->
+    <!--  @engine:jquery:start  -->
     <link rel="preload" href="app/framework/jq-spa-core/libs/jquery/ui/themes/base/jquery-ui.min.css" as="style">
     <link rel="stylesheet" href="app/framework/jq-spa-core/libs/jquery/ui/themes/base/jquery-ui.min.css" id="theme">
+    <!--  @engine:jquery:end  -->
 
     <!--  -----  Styles Globales  -----  -----  -->
     <link rel="preload" href="app/css/globals.css" as="style">
@@ -115,7 +117,8 @@
     </div>
 
 
-    <!--  -----  Import map (antes del entry module; rutas relativas al base href)  -----  -->
+    <!--  -----  Motor jquery: import map + entry (rutas relativas al base href)  -----  -->
+    <!--  @engine:jquery:start  -->
     <script type="importmap">
     {
         "imports": {
@@ -126,8 +129,26 @@
     }
     </script>
 
-    <!--  -----  Script Main  -----  -->
-    <script type="module" src="app/main.js"> </script>
+    <!--  -----  Script Main del motor jquery  -----  -->
+    <script type="module" src="app/engines/jquery/main.js"> </script>
+    <!--  @engine:jquery:end  -->
+
+
+    <!--  -----  Motor vanilla: import map + entry (rutas relativas al base href)  -----  -->
+    <!--  @engine:vanilla:start  -->
+    <script type="importmap">
+    {
+        "imports": {
+            "@antonydev/vanilla-spa-core": "./app/framework/vanilla-spa-core/start.js",
+            "@antonydev/vanilla-spa-core/": "./app/framework/vanilla-spa-core/",
+            "@antonydev/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
+        }
+    }
+    </script>
+
+    <!--  -----  Script Main del motor vanilla  -----  -->
+    <script type="module" src="app/engines/vanilla/main.js"> </script>
+    <!--  @engine:vanilla:end  -->
 
 
 </body>

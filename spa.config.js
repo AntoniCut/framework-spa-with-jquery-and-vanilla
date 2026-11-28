@@ -42,6 +42,9 @@ const jqueryUiWidgets = [
  */
 const spaBuildConfig = {
 
+    //  -----  motor del proyecto: 'jquery' o 'vanilla' (excluyentes)  -----
+    engine: 'vanilla',
+
     dirs: {
         src: 'src',
         app: 'app',
@@ -80,6 +83,8 @@ const spaBuildConfig = {
     framework: {
         jqSpaCore: 'packages/jq-spa-core/src',
         jqSpaCoreApp: 'app/framework/jq-spa-core',
+        vanillaSpaCore: 'packages/vanilla-spa-core/src',
+        vanillaSpaCoreApp: 'app/framework/vanilla-spa-core',
         spaLoadingEffect: 'packages/spa-loading-effect/src',
         spaLoadingEffectApp: 'app/framework/spa-loading-effect',
     },

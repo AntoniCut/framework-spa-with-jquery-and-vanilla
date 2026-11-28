@@ -53,6 +53,9 @@ import { buildPaths } from './build-paths.js';
 //  -----  base pública del sitio, leída de SITE_BASE  -----
 import { base } from '@antonydev/spa-server/site-base.js';
 
+//  -----  filtrado del shell por motor (SPEC 07)  -----
+import { resolveEngineShell } from '@antonydev/spa-server/engine-shell.js';
+
 
 //  -----  tipos de tareas gulp y vinyl  -----
 /// <reference path="../types/gulp-task.d.js" />
@@ -665,9 +668,9 @@ export const createGulpTasks = ({ projectRoot, config }) => {
 
 
     /**
-     * --------------------------
-     * -----  `copyLibs()`  -----
-     * --------------------------
+     * --------------------------------------
+     * -----  `copyFrameworkJqSpaCore()`  -----
+     * --------------------------------------
      * - Copia packages/jq-spa-core/src/ a app/framework/jq-spa-core/ (SPEC 04 paso 4).
      */
     const copyFrameworkJqSpaCore = createCopyTask('copyFrameworkJqSpaCore', {
@@ -676,6 +679,21 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         base: paths.jqSpaCore.root,
         destDir: paths.jqSpaCore.appDir,
         binary: true,
+    });
+
+
+
+    /**
+     * -----------------------------------------
+     * -----  `copyFrameworkVanillaSpaCore()`  -----
+     * -----------------------------------------
+     * - Copia packages/vanilla-spa-core/src/ a app/framework/vanilla-spa-core/ (SPEC 06).
+     */
+    const copyFrameworkVanillaSpaCore = createCopyTask('copyFrameworkVanillaSpaCore', {
+        glob: paths.vanillaSpaCore.publish,
+        checkPath: paths.vanillaSpaCore.root,
+        base: paths.vanillaSpaCore.root,
+        destDir: paths.vanillaSpaCore.appDir,
     });
 
 
@@ -741,12 +759,17 @@ export const createGulpTasks = ({ projectRoot, config }) => {
 
 
     /**
-     * -------------------------
-     * -----  `copySpa()`  -----
-     * -------------------------
-     * - Copia src/spa/ a app/spa/.
+     * ----------------------------
+     * -----  `copyEngine()`  -----
+     * ----------------------------
+     * - Copia src/engines/<engine>/ a app/engines/<engine>/ (SPEC 07).
      */
-    const copySpa = createCopyTask('copySpa', { glob: paths.src.spa, checkPath: paths.src.spaDir });
+    const copyEngine = createCopyTask('copyEngine', {
+        glob: paths.engine.publish,
+        checkPath: paths.engine.root,
+        base: paths.engine.root,
+        destDir: paths.engine.appDir,
+    });
 
 
 
@@ -757,20 +780,6 @@ export const createGulpTasks = ({ projectRoot, config }) => {
      * - Copia src/services/ a app/services/.
      */
     const copyServices = createCopyTask('copyServices', { glob: paths.src.services, checkPath: paths.src.servicesDir });
-
-
-
-    /**
-     * --------------------------
-     * -----  `copyMain()`  -----
-     * --------------------------
-     * - Copia src/main.js a app/main.js.
-     */
-    const copyMain = createCopyTask('copyMain', {
-        glob: paths.src.main,
-        checkPath: paths.src.main,
-        isFile: true,
-    });
 
 
 
@@ -827,6 +836,18 @@ export const createGulpTasks = ({ projectRoot, config }) => {
      * - Copia los módulos de vendor que se importan en el navegador.
      */
     const copyVendorModules = parallel(copyVendorJQuery, copyVendorJQueryUI);
+
+
+
+    /**
+     * --------------------------------
+     * -----  `copyEngineFramework()`  -----
+     * --------------------------------
+     * - Copia solo el runtime del motor elegido en spa.config.js (SPEC 07).
+     */
+    const copyEngineFramework = paths.engine.name === 'jquery'
+        ? parallel(copyFrameworkJqSpaCore, copyVendorModules)
+        : copyFrameworkVanillaSpaCore;
 
 
 
@@ -1001,19 +1022,17 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         copyAssets,
         copyConfig,
         copyComponents,
+        copyEngine,
         copyFonts,
-        copyFrameworkJqSpaCore,
+        copyEngineFramework,
         copyFrameworkSpaLoadingEffect,
-        copyVendorModules,
         copyPages,
         copyPagesComponents,
         copyPdfs,
         copyPlugins,
         copyRoutes,
-        copySpa,
         copyServices,
         copyScripts,
-        copyMain,
         styles,
     );
 
@@ -1060,25 +1079,33 @@ export const createGulpTasks = ({ projectRoot, config }) => {
      */
     const watchTask = () => {
 
+        /** @type {Array<[string | string[], import('gulp').TaskFunction]>} - `observadores del runtime del motor elegido` */
+        const engineFrameworkWatchers = paths.engine.name === 'jquery'
+            ? [
+                [paths.jqSpaCore.publish, copyFrameworkJqSpaCore],
+                [['package.json', 'pnpm-lock.yaml'], copyVendorModules],
+            ]
+            : [
+                [paths.vanillaSpaCore.publish, copyFrameworkVanillaSpaCore],
+            ];
+
         /** @type {Array<[string | string[], import('gulp').TaskFunction]>} - `glob y tarea de cada observador` */
         const watchers = [
             [paths.src.assets, copyAssets],
             [[paths.packages.spaServerSiteBaseFile, paths.src.config], copyConfig],
             [paths.src.components, copyComponents],
+            [paths.engine.publish, copyEngine],
             [paths.src.fonts, copyFonts],
             [paths.spaLoadingEffect.publish, copyFrameworkSpaLoadingEffect],
-            [paths.jqSpaCore.publish, copyFrameworkJqSpaCore],
-            [['package.json', 'pnpm-lock.yaml'], copyVendorModules],
+            ...engineFrameworkWatchers,
             [paths.src.markdownShiki, copyMarkdownShiki],
             [paths.src.pages, copyPages],
             [paths.src.pagesComponents, copyPagesComponents],
             [paths.src.pdfs, copyPdfs],
             [paths.src.plugins, copyPlugins],
             [paths.src.routes, copyRoutes],
-            [paths.src.spa, copySpa],
             [paths.src.services, copyServices],
             [paths.src.scripts, copyScripts],
-            [paths.src.main, copyMain],
             [paths.src.scssAll, series(styles, generateShiki, copyMarkdownShiki)],
             [paths.src.claseImagesPng, convertImages],
         ];
@@ -1177,17 +1204,49 @@ export const createGulpTasks = ({ projectRoot, config }) => {
 
 
     /**
+     * ----------------------------------
+     * -----  `filterEngineShell()`  -----
+     * ----------------------------------
+     * - Crea un Transform que deja en index.html solo el bloque del motor elegido (SPEC 07).
+     * @return {Transform} - `Stream que filtra los bloques @engine:*`.
+     */
+    const filterEngineShell = () => new Transform({
+
+        /** - `cada chunk es un archivo de vinyl` */
+        objectMode: true,
+
+        /**
+         * @param {import('vinyl').Vinyl} file - Shell de la raíz.
+         * @param {BufferEncoding} _enc - Codificación, sin uso en modo objeto.
+         * @param {import('stream').TransformCallback} cb - Callback para continuar el stream.
+         */
+        transform(file, _enc, cb) {
+
+            //  -----  filtrar el shell cuando hay contenido  -----
+            if (file.isBuffer() && file.contents)
+                //  -----  conservar solo el motor elegido  -----
+                file.contents = Buffer.from(resolveEngineShell(file.contents.toString('utf-8'), paths.engine.name));
+
+            //  -----  pasar el archivo al siguiente paso  -----
+            cb(null, file);
+        },
+    });
+
+
+
+    /**
      * ---------------------------------
      * -----  `minifyRootIndex()`  -----
      * ---------------------------------
-     * - Minifica index.html de la raíz hacia dist/index.html, con la base sustituida.
+     * - Minifica index.html de la raíz hacia dist/index.html, con el motor filtrado y la base sustituida.
      * @return {NodeJS.ReadWriteStream} - `Stream de minificado`.
      */
     const minifyRootIndex = () => {
 
-        //  -----  leer index.html, sustituir la base, minificar y escribir en dist/  -----
+        //  -----  leer index.html, filtrar el motor, sustituir la base, minificar y escribir en dist/  -----
         return src(rootIndexHtml, { allowEmpty: true })
             .pipe(safePipe())
+            .pipe(filterEngineShell())
             .pipe(replaceSiteBase())
             .pipe(htmlmin({ collapseWhitespace: true, removeComments: true }))
             .pipe(validateFiles('minifyRootIndex'))
@@ -1428,8 +1487,8 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         copyAssets,
         copyConfig,
         copyComponents,
+        copyEngine,
         copyFonts,
-        copyFrameworkJqSpaCore,
         copyFrameworkSpaLoadingEffect,
         copyMarkdownShiki,
         copyPages,
@@ -1437,12 +1496,11 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         copyPdfs,
         copyPlugins,
         copyRoutes,
-        copySpa,
         copyServices,
-        copyMain,
         copyScripts,
-        copyVendorJQuery,
-        copyVendorJQueryUI,
+        ...(paths.engine.name === 'jquery'
+            ? { copyFrameworkJqSpaCore, copyVendorJQuery, copyVendorJQueryUI }
+            : { copyFrameworkVanillaSpaCore }),
         css,
         cssPages,
         styles,

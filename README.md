@@ -152,9 +152,20 @@ Ese prefijo se escribe una sola vez, en `.env`, como `SITE_BASE`. En Node lo res
 
 ---
 
-## Uso del plugin
+## Motores y arranque
 
-El **motor** (jQuery, loaders, plugin SPA v5 y bootstrap) vive en `@antonydev/jq-spa-core` (`packages/jq-spa-core/`). Gulp lo publica en `app/framework/jq-spa-core/`. El **loader** inicial vive en `@antonydev/spa-loading-effect` (`packages/spa-loading-effect/`) y se publica en `app/framework/spa-loading-effect/`. `index.html` declara un **import map** antes de `app/main.js`:
+El proyecto elige un motor en `spa.config.js` → `engine: 'jquery' | 'vanilla'` (default `'jquery'`). Son excluyentes: `pnpm refresh`/`pnpm build` publican solo el elegido. Cambiar `engine` exige reiniciar `pnpm dev`.
+
+| Motor | Paquete | Entrada | Runtime publicado |
+|---|---|---|---|
+| `jquery` | `@antonydev/jq-spa-core` | `src/engines/jquery/main.js` | `app/framework/jq-spa-core/` + `app/engines/jquery/` |
+| `vanilla` | `@antonydev/vanilla-spa-core` | `src/engines/vanilla/main.js` | `app/framework/vanilla-spa-core/` + `app/engines/vanilla/` |
+
+El **loader** inicial (`@antonydev/spa-loading-effect`) es común y se publica en `app/framework/spa-loading-effect/`.
+
+`index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: el dev server y `minifyRootIndex` dejan solo los bloques del motor elegido con `resolveEngineShell` (`packages/spa-server/src/engine-shell.js`).
+
+Bloque jQuery:
 
 ```html
 <script type="importmap">
@@ -166,14 +177,32 @@ El **motor** (jQuery, loaders, plugin SPA v5 y bootstrap) vive en `@antonydev/jq
     }
 }
 </script>
+
+<script type="module" src="app/engines/jquery/main.js"></script>
 ```
 
-`src/main.js` aplica el loader, reexporta `base` y delega en `start()`:
+Bloque vanilla:
+
+```html
+<script type="importmap">
+{
+    "imports": {
+        "@antonydev/vanilla-spa-core": "./app/framework/vanilla-spa-core/start.js",
+        "@antonydev/vanilla-spa-core/": "./app/framework/vanilla-spa-core/",
+        "@antonydev/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
+    }
+}
+</script>
+
+<script type="module" src="app/engines/vanilla/main.js"></script>
+```
+
+`src/engines/jquery/main.js` aplica el loader, reexporta `base` y delega en `start()`:
 
 ```javascript
 import { effectLoadingPage } from '@antonydev/spa-loading-effect';
 import { start } from '@antonydev/jq-spa-core';
-import { spa } from './spa/spa.js';
+import { spa } from './spa.js';
 
 effectLoadingPage();
 
@@ -182,7 +211,9 @@ start({ isJQueryModule: true, initSpa: spa });
 
 Con `isJQueryModule: true`, el core carga jQuery ESM, registra el plugin, llama a `spa()` y precarga jQuery UI tras `window` `load`. Con `false`, usa fallback CDN → local.
 
-La configuración del sitio está en `src/spa/spa.js` (exporta `spa()` e importa `loadJQueryUILib` desde el map del core).
+`src/engines/vanilla/main.js` hace lo mismo con `start({ initSpa: spa })`; su `spa()` pasa `routeManifest`, `routeModulesBase` y `base` a `spaLoaderContentHtml()`.
+
+La configuración del sitio está en `src/engines/<engine>/spa.js`. El de jQuery importa `loadJQueryUILib` desde el map del core; el de vanilla no usa jQuery y `libs` de cada ruta se ignora (spec futura).
 
 `defaultSettings` del plugin deja `routeManifest` vacío, `draggable` en `false` y `libLoader` en `null`. `$.extend` las sustituye por las opciones del proyecto.
 
@@ -243,10 +274,9 @@ Array con `fileName`, `fileExtension`, `urlInput`, `urlOutput` y `target` (`[dat
 ```
 framework-spa-with-jquery-and-vanilla-js-ts/
 │
-├── index.html                        # Shell: <base>, import map, #layout y app/main.js
+├── index.html                        # Shell: <base>, bloques @engine:* y #layout
 ├── src/                              # Código fuente (origen de verdad)
-│   ├── main.js                       # effectLoadingPage + start() del core
-│   ├── spa/spa.js                    # Opciones del plugin para este proyecto
+│   ├── engines/                      # Plantilla del motor elegido: <engine>/main.js + <engine>/spa.js
 │   ├── plugins/
 │   │   └── actions-navbars-with-jquery-jquery-ui/  # ejemplo; no lo usa main.js
 │   ├── routes/                       # paths.js, manifiesto y un módulo por ruta
@@ -269,6 +299,7 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── packages/spa-server/              # @antonydev/spa-server: dev, preview y SITE_BASE
 ├── packages/spa-build/               # @antonydev/spa-build: Gulp, Shiki, types/
 ├── packages/jq-spa-core/             # @antonydev/jq-spa-core → app/framework/jq-spa-core/, types/
+├── packages/vanilla-spa-core/        # @antonydev/vanilla-spa-core → app/framework/vanilla-spa-core/, types/
 ├── packages/spa-loading-effect/      # @antonydev/spa-loading-effect → app/framework/, types/
 ├── spa.config.js                     # Carpetas, framework.* y vendors (plantilla: .example)
 └── gulpfile.js                       # Registro fino: dotenv + spa.config + @antonydev/spa-build
@@ -285,7 +316,7 @@ El motor está en **`@antonydev/spa-build`** (`packages/spa-build/`). El proyect
 3. **`pnpm build`** — Limpia `dist/`, regenera `app/` y minifica HTML, CSS y JS hacia `dist/`.
 4. **`pnpm preview`** — Sirve `dist/` con fallback SPA.
 
-`copyFrameworkJqSpaCore` publica el árbol de `packages/jq-spa-core/src/` en `app/framework/jq-spa-core/`. El módulo ESM de jQuery y los widgets UI de `node_modules` se copian dentro de ese árbol (`spa.config.js` → `framework` y `vendor`). No se editan a mano en `app/`.
+`copyEngine` publica `src/engines/<engine>/` en `app/engines/<engine>/`. `copyFrameworkJqSpaCore` + `copyVendorModules` publican el árbol jQuery en `app/framework/jq-spa-core/`; `copyFrameworkVanillaSpaCore` publica el vanilla en `app/framework/vanilla-spa-core/`. Solo corre la rama del `engine` elegido. El módulo ESM de jQuery y los widgets UI de `node_modules` se copian dentro del árbol jQuery (`spa.config.js` → `framework` y `vendor`). No se editan a mano en `app/`.
 
 ---
 

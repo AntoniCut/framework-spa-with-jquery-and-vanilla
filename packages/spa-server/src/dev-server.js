@@ -29,6 +29,9 @@ import { pathToFileURL } from 'node:url';
 //  -----  base pública del sitio, leída de SITE_BASE  -----
 import { base } from './site-base.js';
 
+//  -----  validación y filtrado del shell por motor (SPEC 07)  -----
+import { normalizeEngine, resolveEngineShell } from './engine-shell.js';
+
 //  -----  primer puerto libre a partir del de partida  -----
 import { findAvailablePort } from './find-available-port.js';
 
@@ -119,10 +122,37 @@ app.disable('x-powered-by');
 
 
 /**
+ * --------------------------------------------
+ * -----  `loadProjectEngine(projectRoot)`  -----
+ * --------------------------------------------
+ * - Lee spa.config.js y valida el motor elegido (default jQuery).
+ * @param {string} projectRoot - Raíz del proyecto consumidor.
+ * @return {Promise<'jquery' | 'vanilla'>} - `Motor válido`.
+ */
+const loadProjectEngine = async (projectRoot) => {
+
+    /** - `url del config del proyecto` */
+    const configModuleUrl = pathToFileURL(path.join(projectRoot, 'spa.config.js')).href;
+
+    /** - `módulo del config del proyecto` */
+    const configModule = await import(configModuleUrl);
+
+    //  -----  devolver el motor validado  -----
+    return normalizeEngine(configModule.default?.engine);
+};
+
+
+
+/** - `motor elegido en spa.config.js; cambiarlo exige reiniciar pnpm dev` */
+const PROJECT_ENGINE = await loadProjectEngine(PROJECT_ROOT);
+
+
+
+/**
  * ---------------------------------
  * -----  `sendSpaEntry(res)`  -----
  * ---------------------------------
- * - Responde con index.html sustituyendo el marcador %SITE_BASE% por la base del .env.
+ * - Responde con index.html filtrado por motor y con %SITE_BASE% resuelto.
  * @param {import('express').Response} res - Respuesta de Express.
  * @return {void}
  */
@@ -131,8 +161,11 @@ const sendSpaEntry = (res) => {
     /** - `contenido de index.html con el marcador sin resolver` */
     const template = fs.readFileSync(SPA_ENTRY_FILE, 'utf-8');
 
+    /** - `contenido con solo el motor elegido` */
+    const engineTemplate = resolveEngineShell(template, PROJECT_ENGINE);
+
     /** - `contenido de index.html con la base real` */
-    const html = template.replaceAll('%SITE_BASE%', base);
+    const html = engineTemplate.replaceAll('%SITE_BASE%', base);
 
     //  -----  responder con el html ya resuelto  -----
     res.type('html').send(html);
@@ -153,6 +186,16 @@ const redirectRootToBase = (req, res, next) => {
 
     //  -----  con SITE_BASE vacío, / ya es la entrada: no redirigir a sí misma  -----
     if (DEV_ROUTE_BASE === '') {
+
+        //  -----  servir la entrada filtrada si piden index.html  -----
+        if (req.path === '/index.html') {
+
+            //  -----  responder con el shell del motor elegido  -----
+            sendSpaEntry(res);
+
+            //  -----  fin de la rama index.html  -----
+            return;
+        }
 
         //  -----  pasar al static y al fallback de la SPA  -----
         next();

@@ -22,6 +22,19 @@
 
 
 /**
+ * ------------------------------------
+ * -----  `SpaBuildPathsEngine`  -----
+ * ------------------------------------
+ * @typedef {Object} SpaBuildPathsEngine - Plantilla del motor elegido.
+ * @property {'jquery' | 'vanilla'} name - Motor publicado.
+ * @property {string} root - Carpeta de la plantilla en src/engines.
+ * @property {string} appDir - Destino en app/engines.
+ * @property {string} publish - Glob de publicación del motor.
+ */
+
+
+
+/**
  * -------------------------------------
  * -----  `SpaBuildPathsPackages`  -----
  * -------------------------------------
@@ -60,14 +73,11 @@
  * @property {string} plugins - Glob de plugins.
  * @property {string} routesDir - Módulos de ruta.
  * @property {string} routes - Glob de routes.
- * @property {string} spaDir - Config SPA del sitio.
- * @property {string} spa - Glob de spa.
  * @property {string} servicesDir - Servicios PHP/JSON.
  * @property {string} services - Glob de services.
  * @property {string} scriptsDir - Scripts por página.
  * @property {string} scripts - Glob de scripts.
  * @property {string} scriptsNoMap - Exclusión de source maps en scripts.
- * @property {string} main - Entrada principal del navegador.
  * @property {string} scssGlobals - SCSS global.
  * @property {string} scssPagesDir - SCSS por página.
  * @property {string} scssPages - Glob de scss/pages.
@@ -107,6 +117,18 @@
 
 
 /**
+ * -------------------------------------------
+ * -----  `SpaBuildPathsVanillaSpaCore`  -----
+ * -------------------------------------------
+ * @typedef {Object} SpaBuildPathsVanillaSpaCore - Rutas del motor vanilla.
+ * @property {string} root - Fuente publicable en packages/.
+ * @property {string} appDir - Destino bajo app/framework.
+ * @property {string} publish - Glob de publicación del motor.
+ */
+
+
+
+/**
  * ---------------------------------
  * -----  `SpaBuildPathsApp`  -----
  * ---------------------------------
@@ -128,11 +150,13 @@
  * @property {string} srcRoot - Prefijo dirs.src.
  * @property {string} appRoot - Prefijo dirs.app.
  * @property {string} distRoot - Prefijo dirs.dist.
+ * @property {SpaBuildPathsEngine} engine - Plantilla del motor elegido.
  * @property {SpaBuildPathsVendor} vendor - Vendors desde node_modules.
  * @property {SpaBuildPathsPackages} packages - Rutas de spa-server.
  * @property {SpaBuildPathsSrc} src - Origen bajo src/.
  * @property {SpaBuildPathsJqSpaCore} jqSpaCore - Framework jq-spa-core.
  * @property {SpaBuildPathsSpaLoadingEffect} spaLoadingEffect - Loader inicial.
+ * @property {SpaBuildPathsVanillaSpaCore} vanillaSpaCore - Motor vanilla.
  * @property {SpaBuildPathsApp} app - Salida de desarrollo para minificar.
  */
 

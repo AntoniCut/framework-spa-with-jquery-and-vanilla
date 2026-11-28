@@ -40,7 +40,7 @@ El día que se publiquen en npm solo cambia esa versión.
 | `src/plugins/` (p. ej. actions-navbars) | Desarrollador | Plugins de terceros; el core SPA vive en el paquete del motor elegido |
 | `spa.config.js` | Desarrollador | Carpetas extra para Gulp y opciones de Shiki |
 | `.env` | Desarrollador | Puertos y `SITE_BASE`. No se mueven a `spa.config.js` |
-| `index.html` | Desarrollador | Shell con `<base href>` y el import map |
+| `index.html` | Desarrollador | Shell con `<base href>` y bloques `@engine:*` (un import map por motor) |
 | `api/`, `docker/`, `docker-compose.yml`, `infra/` | Desarrollador | Demos del curso y configuración del sitio. No se empaquetan |
 | `types/` | Mixto | Los tipos de cada paquete viajan con él. Los del proyecto se quedan |
 
@@ -50,7 +50,7 @@ El navegador no resuelve `node_modules` y el proyecto no usa bundler.
 
 1. El proyecto elige `engine: 'jquery' | 'vanilla'` en `spa.config.js`.
 2. `@antonydev/spa-build` copia los archivos de navegador del **motor elegido** a `app/framework/<paquete>/` y su entrada a `app/engines/<engine>/`.
-3. `index.html` declara un import map antes de cualquier `<script type="module">`; los bloques `@engine:*` dejan solo el motor elegido.
+3. `index.html` declara un import map por motor dentro de su bloque `@engine:*`; dev/build dejan solo el motor elegido.
 4. El código del desarrollador importa por nombre: `import { start } from '@antonydev/jq-spa-core'` o `from '@antonydev/vanilla-spa-core'`.
 
 Las URLs del import map son relativas al `<base href>`, así que siguen la regla de `SITE_BASE` sin hardcodear el prefijo.
