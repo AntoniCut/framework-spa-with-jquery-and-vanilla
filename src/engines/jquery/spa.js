@@ -1,12 +1,12 @@
 /*
-    *  ------------------------------------------  *
-    *  -----  /spa.js  --  /src/spa/spa.js  -----  *
-    *  ------------------------------------------  *
+    *  ----------------------------------------------------  *
+    *  -----  spa.js  --  /src/engines/jquery/spa.js  -----  *
+    *  ----------------------------------------------------  *
 */
 
 
-import { base } from '../routes/paths.js';
-import { routeManifest } from '../routes/route-manifest.js';
+import { base } from '../../routes/paths.js';
+import { routeManifest } from '../../routes/route-manifest.js';
 import { loadJQueryUILib } from '@antonydev/jq-spa-core/libs/jquery-module/loader/load-jquery-ui-by-import.js';
 
 

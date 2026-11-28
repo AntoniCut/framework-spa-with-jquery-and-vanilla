@@ -58,6 +58,9 @@ const jqueryUiWidgets = [
  */
 const spaBuildConfig = {
 
+    //  -----  motor del proyecto: 'jquery' o 'vanilla' (excluyentes; requiere reiniciar pnpm dev)  -----
+    engine: 'jquery',
+
     //  -----  dirs: orígenes y carpetas de salida del pipeline  -----
     dirs: {
         src: 'src',
@@ -99,10 +102,12 @@ const spaBuildConfig = {
         jqueryUiWidgets,
     },
 
-    //  -----  framework: jq-spa-core (libs jquery y plugin SPA) hasta app/framework en paso 4  -----
+    //  -----  framework: cores del navegador; solo se publica el del engine elegido  -----
     framework: {
         jqSpaCore: 'packages/jq-spa-core/src',
         jqSpaCoreApp: 'app/framework/jq-spa-core',
+        vanillaSpaCore: 'packages/vanilla-spa-core/src',
+        vanillaSpaCoreApp: 'app/framework/vanilla-spa-core',
         spaLoadingEffect: 'packages/spa-loading-effect/src',
         spaLoadingEffectApp: 'app/framework/spa-loading-effect',
     },

@@ -10,8 +10,8 @@ Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (
 
 | Carpeta | Trato |
 |---|---|
-| `src/` | Origen de verdad. Aquí va el código nuevo |
-| `index.html`, `gulpfile.js`, `spa.config.js`, `packages/spa-server/`, `packages/spa-build/`, `packages/jq-spa-core/`, `api/`, `infra/`, `types/` | Se editan cuando el cambio lo pide |
+| `src/` | Origen de verdad. Aquí va el código nuevo; las plantillas de motor viven en `src/engines/<engine>/` |
+| `index.html`, `gulpfile.js`, `spa.config.js`, `packages/spa-server/`, `packages/spa-build/`, `packages/jq-spa-core/`, `packages/vanilla-spa-core/`, `packages/spa-loading-effect/`, `api/`, `infra/`, `types/` | Se editan cuando el cambio lo pide |
 | `app/` | Salida de Gulp. No se edita a mano |
 | `dist/` | Build de producción. No se edita a mano |
 | `src/markdown-shiki/` | HTML generado por `pnpm code-highlight`. Se regenera, no se reescribe |
@@ -19,6 +19,8 @@ Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (
 | `prompts/` | Notas locales. No forman parte del producto |
 
 Tras tocar `src/`, el navegador lee `app/`. Hay que correr `pnpm refresh` o tener `pnpm dev` en marcha para ver el cambio.
+
+El **motor** se elige en `spa.config.js` → `engine: 'jquery' | 'vanilla'` (default `'jquery'`). Los dos son excluyentes: dev/build publican solo el elegido. Cambiar `engine` exige reiniciar `pnpm dev` para que Gulp y el servidor recarguen la configuración.
 
 ## URL base
 
@@ -31,7 +33,7 @@ El prefijo público vive en `.env` como `SITE_BASE` (plantilla en `.env.example`
 - Sass usa `$base: site-base();`. `@antonydev/spa-build` registra esa función con el valor del `.env`.
 - `.htaccess` también lleva `%SITE_BASE%`. `htaccessToDist` escribe el valor real en `dist/.htaccess`.
 
-`src/routes/paths.js` reexporta `base`. `routeModulesBase` en `src/spa/spa.js` apunta a `${base}/app/routes` porque el navegador importa los módulos ya copiados.
+`src/routes/paths.js` reexporta `base`. `routeModulesBase` en `src/engines/jquery/spa.js` y `src/engines/vanilla/spa.js` apunta a `${base}/app/routes` porque el navegador importa los módulos ya copiados.
 
 `DEV_SERVER_PORT` y `PREVIEW_SERVER_PORT` son puertos de partida. Si están ocupados, el servidor prueba los 19 siguientes. `pnpm stop:dev` y `pnpm stop:preview` solo matan el proceso cuyo `cwd` es este proyecto.
 
@@ -54,15 +56,19 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 
 ## Plugin y arranque
 
-- El motor del navegador es **`@antonydev/jq-spa-core`** (`packages/jq-spa-core/`). Fuente en workspace; runtime en **`app/framework/jq-spa-core/`** tras `pnpm refresh` (`copyFrameworkJqSpaCore` + vendor jQuery/UI dentro del framework).
+- El **motor** se elige en `spa.config.js` → `engine` (`'jquery' | 'vanilla'`, default `'jquery'`). Son excluyentes: `pnpm refresh`/`pnpm build` copian solo el elegido a `app/engines/<engine>/` y `app/framework/`. Cambiar `engine` exige reiniciar `pnpm dev`.
+- `src/engines/jquery/` usa **`@antonydev/jq-spa-core`** (`packages/jq-spa-core/`). Runtime en **`app/framework/jq-spa-core/`** tras `pnpm refresh` (`copyFrameworkJqSpaCore` + `copyVendorModules` para jQuery y jQuery UI).
+- `src/engines/vanilla/` usa **`@antonydev/vanilla-spa-core`** (`packages/vanilla-spa-core/`). Runtime en **`app/framework/vanilla-spa-core/`** tras `pnpm refresh` (`copyFrameworkVanillaSpaCore`). En vanilla no se copian vendors de jQuery y `libs` se ignora.
 - El loader inicial es **`@antonydev/spa-loading-effect`** (`packages/spa-loading-effect/`). Runtime en **`app/framework/spa-loading-effect/`** tras `pnpm refresh` (`copyFrameworkSpaLoadingEffect`). No existe `src/effects/` ni copia a `app/effects/`.
-- `index.html` lleva **import map** antes de `<script type="module" src="app/main.js">` (`@antonydev/jq-spa-core` → `./app/framework/jq-spa-core/start.js`, subpath `/`, y `@antonydev/spa-loading-effect` → `./app/framework/spa-loading-effect/effect-loading-page.js`; URLs con `./` respecto al `<base>`).
-- `src/main.js` llama primero `effectLoadingPage()` (import map) y después `start({ isJQueryModule, initSpa: spa })`; la lógica de carga jQuery/plugin está en `packages/jq-spa-core/src/start.js`.
-- La configuración del sitio es solo `src/spa/spa.js`. No metas opciones de proyecto dentro del plugin. `loadJQueryUILib` se importa por el import map (`@antonydev/jq-spa-core/libs/...`).
+- `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: `dev-server` (con `packages/spa-server/src/engine-shell.js`) y `minifyRootIndex` dejan solo los bloques del motor elegido; cada motor apunta a `app/engines/jquery/main.js` o `app/engines/vanilla/main.js`.
+- El import map de jQuery resuelve `@antonydev/jq-spa-core` (y `/`); el de vanilla resuelve `@antonydev/vanilla-spa-core` (y `/`); ambos resuelven `@antonydev/spa-loading-effect`. URLs con `./` respecto del `<base>`.
+- `src/engines/jquery/main.js` llama `effectLoadingPage()` y después `start({ isJQueryModule, initSpa: spa })`; la lógica de carga jQuery/plugin está en `packages/jq-spa-core/src/start.js`.
+- `src/engines/vanilla/main.js` llama `effectLoadingPage()` y después `start({ initSpa: spa })`; el motor vanilla está en `packages/vanilla-spa-core/src/start.js`.
+- La configuración del sitio es `src/engines/<engine>/spa.js`. No metas opciones de proyecto dentro del paquete. El de jQuery importa `loadJQueryUILib` por el import map (`@antonydev/jq-spa-core/libs/...`); el de vanilla pasa `routeManifest`, `routeModulesBase` y `base` a `spaLoaderContentHtml()`.
 - `defaultSettings` define los valores por defecto. `$.extend({}, defaultSettings, options)` produce `settings`.
 - Tras inyectar `components`, `actionsNavbar()` (dentro del plugin SPA) abre y cierra el menú principal y el de themes. El HTML y el SCSS están en `src/components/layout/layout-navbar.html` y `src/scss/components/layout/_layout-navbar.scss`. Themes CSS: `app/framework/jq-spa-core/libs/jquery/ui/themes/`.
 - `src/plugins/actions-navbars-with-jquery-jquery-ui/` es una pieza aparte. La SPA v5 no la importa. El comportamiento activo es `actionsNavbar()`.
-- La inyección de vistas usa `jQuery.load()` y `.html()`. Ese es el contrato del plugin. No lo sustituyas por `createElement` ni por un router de terceros.
+- En jQuery la inyección de vistas usa `jQuery.load()` y `.html()`; es el contrato del plugin y no se sustituye. En vanilla el motor usa `fetch`, `DOMParser` y `DocumentFragment`, sin `innerHTML`.
 - Una sola copia del vendor ESM: `app/framework/jq-spa-core/libs/jquery-module/jquery/` (no duplicar en `app/libs/jquery-module/`).
 
 ## Consulta MySQL

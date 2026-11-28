@@ -7,6 +7,15 @@
 
 
 /**
+ * ----------------------------
+ * -----  `SpaBuildEngine`  -----
+ * ----------------------------
+ * @typedef {'jquery' | 'vanilla'} SpaBuildEngine - Motor SPA publicado por el pipeline (excluyentes).
+ */
+
+
+
+/**
  * ---------------------------
  * -----  `SpaBuildDirs`  -----
  * ---------------------------
@@ -84,6 +93,8 @@
  * @typedef {Object} SpaBuildFramework - Fuentes del runtime del navegador en workspace (SPEC 04).
  * @property {string} jqSpaCore - Raíz publicable bajo packages/jq-spa-core/src (libs y plugin SPA).
  * @property {string} [jqSpaCoreApp] - Destino bajo app/ (p. ej. app/framework/jq-spa-core).
+ * @property {string} [vanillaSpaCore] - Raíz publicable del paquete vanilla-spa-core (SPEC 06).
+ * @property {string} [vanillaSpaCoreApp] - Destino bajo app/framework/vanilla-spa-core.
  * @property {string} [spaLoadingEffect] - Raíz publicable del paquete spa-loading-effect (SPEC 05).
  * @property {string} [spaLoadingEffectApp] - Destino bajo app/framework/spa-loading-effect/.
  */
@@ -107,6 +118,7 @@
  * -----  `SpaBuildConfig`  -----
  * -----------------------------
  * @typedef {Object} SpaBuildConfig - Configuración del paquete spa-build leída desde spa.config.js.
+ * @property {SpaBuildEngine} [engine] - Motor publicado: 'jquery' (default) o 'vanilla'.
  * @property {SpaBuildDirs} dirs - Carpetas del pipeline Gulp.
  * @property {SpaBuildShiki} shiki - Generación de bloques resaltados.
  * @property {SpaBuildSiteBase} siteBase - Publicación de site-base.js.

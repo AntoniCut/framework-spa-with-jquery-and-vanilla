@@ -9,6 +9,9 @@
 //  -----  rutas de disco  -----
 import path from 'node:path';
 
+//  -----  validación del motor elegido en spa.config.js  -----
+import { normalizeEngine } from '@antonydev/spa-server/engine-shell.js';
+
 
 
 
@@ -31,6 +34,12 @@ export const buildPaths = (config) => {
     /** - `prefijo de build de producción` */
     const dist = config.dirs.dist;
 
+    /** - `motor elegido en spa.config.js` */
+    const engine = normalizeEngine(config.engine);
+
+    /** - `carpeta de la plantilla del motor elegido` */
+    const engineDir = path.join(src, 'engines', engine);
+
     /** - `carpeta del html generado por shiki` */
     const markdownShikiDir = config.dirs.markdownShiki;
 
@@ -52,6 +61,12 @@ export const buildPaths = (config) => {
     /** - `destino del framework en app/ para el import map` */
     const jqSpaCoreApp = config.framework?.jqSpaCoreApp ?? path.join(app, 'framework', 'jq-spa-core');
 
+    /** - `raíz publicable del motor vanilla (SPEC 06)` */
+    const vanillaSpaCoreRoot = config.framework?.vanillaSpaCore ?? 'packages/vanilla-spa-core/src';
+
+    /** - `destino del motor vanilla en app/framework` */
+    const vanillaSpaCoreApp = config.framework?.vanillaSpaCoreApp ?? path.join(app, 'framework', 'vanilla-spa-core');
+
     /** - `raíz publicable del loading effect (SPEC 05)` */
     const spaLoadingEffectRoot = config.framework?.spaLoadingEffect ?? 'packages/spa-loading-effect/src';
 
@@ -66,6 +81,18 @@ export const buildPaths = (config) => {
         appRoot: app,
 
         distRoot: dist,
+
+        engine: {
+
+            name: engine,
+
+            root: engineDir,
+
+            appDir: path.join(app, 'engines', engine),
+
+            publish: path.posix.join(engineDir, '**/*'),
+
+        },
 
         vendor: {
 
@@ -139,10 +166,6 @@ export const buildPaths = (config) => {
 
             routes: path.posix.join(src, 'routes', '**/*'),
 
-            spaDir: path.join(src, 'spa'),
-
-            spa: path.posix.join(src, 'spa', '**/*'),
-
             servicesDir: path.join(src, 'services'),
 
             services: path.posix.join(src, 'services', '**/*.{php,js,json,sql,html}'),
@@ -152,8 +175,6 @@ export const buildPaths = (config) => {
             scripts: path.posix.join(src, 'scripts', '**/*.js'),
 
             scriptsNoMap: '!' + path.posix.join(src, 'scripts', '**/*.map'),
-
-            main: path.posix.join(src, 'main.js'),
 
             scssGlobals: path.posix.join(src, 'scss', 'globals.scss'),
 
@@ -194,6 +215,16 @@ export const buildPaths = (config) => {
             appDir: spaLoadingEffectApp,
 
             publish: path.posix.join(spaLoadingEffectRoot, '**/*'),
+
+        },
+
+        vanillaSpaCore: {
+
+            root: vanillaSpaCoreRoot,
+
+            appDir: vanillaSpaCoreApp,
+
+            publish: path.posix.join(vanillaSpaCoreRoot, '**/*'),
 
         },
 

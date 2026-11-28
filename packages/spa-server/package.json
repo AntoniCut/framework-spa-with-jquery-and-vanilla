@@ -7,6 +7,7 @@
     "exports": {
         "./package.json": "./package.json",
         "./site-base.js": "./src/site-base.js",
+        "./engine-shell.js": "./src/engine-shell.js",
         "./dev-server.js": "./src/dev-server.js",
         "./preview-server.js": "./src/preview-server.js",
         "./stop-dev-server.js": "./src/stop-dev-server.js",
