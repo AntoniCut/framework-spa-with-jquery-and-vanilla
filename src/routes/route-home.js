@@ -35,9 +35,9 @@ export const routeHome = {
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,
-            "#btnNavbarThemesJQueryUI": btnNavbarThemesJQueryUI,
+            "#btnNavbarThemesJQueryUI": undefined,
             "#layoutNavbar": layoutNavbar,
-            "#layoutNavbarThemesUI": layoutNavbarThemesUI,
+            "#layoutNavbarThemesUI": undefined,
             "#layoutMain": `${pages}/home.html`,
             "#layoutFooter": layoutFooter,
         },
@@ -59,12 +59,12 @@ export const routeHome = {
             { href: `${styles}/pages/home.css` },
         ],
         scripts: [
-            { src: `${scripts}/tooltips.js` },
+            //{ src: `${scripts}/tooltips.js` },
             { src: `${scripts}/pages/home.cjs.js` },
             { src: `${scripts}/pages/home.esm.js`, type: 'module' },
         ],
         libs: [
-            { name: 'tooltip' },
-            { name: 'draggable' },
+            //{ name: 'tooltip' },
+            //{ name: 'draggable' },
         ],
 };
