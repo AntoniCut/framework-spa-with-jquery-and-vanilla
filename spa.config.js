@@ -7,10 +7,11 @@
 
 
 /**
- * ------------------------------------
- * -----  `jqueryUiWidgets = []`  -----
- * ------------------------------------
+ * ----------------------------------
+ * -----  `jqueryUiWidgets []`  -----
+ * ----------------------------------
  * - Módulos de jQuery UI que Gulp copia a app/libs (misma lista que paths.vendor del gulpfile).
+ * @type {string[]}
  */
 const jqueryUiWidgets = [
     'node_modules/jquery-ui/ui/version.js',
@@ -34,9 +35,9 @@ const jqueryUiWidgets = [
 
 
 /**
- * -----------------------------
- * -----  `spaBuildConfig`  -----
- * -----------------------------
+ * -----------------------------------
+ * -----  `spaBuildConfig = {}`  -----
+ * -----------------------------------
  * @type {import('./packages/spa-build/types/spa-build-config.d.js').SpaBuildConfig}
  * - Valores por defecto del prototipo; @antonydev/spa-build los consumirá desde SPEC 03 paso 4.
  */
