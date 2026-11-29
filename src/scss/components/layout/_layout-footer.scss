@@ -25,19 +25,11 @@
 
 .footer__container {
     width: 100vw;
-    padding-bottom: 5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
     z-index: 10;
-
-    /*  -----  background  -----  */
-    background-color: var.$bg-dark;
-    background-image: var.$bg-grid-pattern-footer;
-    background-size: var.$bg-grid-size-32x32;
-    background-repeat: repeat;
-
-    box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.3);
+    background: transparent;
 }
 
 /*
@@ -59,10 +51,11 @@
 .footer__main {
     
     position: relative;
+    isolation: isolate;
     max-width: 120rem;
     width: 100%;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 2rem 2rem 5rem;
 
     display: grid;
     grid-template-columns: 1fr;
@@ -70,9 +63,24 @@
 
     align-items: start;
 
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 100vw;
+        transform: translateX(-50%);
+        background-color: var.$bg-dark;
+        background-image: var.$bg-grid-pattern-footer;
+        background-size: var.$bg-grid-size-32x32;
+        background-repeat: repeat;
+    }
+
     @include mix.tablet {
         grid-template-columns: repeat(2, 1fr);
-        padding: 2rem 5rem;
+        padding: 2rem 5rem 5rem;
     }
 
     @include mix.desktopSM {
