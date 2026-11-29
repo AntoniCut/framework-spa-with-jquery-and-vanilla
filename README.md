@@ -290,6 +290,7 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 │   ├── scripts/                      # JS por página (Gulp lo publica en app/js)
 │   ├── scss/                         # Estilos (globals + páginas)
 │   ├── assets/                       # Imágenes, fuentes y favicons (Gulp lo publica en app/assets)
+│   │   └── img/logos/                # Logos del stack (header, navbar y footer) y favicon en assets/favicon/
 │   ├── markdown-shiki/               # HTML Shiki generado (no editar a mano)
 │   └── services/                     # PHP de la consulta MySQL (load-env.php, mysql/query.php)
 │
@@ -298,6 +299,9 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── docker/mysql/init/                # SQL del primer arranque del contenedor local
 ├── docker-compose.yml                # MySQL 8.4 local, puerto 3307
 ├── types/                            # Tipos JSDoc del dominio del sitio (rutas, plugin…)
+├── specs/                            # Specs ODD por funcionalidad (01..09)
+├── odd/tasks/                        # Seguimiento de tareas ODD de las funcionalidades grandes
+├── references/                       # Planes y guías (publicar en npm, home y motores, scope npm)
 ├── api/                              # Runtime Node de producción (health, MySQL, tareas)
 ├── infra/                            # systemd, nginx (subdominio mis-frameworks-spa) y provision del API
 ├── packages/spa-server/              # @antonydevtech/spa-server: dev, preview y SITE_BASE
