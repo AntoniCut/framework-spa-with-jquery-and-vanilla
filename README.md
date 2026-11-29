@@ -17,12 +17,12 @@ Este repositorio es la base de los plugins SPA jQuery y vanilla que consuman est
 | Configuración | `defaultSettings` se fusiona con las opciones del proyecto mediante `$.extend` |
 | Contenido por vista | `pagesComponents` inyecta fragmentos HTML en contenedores anidados dentro de `#layoutMain` |
 | Código resaltado | `MarkdownShikiHtml` genera e inyecta bloques Shiki en `[data-shiki="..."]` |
-| Página de inicio | Shell (`home.html`) + componentes (`home-description.html`, `home-demo.html`) + bloque del plugin |
+| Página de inicio | Shell (`home.html`) + componentes (`home-description.html`, `home-demo.html`): introducción al proyecto con accesos a los motores y a las demos |
 | Navbar | `actionsNavbar()`, dentro del plugin SPA, abre y cierra el menú principal y el de themes |
 | jQuery | Carga por módulo ESM (`isJQueryModule = true`). El fallback CDN → local sigue disponible |
 | Tooltips / themes | Carga ordenada: libs jQuery UI → themes → scripts (`tooltips.js`) |
 
-La vista de inicio documenta el plugin: `src/pages/home.html`, `src/pages-components/home-description.html` y `src/pages-components/home-demo.html`.
+La vista de inicio presenta el proyecto: `src/pages/home.html`, `src/pages-components/home-description.html` y `src/pages-components/home-demo.html`. El plugin v5 se documenta en `engine/jquery-spa-core` (`src/pages/engine/jquery-spa-core/`) y el motor vanilla en `engine/vanilla-spa-core` (`src/pages/engine/vanilla-spa-core/`). Las dos páginas llevan el código fuente del motor en bloques Markdown.
 
 ---
 
@@ -254,18 +254,22 @@ Array con `fileName`, `fileExtension`, `urlInput`, `urlOutput` y `target` (`[dat
 | ID | Path |
 |---|---|
 | `home` | `/` |
-| `htmlPage` | `/stack/html-page` |
-| `cssPage` | `/stack/css-page` |
-| `javascriptPage` | `/stack/javascript-page` |
-| `jqueryPage` | `/stack/jquery-page` |
-| `jqueryUiPage` | `/stack/jquery-ui-page` |
-| `reactPage` | `/stack/react-page` |
-| `astroPage` | `/stack/astro-page` |
-| `phpMysqlPage` | `/stack/php-mysql-page` |
-| `phpPage` | `/stack/php-page` |
-| `nodeExpressPage` | `/stack/node-express-page` |
-| `nodeMysqlPage` | `/stack/node-mysql-page` |
+| `jquerySpaCorePage` | `/engine/jquery-spa-core` |
+| `vanillaSpaCorePage` | `/engine/vanilla-spa-core` |
+| `htmlPage` | `/demos/frontend/html5` |
+| `cssPage` | `/demos/frontend/css3` |
+| `javascriptPage` | `/demos/frontend/javascript` |
+| `jqueryPage` | `/demos/frontend/jquery` |
+| `jqueryUiPage` | `/demos/frontend/jquery-ui` |
+| `reactPage` | `/demos/frontend/react` |
+| `astroPage` | `/demos/frontend/astro` |
+| `phpPage` | `/demos/backend/php` |
+| `phpMysqlPage` | `/demos/backend/php-con-mysql` |
+| `nodeExpressPage` | `/demos/backend/node-express` |
+| `nodeMysqlPage` | `/demos/backend/node-mysql` |
 | `404NotFoundPage` | `/404` |
+
+Las rutas `engine/*` son documentación de cada motor y salen en el menú con cualquier `SPA_ENGINE`. Las URLs `stack/*` anteriores ya no existen y caen en la ruta 404.
 
 ---
 
@@ -322,11 +326,11 @@ El motor está en **`@antonydevtech/spa-build`** (`packages/spa-build/`). El pro
 
 ## Consulta MySQL
 
-La página `stack/php-mysql-page` no abre MySQL desde el navegador. El formulario hace `POST` a `app/services/mysql/query.php` con `{ "sql": "..." }` y pinta el JSON.
+La página `demos/backend/php-con-mysql` no abre MySQL desde el navegador. El formulario hace `POST` a `app/services/mysql/query.php` con `{ "sql": "..." }` y pinta el JSON.
 
-`stack/php-page` hace `POST` a `app/services/php/validate.php`. Ese PHP no usa base de datos y responde igual en `pnpm dev`, en preview y en el VPS.
+`demos/backend/php` hace `POST` a `app/services/php/validate.php`. Ese PHP no usa base de datos y responde igual en `pnpm dev`, en preview y en el VPS.
 
-`stack/node-express-page` consume `api/tasks` y `stack/node-mysql-page` consume `api/mysql/query`, ambos relativos al `<base>`. Los routers viven en `api/src/` y los monta `pnpm dev` en `/api` (con `SITE_BASE` vacío). El mismo proceso, en `127.0.0.1:3200`, lo levanta systemd (`jquery-node`) en el VPS. Nginx en `mis-frameworks-spa.antonydev.tech` proxya `/api/` hacia ese puerto (`infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf`). `pnpm preview` no monta `/api`: esas páginas muestran el fallo en el DOM.
+`demos/backend/node-express` consume `api/tasks` y `demos/backend/node-mysql` consume `api/mysql/query`, ambos relativos al `<base>`. Los routers viven en `api/src/` y los monta `pnpm dev` en `/api` (con `SITE_BASE` vacío). El mismo proceso, en `127.0.0.1:3200`, lo levanta systemd (`jquery-node`) en el VPS. Nginx en `mis-frameworks-spa.antonydev.tech` proxya `/api/` hacia ese puerto (`infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf`). `pnpm preview` no monta `/api`: esas páginas muestran el fallo en el DOM.
 
 Ese PHP es el mismo en desarrollo y en el VPS. Sin el proceso Node, un `POST` a `api/mysql/query` cae en `index.html` y responde **405** con HTML.
 

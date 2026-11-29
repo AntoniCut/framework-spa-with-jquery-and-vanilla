@@ -51,6 +51,8 @@ El prefijo público vive en `.env` como `SITE_BASE` (plantilla en `.env.example`
 4. El shell va en `src/pages/`, los fragmentos en `src/pages-components/`, los estilos en `src/scss/pages/` y los scripts en `src/scripts/pages/`.
 5. Las URLs de la ruta salen de `paths` en `src/routes/paths.js`. Apuntan a `app/`, no a `src/`.
 6. Si la ruta declara `MarkdownShikiHtml`, regenerar con `pnpm code-highlight`.
+7. Los `path` se agrupan por tipo: `engine/<motor>` para la documentación de cada motor, `demos/frontend/<tema>` y `demos/backend/<tema>` para las demos. Las carpetas de `src/pages/` no siguen ese árbol: las demos viven bajo `stack/` y las páginas de motor bajo `engine/`.
+8. Una ruta nueva con entrada de menú se añade también a `src/components/layout/layout-navbar.html` y a `src/components/layout/layout-footer.html`, en el grupo que le toca (Engines, Demos Frontend o Demos Backend).
 
 Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d.js` y `types/config-options-spa.d.js`. Los de cada paquete en `packages/<paquete>/types/` (mismo nivel que `src/`). Un campo nuevo del dominio se documenta con `@typedef` antes de usarlo.
 
@@ -73,9 +75,9 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 
 ## Consulta MySQL
 
-La página `stack/php-mysql-page` hace `POST` a `app/services/mysql/query.php`. Ese PHP está en `src/services/mysql/query.php` y Gulp lo copia a `app/services/` y luego a `dist/`. El navegador lo pide igual en `pnpm dev` y en Nginx.
+La página `demos/backend/php-con-mysql` hace `POST` a `app/services/mysql/query.php`. Ese PHP está en `src/services/mysql/query.php` y Gulp lo copia a `app/services/` y luego a `dist/`. El navegador lo pide igual en `pnpm dev` y en Nginx.
 
-La página `stack/node-mysql-page` hace `POST` a `api/mysql/query`, relativo al `<base>`. El handler vive en `api/src/mysql-query.js` y exporta `createApiRouter()`. `packages/spa-server/src/dev-server.js` (import dinámico desde `api/`) y el proceso de producción (`api/src/server.js`, puerto `3200`) montan ese router junto con `api/src/tasks-router.js`. `pnpm preview` no lo monta.
+La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo al `<base>`. El handler vive en `api/src/mysql-query.js` y exporta `createApiRouter()`. `packages/spa-server/src/dev-server.js` (import dinámico desde `api/`) y el proceso de producción (`api/src/server.js`, puerto `3200`) montan ese router junto con `api/src/tasks-router.js`. `pnpm preview` no lo monta.
 
 - No cambies el `fetch` de la página PHP a `api/mysql/query`. Son dos entradas del mismo contrato.
 - En el VPS, el subdominio `mis-frameworks-spa.antonydev.tech` incluye `infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf` como `location ^~ /framework-spa-with-jquery-and-vanilla/api/` hacia `127.0.0.1:3200`. Con el `SITE_BASE` de este demo, las páginas piden `api/...` relativo al `<base>`. Sin ese proceso, el `POST` cae en `index.html` y responde 405 con HTML.
@@ -96,9 +98,9 @@ La página `stack/node-mysql-page` hace `POST` a `api/mysql/query`, relativo al 
 
 ## Demos PHP y Express
 
-`stack/php-page` hace `POST` a `app/services/php/validate.php` (`src/services/php/validate.php`). Gulp lo copia igual que el PHP de MySQL. No usa `.env` ni la base.
+`demos/backend/php` hace `POST` a `app/services/php/validate.php` (`src/services/php/validate.php`). Gulp lo copia igual que el PHP de MySQL. No usa `.env` ni la base.
 
-`stack/node-express-page` hace `GET`, `POST` y `DELETE` a `api/tasks`, relativo al `<base>`. El router está en `api/src/tasks-router.js`. `packages/spa-server/src/dev-server.js` lo monta en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). En producción lo sirve `jquery-node` detrás del fragmento nginx del subdominio. Preview no ejecuta ese proceso: la página tiene que mostrar el fallo en el DOM.
+`demos/backend/node-express` hace `GET`, `POST` y `DELETE` a `api/tasks`, relativo al `<base>`. El router está en `api/src/tasks-router.js`. `packages/spa-server/src/dev-server.js` lo monta en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). En producción lo sirve `jquery-node` detrás del fragmento nginx del subdominio. Preview no ejecuta ese proceso: la página tiene que mostrar el fallo en el DOM.
 
 ## Convenciones de código
 

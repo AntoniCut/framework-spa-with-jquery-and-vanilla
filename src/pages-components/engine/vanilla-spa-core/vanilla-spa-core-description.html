@@ -1,0 +1,281 @@
+<!--
+    *  ------------------------------------------------------------------------------------------------------------------------------------  *
+    *  -----  vanilla-spa-core-description.html  --  /src/pages-components/engine/vanilla-spa-core/vanilla-spa-core-description.html  -----  *
+    *  ------------------------------------------------------------------------------------------------------------------------------------  *
+-->
+
+<div class="vanilla-spa-core-page">
+
+    <!--  -----  Hero  -----  -->
+    <div class="vanilla-spa-core-page__hero">
+        <div class="vanilla-spa-core-page__hero-badge">
+            <span class="vanilla-spa-core-page__hero-tag" aria-hidden="true">JS</span>
+            <h3 class="vanilla-spa-core-page__hero-title">vanilla-spa-core</h3>
+            <p class="vanilla-spa-core-page__hero-subtitle">Motor SPA vanilla — spaLoaderContentHtml, sin jQuery</p>
+        </div>
+    </div>
+
+    <!--  -----  Intro  -----  -->
+    <section class="vanilla-spa-core-page__intro">
+        <p class="vanilla-spa-core-page__intro-text">
+            <strong>@antonydevtech/vanilla-spa-core</strong> es el motor SPA que se elige con
+            <code>SPA_ENGINE=vanilla</code>. Su función <strong>spaLoaderContentHtml()</strong> carga fragmentos
+            HTML con <code>fetch</code>, los parsea con <code>DOMParser</code> y los inserta como
+            <code>DocumentFragment</code>, sin jQuery y sin <code>innerHTML</code>.
+        </p>
+        <p class="vanilla-spa-core-page__intro-text">
+            Comparte con el motor jQuery el mismo contrato de rutas: el manifiesto
+            <code>&#123; id, path, file &#125;</code>, el objeto <code>Route</code> de cada módulo y los
+            enlaces <code>a[data-id]</code> / <code>a[data-route]</code>. Por eso las páginas de
+            <code>src/</code> sirven a los dos motores; solo cambia <code>src/engines/&lt;motor&gt;/</code>.
+        </p>
+    </section>
+
+    <!--  -----  Features  -----  -->
+    <section class="vanilla-spa-core-page__features">
+
+        <h3 class="vanilla-spa-core-page__features-title">Características Principales</h3>
+
+        <div class="vanilla-spa-core-page__features-grid">
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🧱</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Función <code>spaLoaderContentHtml(options)</code></h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Recibe <code>routeManifest</code>, <code>routeModulesBase</code> y <code>base</code>.
+                    La arranca <code>start(&#123; initSpa &#125;)</code> desde
+                    <code>src/engines/vanilla/main.js</code>, y <code>src/engines/vanilla/spa.js</code> le pasa
+                    la configuración del sitio.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🚀</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Lazy Loading de Rutas</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Cada módulo de ruta se importa con <code>import()</code> solo cuando se navega a esa ruta.
+                    Los módulos ya cargados se guardan en un <code>Map</code> y los que fallan se anotan en
+                    <code>brokenRouteModules</code> para no reintentarlos en bucle.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">📋</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Route Manifest</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    El <code>routeManifest</code> es el mismo array del motor jQuery. El motor resuelve la ruta
+                    activa comparando el <code>pathname</code> normalizado con cada <code>path</code>, y el
+                    <code>path</code> del manifiesto debe coincidir con <code>route.path</code> del módulo.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🛡️</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Sin <code>innerHTML</code></h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    El HTML descargado se convierte con <code>DOMParser</code> en un
+                    <code>DocumentFragment</code> y se inyecta con <code>replaceChildren()</code>. Los errores
+                    se pintan con <code>textContent</code> en el contenedor afectado.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🔃</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Inyección en Orden</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Cada vista inyecta primero <code>components</code>, después <code>pagesComponents</code> y por
+                    último <code>MarkdownShikiHtml</code>. Un componente sin URL oculta su contenedor. Las claves
+                    de <code>components</code> aceptan un selector CSS (<code>#layoutMain</code>) o un id pelado.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🧵</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Carga en 3 Fases</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    <code>loadContent()</code> precarga todo el contenido, muta el DOM de una vez y, al final, carga
+                    los scripts de la ruta. Un <code>AbortController</code> cancela la navegación anterior y
+                    descarta la obsoleta, así que los clics rápidos no dejan la vista a medias.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🎬</span>
+                <h4 class="vanilla-spa-core-page__feature-title">View Transitions API</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Si el navegador soporta <code>document.startViewTransition()</code>, la mutación del DOM va
+                    dentro de una transición nativa. Si el propio navegador ya animó la navegación de historial,
+                    el motor no la repite.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🔗</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Reescritura de URLs en HTML</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Al parsear un fragmento, reescribe <code>src</code>, <code>href</code>,
+                    <code>poster</code> y <code>srcset</code> respecto a la URL del fragmento origen, para que los
+                    assets de cada componente sigan resolviendo bajo el <code>&lt;base&gt;</code>.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🧭</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Navegación con History API</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Intercepta los clics en <code>a[data-id]</code> y <code>a[data-route]</code>. Respeta
+                    <code>Ctrl</code>, <code>Cmd</code>, <code>Shift</code>, <code>Alt</code>, los botones
+                    secundarios y <code>defaultPrevented</code>. Usa <code>pushState</code> al hacer clic,
+                    <code>replaceState</code> en la carga inicial y restaura la vista en <code>popstate</code>.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">📐</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Normalización de Rutas y Base</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    <code>normalize()</code> y <code>buildPathname()</code> quitan la <code>base</code> y los
+                    slashes sobrantes, y <code>collapsePathnameSlashes()</code> colapsa las barras duplicadas
+                    antes de tocar el historial.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🏷️</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Metadatos y Estilos por Ruta</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Cada ruta puede definir <code>pageTitle</code>, <code>headerTitle</code>,
+                    <code>favicon</code>, <code>styles</code> y <code>scripts</code>. Los estilos de la ruta
+                    anterior (<code>link[data-page-style="true"]</code>) se retiran al navegar.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">📜</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Scripts Clásicos y Módulos</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    <code>scripts</code> acepta <code>&#123; type: 'module' &#125;</code> o el alias
+                    <code>&#123; isModule: true &#125;</code>. Con <code>exportFunctionName</code> el módulo
+                    ejecuta esa función exportada tras importarse. Un script clásico se vuelve a ejecutar al
+                    volver a la ruta; un módulo ya cargado no se reimporta.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🚫</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Ruta 404 Integrada</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Si la URL no coincide con ninguna entrada del manifiesto, carga la ruta
+                    <code>404NotFoundPage</code>. Funciona en carga inicial, clics internos y
+                    <code>popstate</code>.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">☰</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Navbar Vanilla (<code>actionsNavbar</code>)</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    Abre y cierra <code>.navbar__container</code> con <code>slideDown()</code> y
+                    <code>slideUp()</code> propios, sin jQuery, y bloquea el scroll del <code>body</code> mientras
+                    el menú está abierto. El markup es el mismo <code>layout-navbar.html</code> del motor jQuery.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🧩</span>
+                <h4 class="vanilla-spa-core-page__feature-title"><code>libs</code> se ignora</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    <code>route.libs</code> carga módulos de jQuery UI y solo existe en el motor jQuery. El motor
+                    vanilla lo ignora, así que una misma ruta no se rompe al cambiar de motor. El menú de themes
+                    de jQuery UI tampoco se monta en vanilla.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!--  -----  Integración con el framework  -----  -->
+    <section class="vanilla-spa-core-page__features">
+
+        <h3 class="vanilla-spa-core-page__features-title">Integración con el Framework</h3>
+
+        <div class="vanilla-spa-core-page__features-grid">
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">⚙️</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Elegir el Motor</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    <code>SPA_ENGINE=vanilla</code> en <code>.env</code> gana sobre
+                    <code>spa.config.js</code> → <code>engine</code>. <code>pnpm refresh</code> y
+                    <code>pnpm build</code> publican solo ese motor en <code>app/engines/vanilla/</code> y
+                    <code>app/framework/vanilla-spa-core/</code>.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">🗺️</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Import Map</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    El <code>index.html</code> sirve solo el bloque <code>@engine:vanilla</code>: un import map que
+                    resuelve <code>@antonydevtech/vanilla-spa-core</code> y
+                    <code>@antonydevtech/spa-loading-effect</code>, y el entry
+                    <code>app/engines/vanilla/main.js</code>.
+                </p>
+            </article>
+
+            <article class="vanilla-spa-core-page__feature">
+                <span class="vanilla-spa-core-page__feature-icon" aria-hidden="true">⏳</span>
+                <h4 class="vanilla-spa-core-page__feature-title">Loader Inicial</h4>
+                <p class="vanilla-spa-core-page__feature-text">
+                    <code>main.js</code> llama a <code>effectLoadingPage()</code> antes de
+                    <code>start()</code>. El loader se oculta al recibir <code>spa:first-route-loaded</code> o
+                    <code>spa:route-load-error</code>.
+                </p>
+            </article>
+
+        </div>
+    </section>
+
+    <!--  -----  Opciones de Configuración  -----  -->
+    <section class="vanilla-spa-core-page__tags-section">
+
+        <h3 class="vanilla-spa-core-page__tags-title">Opciones de Configuración</h3>
+
+        <ul class="vanilla-spa-core-page__tags">
+            <li class="vanilla-spa-core-page__tag">routeManifest</li>
+            <li class="vanilla-spa-core-page__tag">routeModulesBase</li>
+            <li class="vanilla-spa-core-page__tag">base</li>
+            <li class="vanilla-spa-core-page__tag">id</li>
+            <li class="vanilla-spa-core-page__tag">path</li>
+            <li class="vanilla-spa-core-page__tag">file</li>
+            <li class="vanilla-spa-core-page__tag">components</li>
+            <li class="vanilla-spa-core-page__tag">pagesComponents[ ]</li>
+            <li class="vanilla-spa-core-page__tag">MarkdownShikiHtml[ ]</li>
+            <li class="vanilla-spa-core-page__tag">data-id</li>
+            <li class="vanilla-spa-core-page__tag">data-route</li>
+            <li class="vanilla-spa-core-page__tag">styles[ ]</li>
+            <li class="vanilla-spa-core-page__tag">scripts[ ]</li>
+            <li class="vanilla-spa-core-page__tag">type</li>
+            <li class="vanilla-spa-core-page__tag">isModule</li>
+            <li class="vanilla-spa-core-page__tag">exportFunctionName</li>
+            <li class="vanilla-spa-core-page__tag">pageTitle</li>
+            <li class="vanilla-spa-core-page__tag">headerTitle</li>
+            <li class="vanilla-spa-core-page__tag">favicon</li>
+        </ul>
+
+    </section>
+
+    <!--  -----  Eventos Personalizados  -----  -->
+    <section class="vanilla-spa-core-page__tags-section">
+
+        <h3 class="vanilla-spa-core-page__tags-title">Eventos Personalizados</h3>
+
+        <ul class="vanilla-spa-core-page__tags vanilla-spa-core-page__tags--events">
+            <li class="vanilla-spa-core-page__tag">spa:route-loaded</li>
+            <li class="vanilla-spa-core-page__tag">spa:first-route-loaded</li>
+            <li class="vanilla-spa-core-page__tag">spa:route-load-error</li>
+        </ul>
+
+    </section>
+
+</div>

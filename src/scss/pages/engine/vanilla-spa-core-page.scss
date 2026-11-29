@@ -1,0 +1,19 @@
+/*
+    *  -----------------------------------------------------------------------------------------------  *
+    *  -----  vanilla-spa-core-page.scss  --  /src/scss/pages/engine/vanilla-spa-core-page.scss  -----  *
+    *  -----------------------------------------------------------------------------------------------  *
+*/
+
+@use '../../base/engine-page' as ep;
+
+
+//  -----  tema del motor vanilla (ámbar JavaScript, oscurecido para el texto)  -----
+@include ep.engine-page(
+    $block: 'vanilla-spa-core-page',
+    $primary: #b8860b,
+    $secondary: #e0a800,
+    $hero-base: #2b2200,
+    $accent-bg: #fffaeb,
+    $text: #2a2108,
+    $text-light: #5c4d1e
+);

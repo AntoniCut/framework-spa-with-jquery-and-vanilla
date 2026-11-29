@@ -31,7 +31,7 @@ export const routeNodeExpressPage = {
         id: 'nodeExpressPage',
         favicon: `${favicon}/express-icon.svg`,
         pageTitle: 'Node con Express',
-        path: 'stack/node-express-page',
+        path: 'demos/backend/node-express',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

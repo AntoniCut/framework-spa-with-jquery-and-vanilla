@@ -31,7 +31,7 @@ export const routePhpMysqlPage = {
         id: 'phpMysqlPage',
         favicon: `${favicon}/mysql-icon.svg`,
         pageTitle: 'PHP con MySQL',
-        path: 'stack/php-mysql-page',
+        path: 'demos/backend/php-con-mysql',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

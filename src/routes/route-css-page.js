@@ -31,7 +31,7 @@ export const routeCssPage = {
         id: 'cssPage',
         favicon: `${favicon}/css-icon.svg`,
         pageTitle: 'CSS3 — Cascading Style Sheets',
-        path: 'stack/css-page',
+        path: 'demos/frontend/css3',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

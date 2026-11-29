@@ -31,7 +31,7 @@ export const routeHtmlPage = {
         id: 'htmlPage',
         favicon: `${favicon}/html-icon.svg`,
         pageTitle: 'HTML5 — HyperText Markup Language',
-        path: 'stack/html-page',
+        path: 'demos/frontend/html5',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

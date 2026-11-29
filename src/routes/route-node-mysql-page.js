@@ -31,7 +31,7 @@ export const routeNodeMysqlPage = {
         id: 'nodeMysqlPage',
         favicon: `${favicon}/nodejs-icon.svg`,
         pageTitle: 'Node con MySQL',
-        path: 'stack/node-mysql-page',
+        path: 'demos/backend/node-mysql',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

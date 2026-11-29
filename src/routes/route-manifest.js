@@ -24,60 +24,74 @@ export const routeManifest = [
         file: 'route-home'
     },
 
-    //  ----------  Páginas de Stack (HTML / CSS / JavaScript / jQuery / jQuery UI / React / Astro / PHP con MySQL / PHP / Node con Express / Node con MySQL)  ----------
+    //  ----------  Engines (jquery-spa-core / vanilla-spa-core)  ----------
+    {
+        id: 'jquerySpaCorePage',
+        path: 'engine/jquery-spa-core',
+        file: 'route-jquery-spa-core-page'
+    },
+    {
+        id: 'vanillaSpaCorePage',
+        path: 'engine/vanilla-spa-core',
+        file: 'route-vanilla-spa-core-page'
+    },
+
+    //  ----------  Demos Frontend (HTML5 / CSS3 / JavaScript / jQuery / jQuery UI / React / Astro)  ----------
     {
         id: 'htmlPage',
-        path: 'stack/html-page',
+        path: 'demos/frontend/html5',
         file: 'route-html-page'
     },
     {
         id: 'cssPage',
-        path: 'stack/css-page',
+        path: 'demos/frontend/css3',
         file: 'route-css-page'
     },
     {
         id: 'javascriptPage',
-        path: 'stack/javascript-page',
+        path: 'demos/frontend/javascript',
         file: 'route-javascript-page'
     },
     {
         id: 'jqueryPage',
-        path: 'stack/jquery-page',
+        path: 'demos/frontend/jquery',
         file: 'route-jquery-page'
     },
     {
         id: 'jqueryUiPage',
-        path: 'stack/jquery-ui-page',
+        path: 'demos/frontend/jquery-ui',
         file: 'route-jquery-ui-page'
     },
     {
         id: 'reactPage',
-        path: 'stack/react-page',
+        path: 'demos/frontend/react',
         file: 'route-react-page'
     },
     {
         id: 'astroPage',
-        path: 'stack/astro-page',
+        path: 'demos/frontend/astro',
         file: 'route-astro-page'
     },
-    {
-        id: 'phpMysqlPage',
-        path: 'stack/php-mysql-page',
-        file: 'route-php-mysql-page'
-    },
+
+    //  ----------  Demos Backend (PHP / PHP con MySQL / Node con Express / Node con MySQL)  ----------
     {
         id: 'phpPage',
-        path: 'stack/php-page',
+        path: 'demos/backend/php',
         file: 'route-php-page'
     },
     {
+        id: 'phpMysqlPage',
+        path: 'demos/backend/php-con-mysql',
+        file: 'route-php-mysql-page'
+    },
+    {
         id: 'nodeExpressPage',
-        path: 'stack/node-express-page',
+        path: 'demos/backend/node-express',
         file: 'route-node-express-page'
     },
     {
         id: 'nodeMysqlPage',
-        path: 'stack/node-mysql-page',
+        path: 'demos/backend/node-mysql',
         file: 'route-node-mysql-page'
     },
 

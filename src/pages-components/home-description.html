@@ -1,7 +1,7 @@
 <!--
-    *  ------------------------------------------------------------------  *
-    *  -----  /home-description.html  --  /src/pages-components/  -----  *
-    *  ------------------------------------------------------------------  *
+    *  ------------------------------------------------------------------------------------  *
+    *  -----  home-description.html  --  /src/pages-components/home-description.html  -----  *
+    *  ------------------------------------------------------------------------------------  *
 -->
 
 <div class="home-page">
@@ -11,352 +11,324 @@
         <div class="home-page__hero-badge">
             <span class="home-page__hero-tag" aria-hidden="true">SPA</span>
             <h3 class="home-page__hero-title">framework-spa-with-jquery-and-vanilla-js-ts</h3>
-            <p class="home-page__hero-subtitle">Monorepo SPA — demo del plugin jQuery v5 y futuros paquetes vanilla</p>
+            <p class="home-page__hero-subtitle">Framework SPA con dos motores — jQuery y vanilla</p>
         </div>
     </div>
 
     <!--  -----  Intro  -----  -->
     <section class="home-page__intro">
         <p class="home-page__intro-text">
-            <strong>framework-spa-with-jquery-and-vanilla-js-ts</strong> es el monorepo compartido para sitios
-            <strong>SPA</strong> con paquetes <code>@antonydevtech/spa-build</code>, <code>spa-server</code>,
-            <code>jquery-spa-core</code> y <code>spa-loading-effect</code>. Este sitio demuestra el plugin
-            <strong>jquery.spa-with-method-load-from-jquery</strong> (v5), que carga fragmentos con
-            <code>jQuery.load()</code> y un manifiesto de rutas ligero.
+            <strong>framework-spa-with-jquery-and-vanilla-js-ts</strong> es un monorepo para crear sitios
+            <strong>SPA</strong> sin framework de componentes. El mismo manifiesto de rutas, las mismas
+            páginas y el mismo pipeline de <strong>Gulp</strong> sirven a dos motores: el plugin jQuery
+            <strong>jquery.spa-with-method-load-from-jquery</strong> y el loader vanilla
+            <strong>spa-loader-content-html</strong>.
         </p>
         <p class="home-page__intro-text">
-            El motor <strong>jQuery v5</strong> extiende el SPA con lazy loading de módulos de ruta mediante
-            <code>import()</code>, integración con <strong>jQuery UI</strong> (draggable, tooltip, themes),
-            soporte nativo para la <strong>View Transitions API</strong>,
-            reescritura automática de URLs en HTML inyectado, metadatos dinámicos por ruta, navegación con
-            <strong>History API</strong>, caché de módulos, eventos personalizados y manejo robusto de errores
-            para desacoplar el loader visual de la lógica de navegación.
+            Este sitio es la demo y la plantilla. Elige el motor con <code>SPA_ENGINE</code> en
+            <code>.env</code>, lee cómo funciona cada uno en su página y recorre las demos de frontend
+            y backend que lo ejercitan.
         </p>
     </section>
 
-    <!--  -----  Features  -----  -->
+    <!--  -----  Paquetes  -----  -->
     <section class="home-page__features">
 
-        <h3 class="home-page__features-title">Características Principales</h3>
+        <h3 class="home-page__features-title">Paquetes <code>@antonydevtech</code></h3>
 
         <div class="home-page__features-grid">
 
             <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🔌</span>
-                <h4 class="home-page__feature-title">Plugin jQuery — <code>$.fn.spaWithMethodLoadFromJQuery</code>
-                </h4>
+                <span class="home-page__feature-icon" aria-hidden="true">🧩</span>
+                <h4 class="home-page__feature-title"><code>jquery-spa-core</code></h4>
                 <p class="home-page__feature-text">
-                    Se registra como método del prototipo jQuery e inicializa la SPA sobre el contenedor
-                    raíz (p. ej. <code>$('#layout').spaWithMethodLoadFromJQuery(options)</code>).
-                    Devuelve <code>this</code> para encadenamiento. Se exporta envuelto en un módulo ES6
-                    (<code>spaWithMethodLoadFromJQueryPlugins()</code>) para integrarse con el bundler del proyecto.
+                    Motor jQuery. Empaqueta el plugin SPA v5, jQuery, jQuery UI y sus themes.
                 </p>
             </article>
 
             <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🚀</span>
-                <h4 class="home-page__feature-title">Lazy Loading de Rutas</h4>
+                <span class="home-page__feature-icon" aria-hidden="true">🧱</span>
+                <h4 class="home-page__feature-title"><code>vanilla-spa-core</code></h4>
                 <p class="home-page__feature-text">
-                    Los módulos de ruta se importan dinámicamente con <code>import()</code> solo cuando
-                    el usuario navega a esa ruta. Un manifiesto ligero (<code>routeManifest</code>) registra
-                    cada ruta con <code>id</code>, <code>path</code> y <code>file</code>, sin importar
-                    módulos en el arranque. Los módulos ya cargados se guardan en un <code>Map</code> interno.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🎬</span>
-                <h4 class="home-page__feature-title">View Transitions API</h4>
-                <p class="home-page__feature-text">
-                    Cuando el navegador soporta <code>document.startViewTransition()</code>, el plugin
-                    envuelve automáticamente el renderizado de la nueva ruta en una transición nativa,
-                    logrando animaciones fluidas entre páginas sin configuración adicional.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">📋</span>
-                <h4 class="home-page__feature-title">Route Manifest</h4>
-                <p class="home-page__feature-text">
-                    El <code>routeManifest</code> es un array de entradas
-                    <code>&#123; id, path, file &#125;</code>. El plugin resuelve la ruta activa
-                    comparando <code>window.location.pathname</code> normalizado con cada <code>path</code>,
-                    y carga el módulo correspondiente bajo demanda.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🔃</span>
-                <h4 class="home-page__feature-title">Inyección con jQuery <code>.load()</code></h4>
-                <p class="home-page__feature-text">
-                    Cada ruta define un objeto <code>components</code> donde la clave es el selector CSS
-                    del contenedor (p. ej. <code>#layoutMain</code>) y el valor es la URL del fragmento HTML.
-                    El plugin usa <code>$(selector).load(url)</code> para inyectar cada fragmento de forma
-                    secuencial. Si un componente no tiene URL, oculta su contenedor con <code>.hide()</code>.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🎨</span>
-                <h4 class="home-page__feature-title">CSS y JS por Ruta</h4>
-                <p class="home-page__feature-text">
-                    Cada ruta puede declarar <code>styles</code> (array de <code>&#123; href &#125;</code>)
-                    y <code>scripts</code> (array de
-                    <code>&#123; src, type?, isModule?, exportFunctionName? &#125;</code>).
-                    Los CSS se precargan con <code>&lt;link rel="preload"&gt;</code> antes de aplicarse.
-                    Los scripts clásicos usan <code>$.getScript()</code>; los módulos ES6 usan <code>import()</code>
-                    dinámico con ejecución opcional de <code>exportFunctionName</code>.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">⚡</span>
-                <h4 class="home-page__feature-title">Caché y Eventos Personalizados</h4>
-                <p class="home-page__feature-text">
-                    Los módulos de ruta se cachean en un <code>Map</code> interno para evitar
-                    importaciones redundantes. El plugin emite eventos <code>spa:route-loaded</code>,
-                    <code>spa:first-route-loaded</code> y <code>spa:route-load-error</code> para
-                    desacoplar el loader visual de la navegación SPA.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🔗</span>
-                <h4 class="home-page__feature-title">Reescritura de URLs en HTML</h4>
-                <p class="home-page__feature-text">
-                    Al inyectar fragmentos HTML, el plugin reescribe automáticamente las rutas
-                    relativas de <code>src</code>, <code>href</code>, <code>poster</code> y
-                    <code>srcset</code> respecto a la URL del fragmento origen, evitando enlaces
-                    rotos cuando los componentes referencian assets en su propio directorio.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🧭</span>
-                <h4 class="home-page__feature-title">Navegación con History API</h4>
-                <p class="home-page__feature-text">
-                    Intercepta clics en <code>a[data-id]</code> y <code>a[data-route]</code>.
-                    Con <code>data-id</code> resuelve la ruta en el manifest; con <code>data-route</code>
-                    importa directamente el módulo por nombre de archivo. Actualiza la URL con
-                    <code>history.pushState()</code> guardando <code>routeFile</code> y <code>favicon</code>
-                    en el state. El evento <code>popstate</code> restaura la vista usando primero
-                    <code>routeFile</code> del historial (más rápido, usa caché).
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">📐</span>
-                <h4 class="home-page__feature-title">Normalización de Rutas y Base</h4>
-                <p class="home-page__feature-text">
-                    Funciones internas <code>normalize()</code> y <code>buildPathname()</code> eliminan
-                    la <code>base</code> configurada y los slashes sobrantes para comparar rutas de forma
-                    fiable. Evita <code>pushState</code> duplicados cuando la URL solo difiere en la barra
-                    final (<code>/base/</code> vs <code>/base</code>).
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🏷️</span>
-                <h4 class="home-page__feature-title">Metadatos Dinámicos por Ruta</h4>
-                <p class="home-page__feature-text">
-                    Cada ruta puede definir <code>pageTitle</code>, <code>headerTitle</code> y
-                    <code>favicon</code>. El plugin actualiza <code>&lt;title&gt;</code>,
-                    <code>#headerTitle</code> / <code>#footerTitle</code> y el favicon al navegar.
-                    El favicon solo se reasigna cuando el archivo cambia realmente, evitando parpadeos
-                    en navegación atrás/adelante.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🚫</span>
-                <h4 class="home-page__feature-title">Ruta 404 Integrada</h4>
-                <p class="home-page__feature-text">
-                    Si la URL no coincide con ninguna entrada del manifest, el plugin carga
-                    automáticamente la ruta <code>404NotFoundPage</code> (también reconoce paths
-                    <code>404</code>, <code>404-not-found</code> o ids con <code>404</code>).
-                    Funciona en carga inicial, clics internos y <code>popstate</code>. Emite
-                    <code>spa:route-load-error</code> si no hay 404 configurada.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🛡️</span>
-                <h4 class="home-page__feature-title">Manejo de Errores</h4>
-                <p class="home-page__feature-text">
-                    Los fallos al cargar componentes, importar módulos o renderizar rutas disparan
-                    <code>spa:route-load-error</code> con <code>detail.source</code> y
-                    <code>detail.message</code>. En la carga inicial también emite
-                    <code>spa:first-route-loaded</code> como fallback para no bloquear el loader.
-                    Los errores 404 en <code>.load()</code> muestran un mensaje en el contenedor afectado.
+                    Motor vanilla. <code>fetch</code>, <code>DOMParser</code> y <code>DocumentFragment</code>,
+                    sin jQuery y sin <code>innerHTML</code>.
                 </p>
             </article>
 
             <article class="home-page__feature">
                 <span class="home-page__feature-icon" aria-hidden="true">⏳</span>
-                <h4 class="home-page__feature-title">Loader Inicial Desacoplado</h4>
+                <h4 class="home-page__feature-title"><code>spa-loading-effect</code></h4>
                 <p class="home-page__feature-text">
-                    El efecto <code>effect-loading-page.js</code> escucha
-                    <code>spa:first-route-loaded</code> y <code>spa:route-load-error</code>
-                    para ocultar el loader cuando la primera ruta SPA termina (éxito o error),
-                    con timeout de fallback de 6 segundos, manteniendo la UX fluida desde el arranque.
+                    Loader inicial que los dos motores comparten. Se oculta cuando la primera ruta termina.
                 </p>
             </article>
 
             <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🧩</span>
-                <h4 class="home-page__feature-title">jQuery UI — Carga Bajo Demanda (<code>libs</code>)</h4>
+                <span class="home-page__feature-icon" aria-hidden="true">📁</span>
+                <h4 class="home-page__feature-title"><code>spa-build</code></h4>
                 <p class="home-page__feature-text">
-                    Cada ruta puede declarar <code>libs: [&#123; name: 'tooltip' &#125;, ...]</code>.
-                    Tras renderizar el DOM, el plugin invoca <code>settings.libLoader(name)</code>
-                    para importar módulos de jQuery UI solo cuando la ruta los necesita (datepicker,
-                    dialog, draggable, sortable, etc.), optimizando el peso inicial.
+                    Pipeline de Gulp: copia <code>src/</code> a <code>app/</code>, compila SCSS, genera los
+                    bloques Shiki y minifica el build de <code>dist/</code>.
                 </p>
             </article>
 
             <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">✋</span>
-                <h4 class="home-page__feature-title">Elementos Draggable</h4>
+                <span class="home-page__feature-icon" aria-hidden="true">🌐</span>
+                <h4 class="home-page__feature-title"><code>spa-server</code></h4>
                 <p class="home-page__feature-text">
-                    Tras cargar las libs de la ruta, <code>enableDraggables()</code> busca elementos
-                    con clase <code>.draggable</code> y aplica <code>.draggable(&#123; scroll: false &#125;)</code>
-                    de jQuery UI. La opción global <code>draggable: true</code> en la configuración del
-                    plugin habilita esta funcionalidad en el proyecto.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">☰</span>
-                <h4 class="home-page__feature-title">Navbar Interactivo (<code>actionsNavbar</code>)</h4>
-                <p class="home-page__feature-text">
-                    Inicializa el menú principal (<code>.navbar__container</code>) y el menú de themes
-                    (<code>#linksThemesContainer</code>) con animaciones <code>slideUp</code> /
-                    <code>slideDown</code> de jQuery. Cierra menús al hacer clic fuera y garantiza
-                    que solo uno esté abierto a la vez. Protegido con <code>try/catch</code> si la vista
-                    no incluye navbar.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🎭</span>
-                <h4 class="home-page__feature-title">Themes jQuery UI Dinámicos</h4>
-                <p class="home-page__feature-text">
-                    <code>changeThemesJQueryUI()</code> enlaza los links del panel de themes
-                    (<code>data-theme</code>) para cambiar el <code>href</code> de
-                    <code>#theme</code> en tiempo real. Activa la clase <code>.active</code> en el
-                    theme seleccionado e inicializa <code>.tooltip()</code> en el contenedor de themes.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">📜</span>
-                <h4 class="home-page__feature-title">Scripts con Verificación HEAD</h4>
-                <p class="home-page__feature-text">
-                    Antes de cargar un script clásico, el plugin verifica su existencia con
-                    <code>$.ajax({ type: 'HEAD' })</code>. Elimina scripts previos marcados con
-                    <code>data-page-script="true"</code> al cambiar de ruta. Soporta
-                    <code>type: 'module'</code> e <code>isModule: true</code> de forma equivalente.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🔄</span>
-                <h4 class="home-page__feature-title">Gestión de Estilos por Página</h4>
-                <p class="home-page__feature-text">
-                    Al navegar, elimina hojas de estilo anteriores con
-                    <code>link[data-page-style="true"]</code> e inserta las nuevas de
-                    <code>route.styles</code> mediante preload + stylesheet, reduciendo parpadeos
-                    (FOUC) durante el cambio de vista.
-                </p>
-            </article>
-
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">🔁</span>
-                <h4 class="home-page__feature-title">Origen de Navegación (<code>source</code>)</h4>
-                <p class="home-page__feature-text">
-                    <code>loadContent(route, source)</code> distingue <code>'init'</code>,
-                    <code>'click'</code> y <code>'popstate'</code>. Solo en clics internos ejecuta
-                    <code>pushState</code>; en carga inicial usa <code>replaceState</code> externo
-                    y en <code>popstate</code> respeta el historial ya actualizado por el navegador.
+                    Servidores de desarrollo y preview con fallback SPA, live reload, PHP y la lectura de
+                    <code>SITE_BASE</code>.
                 </p>
             </article>
 
         </div>
     </section>
 
-    <!--  -----  Integración jQuery UI  -----  -->
+    <!--  -----  Motores  -----  -->
     <section class="home-page__features">
 
-        <h3 class="home-page__features-title">Integración jQuery UI</h3>
+        <h3 class="home-page__features-title">Elige tu Motor</h3>
+
+        <section class="home-page__intro">
+            <p class="home-page__intro-text">
+                <code>SPA_ENGINE=jquery</code> o <code>SPA_ENGINE=vanilla</code> en <code>.env</code> gana sobre
+                <code>spa.config.js</code> → <code>engine</code>. Los dos son excluyentes: <code>pnpm refresh</code>
+                y <code>pnpm build</code> publican solo el elegido, y cambiarlo exige reiniciar
+                <code>pnpm dev</code>. Las demos de jQuery y jQuery UI dependen de las librerías del motor
+                jQuery; con <code>SPA_ENGINE=vanilla</code> no se cargan.
+            </p>
+        </section>
+
+        <div class="home-page__features-grid home-page__features-grid--pair">
+
+            <article class="home-page__feature home-page__feature--engine">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/jquery/jquery-icon-64x64.svg"
+                        alt="" width="48" height="48">
+                </span>
+                <h4 class="home-page__feature-title">jquery-spa-core</h4>
+                <p class="home-page__feature-text">
+                    El plugin <code>$.fn.spaWithMethodLoadFromJQuery</code> inyecta las vistas con
+                    <code>jQuery.load()</code>, carga módulos de jQuery UI bajo demanda y anima el navbar con
+                    <code>slideUp</code> y <code>slideDown</code>.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="jquerySpaCorePage"
+                    data-route="route-jquery-spa-core-page" title="Ir a jquery-spa-core">
+                    Ver el motor jQuery
+                </a>
+            </article>
+
+            <article class="home-page__feature home-page__feature--engine">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/javascript/javascript-logo.svg"
+                        alt="" width="48" height="48">
+                </span>
+                <h4 class="home-page__feature-title">vanilla-spa-core</h4>
+                <p class="home-page__feature-text">
+                    <code>spaLoaderContentHtml()</code> descarga el HTML con <code>fetch</code>, lo parsea con
+                    <code>DOMParser</code> y lo inserta con <code>replaceChildren()</code>, con
+                    <code>AbortController</code> y View Transitions.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="vanillaSpaCorePage"
+                    data-route="route-vanilla-spa-core-page" title="Ir a vanilla-spa-core">
+                    Ver el motor vanilla
+                </a>
+            </article>
+
+        </div>
+
+    </section>
+
+    <!--  -----  Demos Frontend  -----  -->
+    <section class="home-page__features">
+
+        <h3 class="home-page__features-title">Demos Frontend</h3>
 
         <div class="home-page__features-grid">
 
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">⚙️</span>
-                <h4 class="home-page__feature-title">Opciones del Plugin</h4>
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/html/html5-logo.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">HTML5</h4>
                 <p class="home-page__feature-text">
-                    Configuración vía <code>$.extend()</code>: <code>routeManifest</code>,
-                    <code>routeModulesBase</code>, <code>base</code>, <code>draggable</code> y
-                    <code>libLoader</code>. El archivo <code>spa.js</code> del proyecto pasa el manifest,
-                    la base del deploy y el cargador de módulos jQuery UI al inicializar el plugin.
+                    Estructura semántica, APIs nativas y formularios mejorados.
                 </p>
+                <a class="home-page__feature-link" href="#" data-id="htmlPage" data-route="route-html-page"
+                    title="Ir a la demo de HTML5">
+                    Ver demo
+                </a>
             </article>
 
-            <article class="home-page__feature">
-                <span class="home-page__feature-icon" aria-hidden="true">💡</span>
-                <h4 class="home-page__feature-title">Tooltips en Navbar</h4>
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/css/css-logo.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">CSS3</h4>
                 <p class="home-page__feature-text">
-                    Las rutas que cargan la lib <code>tooltip</code> pueden usar
-                    <code>.tooltip()</code> de jQuery UI en el panel de themes y en elementos
-                    del layout, activándose tras la carga bajo demanda del widget correspondiente.
+                    Hojas de estilo, layout responsive y SCSS compilado con Gulp.
                 </p>
+                <a class="home-page__feature-link" href="#" data-id="cssPage" data-route="route-css-page"
+                    title="Ir a la demo de CSS3">
+                    Ver demo
+                </a>
+            </article>
+
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/javascript/javascript-logo.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">JavaScript ES6+</h4>
+                <p class="home-page__feature-text">
+                    Módulos ES y scripts de cada ruta, en versión CJS y ESM.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="javascriptPage" data-route="route-javascript-page"
+                    title="Ir a la demo de JavaScript">
+                    Ver demo
+                </a>
+            </article>
+
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/jquery/jquery-icon-64x64.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">jQuery</h4>
+                <p class="home-page__feature-text">
+                    La librería sobre la que se apoya el motor jQuery.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="jqueryPage" data-route="route-jquery-page"
+                    title="Ir a la demo de jQuery">
+                    Ver demo
+                </a>
+            </article>
+
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/jquery-ui/jquery-ui-icon.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">jQuery UI</h4>
+                <p class="home-page__feature-text">
+                    Datepicker, draggable y tooltips cargados bajo demanda con <code>libs</code>.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="jqueryUiPage" data-route="route-jquery-ui-page"
+                    title="Ir a la demo de jQuery UI">
+                    Ver demo
+                </a>
+            </article>
+
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/react/react-logo.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">React</h4>
+                <p class="home-page__feature-text">
+                    Biblioteca de UI declarativa basada en componentes.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="reactPage" data-route="route-react-page"
+                    title="Ir a la demo de React">
+                    Ver demo
+                </a>
+            </article>
+
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/astro/astro-logo.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">Astro</h4>
+                <p class="home-page__feature-text">
+                    Framework para sitios estáticos.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="astroPage" data-route="route-astro-page"
+                    title="Ir a la demo de Astro">
+                    Ver demo
+                </a>
             </article>
 
         </div>
     </section>
 
-    <!--  -----  Opciones de Configuración  -----  -->
-    <section class="home-page__tags-section">
+    <!--  -----  Demos Backend  -----  -->
+    <section class="home-page__features">
 
-        <h3 class="home-page__tags-title">Opciones de Configuración</h3>
+        <h3 class="home-page__features-title">Demos Backend</h3>
 
-        <ul class="home-page__tags">
-            <li class="home-page__tag">routeManifest</li>
-            <li class="home-page__tag">routeModulesBase</li>
-            <li class="home-page__tag">base</li>
-            <li class="home-page__tag">draggable</li>
-            <li class="home-page__tag">libLoader</li>
-            <li class="home-page__tag">id</li>
-            <li class="home-page__tag">path</li>
-            <li class="home-page__tag">file</li>
-            <li class="home-page__tag">components</li>
-            <li class="home-page__tag">libs[ ]</li>
-            <li class="home-page__tag">url</li>
-            <li class="home-page__tag">data-id</li>
-            <li class="home-page__tag">data-route</li>
-            <li class="home-page__tag">routeFile</li>
-            <li class="home-page__tag">styles[ ]</li>
-            <li class="home-page__tag">scripts[ ]</li>
-            <li class="home-page__tag">type</li>
-            <li class="home-page__tag">isModule</li>
-            <li class="home-page__tag">exportFunctionName</li>
-            <li class="home-page__tag">pageTitle</li>
-            <li class="home-page__tag">headerTitle</li>
-            <li class="home-page__tag">favicon</li>
-        </ul>
+        <div class="home-page__features-grid">
 
-    </section>
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/php/php-logo.svg"
+                        alt="" width="40" height="40">
+                </span>
+                <h4 class="home-page__feature-title">PHP</h4>
+                <p class="home-page__feature-text">
+                    Formulario que hace <code>POST</code> a <code>app/services/php/validate.php</code>.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="phpPage" data-route="route-php-page"
+                    title="Ir a la demo de PHP">
+                    Ver demo
+                </a>
+            </article>
 
-    <!--  -----  Eventos Personalizados  -----  -->
-    <section class="home-page__tags-section">
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon home-page__feature-icon--pair" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/php/php-logo.svg"
+                        alt="" width="32" height="32">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/mysql/mysql-logo.svg"
+                        alt="" width="32" height="32">
+                </span>
+                <h4 class="home-page__feature-title">PHP con MySQL</h4>
+                <p class="home-page__feature-text">
+                    Consulta de solo lectura con <code>POST</code> a <code>app/services/mysql/query.php</code>.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="phpMysqlPage" data-route="route-php-mysql-page"
+                    title="Ir a la demo de PHP con MySQL">
+                    Ver demo
+                </a>
+            </article>
 
-        <h3 class="home-page__tags-title">Eventos Personalizados</h3>
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon home-page__feature-icon--pair" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/nodejs/nodejs-logo.svg"
+                        alt="" width="32" height="32">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/express/express-logo.svg"
+                        alt="" width="32" height="32">
+                </span>
+                <h4 class="home-page__feature-title">Node con Express</h4>
+                <p class="home-page__feature-text">
+                    <code>GET</code>, <code>POST</code> y <code>DELETE</code> a <code>api/tasks</code> con un
+                    router de Express.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="nodeExpressPage"
+                    data-route="route-node-express-page" title="Ir a la demo de Node con Express">
+                    Ver demo
+                </a>
+            </article>
 
-        <ul class="home-page__tags home-page__tags--events">
-            <li class="home-page__tag">spa:route-loaded</li>
-            <li class="home-page__tag">spa:first-route-loaded</li>
-            <li class="home-page__tag">spa:route-load-error</li>
-        </ul>
+            <article class="home-page__feature home-page__feature--demo">
+                <span class="home-page__feature-icon home-page__feature-icon--pair" aria-hidden="true">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/nodejs/nodejs-logo.svg"
+                        alt="" width="32" height="32">
+                    <img class="home-page__feature-logo" src="../assets/img/logos/mysql/mysql-logo.svg"
+                        alt="" width="32" height="32">
+                </span>
+                <h4 class="home-page__feature-title">Node con MySQL</h4>
+                <p class="home-page__feature-text">
+                    Consulta de solo lectura con <code>POST</code> a <code>api/mysql/query</code>.
+                </p>
+                <a class="home-page__feature-link" href="#" data-id="nodeMysqlPage" data-route="route-node-mysql-page"
+                    title="Ir a la demo de Node con MySQL">
+                    Ver demo
+                </a>
+            </article>
 
+        </div>
     </section>
 
     <!--  -----  Pipeline de Desarrollo  -----  -->

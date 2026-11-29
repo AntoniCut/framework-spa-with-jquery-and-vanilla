@@ -31,7 +31,7 @@ export const routeJqueryPage = {
         id: 'jqueryPage',
         favicon: `${favicon}/jquery-icon.svg`,
         pageTitle: 'jQuery — The Write Less, Do More Library',
-        path: 'stack/jquery-page',
+        path: 'demos/frontend/jquery',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

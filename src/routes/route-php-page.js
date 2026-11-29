@@ -31,7 +31,7 @@ export const routePhpPage = {
         id: 'phpPage',
         favicon: `${favicon}/php-icon.svg`,
         pageTitle: 'PHP — Validación en el servidor',
-        path: 'stack/php-page',
+        path: 'demos/backend/php',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

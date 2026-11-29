@@ -54,28 +54,67 @@
 
     <nav class="navbar__nav" aria-label="Navegación principal">
 
-        <!--  -----  Sección Home  -----  -->
+        <!--
+            ------------------------------------------------------
+            -----  Columna 1: Inicio y Engines (motores SPA)  -----
+            ------------------------------------------------------
+        -->
+        <div class="navbar__group">
+
+            <!--  -----  Sección Inicio  -----  -->
+            <section class="navbar__section">
+                <p class="navbar__section-label">
+                    <span class="navbar__section-dot" aria-hidden="true"></span>
+                    Inicio
+                </p>
+
+                <ul class="navbar__list navbar__list--solo">
+                    <li class="navbar__item navbar__item--home">
+                        <a href="#" data-id="home" data-route="route-home">
+                            <span class="navbar__link-icon" aria-hidden="true">⌂</span>
+                            <span class="navbar__link-text">Home</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+
+            <!--  -----  Sección Engines  -----  -->
+            <section class="navbar__section">
+                <p class="navbar__section-label">
+                    <span class="navbar__section-dot" aria-hidden="true"></span>
+                    Engines
+                </p>
+
+                <ul class="navbar__list navbar__list--engine">
+
+                    <li class="navbar__item navbar__item--jquery-spa-core">
+                        <a href="#" data-id="jquerySpaCorePage" data-route="route-jquery-spa-core-page">
+                            <span class="navbar__link-icon" aria-hidden="true">
+                                <img src="../../assets/img/logos/jquery/jquery-icon-64x64.svg" alt="" width="24" height="24">
+                            </span>
+                            <span class="navbar__link-text">jquery-spa-core</span>
+                        </a>
+                    </li>
+
+                    <li class="navbar__item navbar__item--vanilla-spa-core">
+                        <a href="#" data-id="vanillaSpaCorePage" data-route="route-vanilla-spa-core-page">
+                            <span class="navbar__link-icon" aria-hidden="true">
+                                <img src="../../assets/img/logos/javascript/javascript-logo.svg" alt="" width="24" height="24">
+                            </span>
+                            <span class="navbar__link-text">vanilla-spa-core</span>
+                        </a>
+                    </li>
+
+                </ul>
+            </section>
+
+        </div>
+
+        <!--  -----  Sección Demos Frontend  -----  -->
         <section class="navbar__section">
             <p class="navbar__section-label">
                 <span class="navbar__section-dot" aria-hidden="true"></span>
-                Inicio
-            </p>
-
-            <ul class="navbar__list navbar__list--solo">
-                <li class="navbar__item navbar__item--home">
-                    <a href="#" data-id="home" data-route="route-home">
-                        <span class="navbar__link-icon" aria-hidden="true">⌂</span>
-                        <span class="navbar__link-text">Home</span>
-                    </a>
-                </li>
-            </ul>
-        </section>
-
-        <!--  -----  Sección Clase 18  -----  -->
-        <section class="navbar__section">
-            <p class="navbar__section-label">
-                <span class="navbar__section-dot" aria-hidden="true"></span>
-                Stack web
+                Demos Frontend
             </p>
 
             <ul class="navbar__list navbar__list--stack">
@@ -143,6 +182,18 @@
                     </a>
                 </li>
 
+            </ul>
+        </section>
+
+        <!--  -----  Sección Demos Backend  -----  -->
+        <section class="navbar__section">
+            <p class="navbar__section-label">
+                <span class="navbar__section-dot" aria-hidden="true"></span>
+                Demos Backend
+            </p>
+
+            <ul class="navbar__list navbar__list--stack">
+
                 <li class="navbar__item navbar__item--php">
                     <a href="#" data-id="phpPage" data-route="route-php-page">
                         <span class="navbar__link-icon" aria-hidden="true">
@@ -151,7 +202,7 @@
                         <span class="navbar__link-text">PHP</span>
                     </a>
                 </li>
-                
+
                 <li class="navbar__item navbar__item--php-mysql">
                     <a href="#" data-id="phpMysqlPage" data-route="route-php-mysql-page">
                         <span class="navbar__link-icon navbar__link-icon--pair" aria-hidden="true">
@@ -161,7 +212,7 @@
                         <span class="navbar__link-text">PHP con MySQL</span>
                     </a>
                 </li>
-               
+
                 <li class="navbar__item navbar__item--node-express">
                     <a href="#" data-id="nodeExpressPage" data-route="route-node-express-page">
                         <span class="navbar__link-icon navbar__link-icon--pair" aria-hidden="true">

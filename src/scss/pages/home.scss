@@ -219,6 +219,14 @@ $shadow-hero-title:    0 2px 8px rgba(0, 0, 0, 0.35);
         }
     }
 
+    //  -----  Features: rejilla de 2 columnas (motores)  -----
+    &__features-grid--pair {
+
+        @include mx.desktopSM {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
     &__feature {
         background-color: $spa-card-bg;
         border: 1px solid $spa-card-border;
@@ -237,7 +245,51 @@ $shadow-hero-title:    0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
     &__feature-icon {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        min-height: 4rem;
         font-size: 3rem;
+    }
+
+    //  -----  Features: dos logos juntos (PHP + MySQL, Node + Express)  -----
+    &__feature-icon--pair {
+        gap: 0.8rem;
+    }
+
+    //  -----  Features: logo de la tecnología  -----
+    &__feature-logo {
+        display: block;
+        object-fit: contain;
+    }
+
+    //  -----  Features: enlace hacia la página  -----
+    &__feature-link {
+        align-self: flex-start;
+        margin-top: auto;
+        display: inline-flex;
+        align-items: center;
+        padding: 0.7rem 1.6rem;
+        border: 1px solid $spa-tag-border;
+        border-radius: 2rem;
+        background-color: $spa-tag-bg;
+        color: $spa-primary;
+        font-size: 1.4rem;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+
+        &:hover,
+        &:focus-visible {
+            background-color: $spa-primary;
+            color: $color-white;
+            transform: translateY(-2px);
+        }
+
+        @include mx.tablet {
+            font-size: 1.5rem;
+        }
     }
 
     &__feature-title {

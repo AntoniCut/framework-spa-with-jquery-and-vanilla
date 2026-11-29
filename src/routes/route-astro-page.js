@@ -31,7 +31,7 @@ export const routeAstroPage = {
         id: 'astroPage',
         favicon: `${favicon}/astro-official.svg`,
         pageTitle: 'Astro — Framework de Sitios Estáticos',
-        path: 'stack/astro-page',
+        path: 'demos/frontend/astro',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

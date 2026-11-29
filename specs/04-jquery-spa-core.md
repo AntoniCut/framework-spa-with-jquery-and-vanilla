@@ -139,7 +139,7 @@ Subpaths adicionales se añaden solo donde `app/spa/spa.js` u otros módulos del
 | `pnpm build` | `dist/index.html` conserva `importmap`; `dist/app/framework/jquery-spa-core/` presente |
 | `rg 'jquery-module/jquery' app/` | Sin coincidencias en `app/libs/` (solo framework) |
 | `grep actions-navbars src/main.js` | Sin import |
-| Dev / preview en navegador | Validar home, `stack/jquery-ui-page` (datepicker, draggable, tooltips) y menú de themes |
+| Dev / preview en navegador | Validar home, `demos/frontend/jquery-ui` (datepicker, draggable, tooltips) y menú de themes |
 
 ## Decisiones
 
