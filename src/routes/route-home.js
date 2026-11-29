@@ -27,7 +27,7 @@ const {
 /** @type {Route} - `Ruta de la página Home` */
 export const routeHome = {
         id: 'home',
-        favicon: `${favicon}/jquery-icon.svg`,
+        favicon: `${favicon}/framework-spa-with-jquery-and-vanilla-favicon.svg`,
         pageTitle: 'Framework SPA With jQuery and Vanilla JS/TS',
         path: '',
         components: {
