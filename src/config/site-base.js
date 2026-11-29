@@ -5,6 +5,6 @@
 */
 
 
-//  -----  reexport del módulo canónico en @antonydev/spa-server  -----
+//  -----  reexport del módulo canónico en @antonydevtech/spa-server  -----
 
-export { base } from '@antonydev/spa-server/site-base.js';
+export { base } from '@antonydevtech/spa-server/site-base.js';

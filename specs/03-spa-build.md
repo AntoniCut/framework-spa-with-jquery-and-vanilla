@@ -1,10 +1,10 @@
-# SPEC 03 — `@antonydev/spa-build`
+# SPEC 03 — `@antonydevtech/spa-build`
 
 > **Estado:** Implementado
 > **Depende de:** SPEC 02 implementada (`specs/02-spa-server.md`)
 > **Referencia:** SPEC 03 en `specs/arquitectura/01-framework-en-paquetes.md`
 > **Fecha:** 2026-11-22
-> **Objetivo:** Extraer `gulpfile.js` y el motor de `generate-markdown-shiki.js` al paquete `@antonydev/spa-build`, configurable con `spa.config.js` en la raíz, sin cambiar el comportamiento de `pnpm refresh`, `pnpm dev`, `pnpm build`, `pnpm code-highlight` ni `pnpm convert-images`.
+> **Objetivo:** Extraer `gulpfile.js` y el motor de `generate-markdown-shiki.js` al paquete `@antonydevtech/spa-build`, configurable con `spa.config.js` en la raíz, sin cambiar el comportamiento de `pnpm refresh`, `pnpm dev`, `pnpm build`, `pnpm code-highlight` ni `pnpm convert-images`.
 
 ## Por qué existe
 
@@ -16,9 +16,9 @@ SPEC 03 cierra la forma de `spa.config.js` (decisión pendiente del mapa de arqu
 
 **Entra:**
 
-- Crear `packages/spa-build/` con nombre npm `@antonydev/spa-build` (`"type": "module"`, `"private": true` en el piloto).
+- Crear `packages/spa-build/` con nombre npm `@antonydevtech/spa-build` (`"type": "module"`, `"private": true` en el piloto).
 - Registrar el paquete en `pnpm-workspace.yaml` (`packages/spa-build` o `packages/*`).
-- Declarar en la raíz `"@antonydev/spa-build": "workspace:*"` en `devDependencies`.
+- Declarar en la raíz `"@antonydevtech/spa-build": "workspace:*"` en `devDependencies`.
 - Mover dependencias de build del `package.json` raíz al manifiesto del paquete, vía `catalog:` cuando aplique:
     - `gulp`, `gulp-*`, `sass`, `del`, `sharp`, `shiki` (y lo que el motor Shiki use: hoy `shiki` directo; `markdown-it` / `markdown-it-shiki` solo si el paquete los necesita — hoy el generador usa `codeToHtml` de `shiki`).
 - `pnpm-workspace.yaml`: asegurar `allowBuilds` para `sharp` y `@parcel/watcher` (sigue siendo necesario para Gulp).
@@ -28,10 +28,10 @@ SPEC 03 cierra la forma de `spa.config.js` (decisión pendiente del mapa de arqu
     - El cuerpo de tareas de `gulpfile.js` → módulos bajo `packages/spa-build/src/` (p. ej. `paths.js`, `tasks/copy.js`, `tasks/styles.js`, `tasks/dist.js`, `tasks/watch.js`, `register-gulp.js`).
 - Dejar en la raíz un **`gulpfile.js` mínimo** que:
     - cargue `dotenv/config` antes de leer `SITE_BASE`;
-    - importe `registerGulp` (o nombre acordado) desde `@antonydev/spa-build`;
+    - importe `registerGulp` (o nombre acordado) desde `@antonydevtech/spa-build`;
     - pase `{ projectRoot: process.cwd(), config }` importando `./spa.config.js`;
     - exporte las mismas tareas que hoy (`refresh`, `build`, `watchSrc`, `convertImages`, etc.) para no romper los scripts `gulp …` existentes.
-- El paquete obtiene `base` para Sass y para sustituir `%SITE_BASE%` en `index.html` / `.htaccess` importando `@antonydev/spa-server/site-base.js` (misma regla que SPEC 02). **No** duplicar `site-base.js` en `spa-build`.
+- El paquete obtiene `base` para Sass y para sustituir `%SITE_BASE%` en `index.html` / `.htaccess` importando `@antonydevtech/spa-server/site-base.js` (misma regla que SPEC 02). **No** duplicar `site-base.js` en `spa-build`.
 - `generateMarkdownShiki()` recibe `projectRoot` y rutas desde `spa.config.js`:
     - Escanear `join(projectRoot, config.dirs.routes)` (por defecto `src/routes`) con el mismo criterio que hoy: archivos `route-*.js` excepto `route-manifest.js`;
     - `import()` dinámico de cada módulo de ruta bajo `projectRoot` (el paquete no importa estáticamente archivos de `src/`).
@@ -51,10 +51,10 @@ SPEC 03 cierra la forma de `spa.config.js` (decisión pendiente del mapa de arqu
 
 **Fuera de alcance (specs futuras):**
 
-- SPEC 04 — `@antonydev/jq-spa-core`, import map, dejar de copiar jQuery desde `node_modules` en Gulp.
+- SPEC 04 — `@antonydevtech/jquery-spa-core`, import map, dejar de copiar jQuery desde `node_modules` en Gulp.
 - SPEC 05 — `spa-loading-effect`.
 - Copiar archivos de navegador de otros paquetes a `app/framework/<paquete>/` (entra con el import map en SPEC 04).
-- Publicar `@antonydev/spa-build` en npm.
+- Publicar `@antonydevtech/spa-build` en npm.
 - Bundler (esbuild/Vite).
 - Mover `addTsNoCheck.js` / arreglar `pnpm add:ts-nocheck` si el archivo no existe en el repo (no bloquea esta spec; opcional issue aparte).
 - Cambiar el contrato `MarkdownShikiHtml` en las rutas ni el flujo del plugin SPA.
@@ -113,13 +113,13 @@ Reglas:
 ```js
 // packages/spa-build/package.json (extracto)
 {
-  "name": "@antonydev/spa-build",
+  "name": "@antonydevtech/spa-build",
   "exports": {
     "./register-gulp.js": "./src/register-gulp.js",
     "./generate-markdown-shiki.js": "./src/generate-markdown-shiki.js"
   },
   "dependencies": {
-    "@antonydev/spa-server": "workspace:*",
+    "@antonydevtech/spa-server": "workspace:*",
     "dotenv": "catalog:",
     "gulp": "^5.0.1"
   }
@@ -139,7 +139,7 @@ Reglas:
 
 ## Criterios de aceptación
 
-- [x] Existe `packages/spa-build/` como `@antonydev/spa-build` en el workspace.
+- [x] Existe `packages/spa-build/` como `@antonydevtech/spa-build` en el workspace.
 - [x] Existe `spa.config.js` en la raíz y `spa.config.js.example` versionado; la doc explica cada sección usada en el piloto.
 - [x] El `gulpfile.js` de la raíz no contiene lógica de tareas (solo registro + config); `rg` sobre helpers como `createCopyTask` en la raíz no devuelve coincidencias.
 - [x] `pnpm install` en la raíz instala el workspace sin errores.
@@ -157,7 +157,7 @@ Reglas:
 
 - **Sí:** un solo `spa.config.js` en la raíz; sin campo `spa` en `package.json`.
 - **Sí:** `gulpfile.js` fino en la raíz porque Gulp resuelve el archivo por `cwd`.
-- **Sí:** `site-base` canónico sigue en `@antonydev/spa-server`; `spa-build` solo importa `base` para Sass y sustitución en dist.
+- **Sí:** `site-base` canónico sigue en `@antonydevtech/spa-server`; `spa-build` solo importa `base` para Sass y sustitución en dist.
 - **Sí:** Shiki y vendors jQuery en el paquete de build hasta SPEC 04 (copia explícita en config, no empaquetado del core).
 - **No:** import map ni `app/framework/` en esta spec.
 - **No:** mover `index.html`, `.htaccess` ni contenido de `src/` al paquete.
@@ -174,7 +174,7 @@ Reglas:
 
 ## Qué **no** entra en esta spec
 
-- `@antonydev/jq-spa-core`, `spa-loading-effect`, import map.
+- `@antonydevtech/jquery-spa-core`, `spa-loading-effect`, import map.
 - Cambiar qué carpetas bajo `src/` existen o sus nombres por defecto sin reflejarlo en defaults de `spa.config.js`.
 - Tests automatizados nuevos (los criterios siguen siendo comandos manuales del prototipo).
-- Publicación npm de `@antonydev/spa-build`.
+- Publicación npm de `@antonydevtech/spa-build`.

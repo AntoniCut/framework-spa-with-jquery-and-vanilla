@@ -37,7 +37,7 @@ framework-spa-with-jquery-and-vanilla/            # raíz del workspace (fábric
 │   ├── spa-server/
 │   │   ├── src/                                 # dev-server, preview, site-base, engine-shell, stop-*
 │   │   └── package.json
-│   ├── jq-spa-core/
+│   ├── jquery-spa-core/
 │   │   ├── src/                                 # start, plugin v5, libs jQuery/UI
 │   │   ├── types/
 │   │   └── package.json
@@ -52,7 +52,7 @@ framework-spa-with-jquery-and-vanilla/            # raíz del workspace (fábric
 │
 ├── apps/
 │   ├── demo-jquery/
-│   │   ├── package.json                         # private; devDeps: spa-build, spa-server, jq-spa-core...
+│   │   ├── package.json                         # private; devDeps: spa-build, spa-server, jquery-spa-core...
 │   │   ├── gulpfile.js                          # registerGulp({ projectRoot: cwd, config })
 │   │   ├── spa.config.js                        # engine: 'jquery'
 │   │   ├── jsconfig.json                        # extends ../../jsconfig.base.json; include ../../types
@@ -120,7 +120,7 @@ framework-spa-with-jquery-and-vanilla/            # raíz del workspace (fábric
 
 | Capa | Se comparte | Se duplica por app |
 |---|---|---|
-| Motores (`jq-spa-core`, `vanilla-spa-core`) | Sí | No |
+| Motores (`jquery-spa-core`, `vanilla-spa-core`) | Sí | No |
 | Build y servidor (`spa-build`, `spa-server`) | Sí | No |
 | Loader (`spa-loading-effect`) | Sí | No |
 | Tipos de dominio (`types/`) | Sí | No (cada app los incluye) |
@@ -137,7 +137,7 @@ framework-spa-with-jquery-and-vanilla/            # raíz del workspace (fábric
 - Cada app tiene **un solo motor** en `src/engines/`; desaparece la carpeta del motor que no usa. El `engine` de `spa.config.js` sigue eligiendo qué core copia el build y qué bloque del shell queda.
 - Cada app tiene su **`.env`**, sus **puertos** y su **`SITE_BASE`**. Así se pueden correr `demo-jquery` en 9876 y `demo-vanilla` en 9877 al mismo tiempo.
 - Cada app tiene su **`package.json`** con sus dependencias y sus scripts. La raíz solo orquesta.
-- Los defaults de `spa.config.js` pueden seguir apuntando a `packages/...` **dentro del monorepo**. Al extraer una app a su repo plantilla, hay que apuntar a `node_modules/@antonydev/...` o resolver el paquete automáticamente.
+- Los defaults de `spa.config.js` pueden seguir apuntando a `packages/...` **dentro del monorepo**. Al extraer una app a su repo plantilla, hay que apuntar a `node_modules/@antonydevtech/...` o resolver el paquete automáticamente.
 - El `index.html` de cada app puede tener **solo su bloque**; los marcadores `@engine:*` son opcionales porque `resolveEngineShell` es idempotente. Si se mantiene el shell común, se dejan los dos bloques y el build filtra.
 - La API compartida obliga a un cambio en `spa-server`: hoy busca `api/src/...` en `process.cwd()`. Si se mueve a la raíz, hace falta un `apiDir`/`API_ROOT`. Si no se quiere tocar eso, cada app lleva su propio `api/`.
 

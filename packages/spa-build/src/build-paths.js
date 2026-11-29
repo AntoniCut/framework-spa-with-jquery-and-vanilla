@@ -9,8 +9,8 @@
 //  -----  rutas de disco  -----
 import path from 'node:path';
 
-//  -----  validación del motor elegido en spa.config.js  -----
-import { normalizeEngine } from '@antonydev/spa-server/engine-shell.js';
+//  -----  motor efectivo: SPA_ENGINE o spa.config.js  -----
+import { resolveConfiguredEngine } from '@antonydevtech/spa-server/engine-shell.js';
 
 
 
@@ -34,8 +34,8 @@ export const buildPaths = (config) => {
     /** - `prefijo de build de producción` */
     const dist = config.dirs.dist;
 
-    /** - `motor elegido en spa.config.js` */
-    const engine = normalizeEngine(config.engine);
+    /** - `motor efectivo: SPA_ENGINE o spa.config.js` */
+    const engine = resolveConfiguredEngine(config.engine);
 
     /** - `carpeta de la plantilla del motor elegido` */
     const engineDir = path.join(src, 'engines', engine);
@@ -56,10 +56,10 @@ export const buildPaths = (config) => {
     const jqueryUIDir = path.join('node_modules', 'jquery-ui');
 
     /** - `raíz publicable del core del navegador (SPEC 04)` */
-    const jqSpaCoreRoot = config.framework?.jqSpaCore ?? 'packages/jq-spa-core/src';
+    const jquerySpaCoreRoot = config.framework?.jquerySpaCore ?? 'packages/jquery-spa-core/src';
 
     /** - `destino del framework en app/ para el import map` */
-    const jqSpaCoreApp = config.framework?.jqSpaCoreApp ?? path.join(app, 'framework', 'jq-spa-core');
+    const jquerySpaCoreApp = config.framework?.jquerySpaCoreApp ?? path.join(app, 'framework', 'jquery-spa-core');
 
     /** - `raíz publicable del motor vanilla (SPEC 06)` */
     const vanillaSpaCoreRoot = config.framework?.vanillaSpaCore ?? 'packages/vanilla-spa-core/src';
@@ -186,25 +186,25 @@ export const buildPaths = (config) => {
 
         },
 
-        jqSpaCore: {
+        jquerySpaCore: {
 
-            root: jqSpaCoreRoot,
+            root: jquerySpaCoreRoot,
 
-            appDir: jqSpaCoreApp,
+            appDir: jquerySpaCoreApp,
 
-            publish: path.posix.join(jqSpaCoreRoot, '**/*'),
+            publish: path.posix.join(jquerySpaCoreRoot, '**/*'),
 
-            libsDir: path.join(jqSpaCoreRoot, 'libs'),
+            libsDir: path.join(jquerySpaCoreRoot, 'libs'),
 
-            libs: path.posix.join(jqSpaCoreRoot, 'libs', '**/*'),
+            libs: path.posix.join(jquerySpaCoreRoot, 'libs', '**/*'),
 
-            pluginsDir: path.join(jqSpaCoreRoot, 'plugins'),
+            pluginsDir: path.join(jquerySpaCoreRoot, 'plugins'),
 
-            plugins: path.posix.join(jqSpaCoreRoot, 'plugins', '**/*'),
+            plugins: path.posix.join(jquerySpaCoreRoot, 'plugins', '**/*'),
 
-            vendorJqueryDest: path.posix.join(jqSpaCoreApp, 'libs', 'jquery-module', 'jquery'),
+            vendorJqueryDest: path.posix.join(jquerySpaCoreApp, 'libs', 'jquery-module', 'jquery'),
 
-            vendorJqueryUiDest: path.posix.join(jqSpaCoreApp, 'libs', 'jquery-module', 'jquery-ui'),
+            vendorJqueryUiDest: path.posix.join(jquerySpaCoreApp, 'libs', 'jquery-module', 'jquery-ui'),
 
         },
 

@@ -87,10 +87,10 @@
 
 
 /**
- * -------------------------------------
- * -----  `SpaBuildPathsJqSpaCore`  -----
- * -------------------------------------
- * @typedef {Object} SpaBuildPathsJqSpaCore - Rutas del framework jq-spa-core.
+ * ------------------------------------------
+ * -----  `SpaBuildPathsJquerySpaCore`  -----
+ * ------------------------------------------
+ * @typedef {Object} SpaBuildPathsJquerySpaCore - Rutas del framework jquery-spa-core.
  * @property {string} root - Fuente publicable en packages/.
  * @property {string} appDir - Destino bajo app/framework.
  * @property {string} publish - Glob de publicación del core.
@@ -154,7 +154,7 @@
  * @property {SpaBuildPathsVendor} vendor - Vendors desde node_modules.
  * @property {SpaBuildPathsPackages} packages - Rutas de spa-server.
  * @property {SpaBuildPathsSrc} src - Origen bajo src/.
- * @property {SpaBuildPathsJqSpaCore} jqSpaCore - Framework jq-spa-core.
+ * @property {SpaBuildPathsJquerySpaCore} jquerySpaCore - Framework jquery-spa-core.
  * @property {SpaBuildPathsSpaLoadingEffect} spaLoadingEffect - Loader inicial.
  * @property {SpaBuildPathsVanillaSpaCore} vanillaSpaCore - Motor vanilla.
  * @property {SpaBuildPathsApp} app - Salida de desarrollo para minificar.

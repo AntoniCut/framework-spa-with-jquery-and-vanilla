@@ -13,7 +13,7 @@ import 'dotenv/config';
 import spaConfig from './spa.config.js';
 
 //  -----  registro de tareas del paquete spa-build  -----
-import { registerGulp } from '@antonydev/spa-build/register-gulp.js';
+import { registerGulp } from '@antonydevtech/spa-build/register-gulp.js';
 
 
 /** - `tareas gulp registradas para este proyecto` */
@@ -32,7 +32,7 @@ export const {
     copyConfig,
     copyComponents,
     copyEngine,
-    copyFrameworkJqSpaCore,
+    copyFrameworkJquerySpaCore,
     copyFrameworkSpaLoadingEffect,
     copyFrameworkVanillaSpaCore,
     copyFonts,

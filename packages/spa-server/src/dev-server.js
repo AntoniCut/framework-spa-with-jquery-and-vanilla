@@ -30,7 +30,7 @@ import { pathToFileURL } from 'node:url';
 import { base } from './site-base.js';
 
 //  -----  validación y filtrado del shell por motor (SPEC 07)  -----
-import { normalizeEngine, resolveEngineShell } from './engine-shell.js';
+import { resolveConfiguredEngine, resolveEngineShell } from './engine-shell.js';
 
 //  -----  primer puerto libre a partir del de partida  -----
 import { findAvailablePort } from './find-available-port.js';
@@ -125,7 +125,7 @@ app.disable('x-powered-by');
  * --------------------------------------------
  * -----  `loadProjectEngine(projectRoot)`  -----
  * --------------------------------------------
- * - Lee spa.config.js y valida el motor elegido (default jQuery).
+ * - Lee spa.config.js y aplica SPA_ENGINE si tiene valor (default jQuery).
  * @param {string} projectRoot - Raíz del proyecto consumidor.
  * @return {Promise<'jquery' | 'vanilla'>} - `Motor válido`.
  */
@@ -138,12 +138,12 @@ const loadProjectEngine = async (projectRoot) => {
     const configModule = await import(configModuleUrl);
 
     //  -----  devolver el motor validado  -----
-    return normalizeEngine(configModule.default?.engine);
+    return resolveConfiguredEngine(configModule.default?.engine);
 };
 
 
 
-/** - `motor elegido en spa.config.js; cambiarlo exige reiniciar pnpm dev` */
+/** - `motor efectivo al arrancar; cambiar SPA_ENGINE o engine exige reiniciar pnpm dev` */
 const PROJECT_ENGINE = await loadProjectEngine(PROJECT_ROOT);
 
 

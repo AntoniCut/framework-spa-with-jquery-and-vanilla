@@ -5,17 +5,17 @@
 */
 
 
-//  -----  tipos del paquete jq-spa-core  -----
-/// <reference path="../../../packages/jq-spa-core/types/jq-spa-core-package.d.ts" />
+//  -----  tipos del paquete jquery-spa-core  -----
+/// <reference path="../../../packages/jquery-spa-core/types/jquery-spa-core-package.d.ts" />
 
 //  -----  tipos del paquete spa-loading-effect  -----
 /// <reference path="../../../packages/spa-loading-effect/types/spa-loading-effect-package.d.ts" />
 
 //  -----  efecto de carga inicial (framework spa-loading-effect)  -----
-import { effectLoadingPage } from '@antonydev/spa-loading-effect';
+import { effectLoadingPage } from '@antonydevtech/spa-loading-effect';
 
 //  -----  arranque del motor en el framework  -----
-import { start } from '@antonydev/jq-spa-core';
+import { start } from '@antonydevtech/jquery-spa-core';
 
 //  -----  configuración SPA del sitio  -----
 import { spa } from './spa.js';

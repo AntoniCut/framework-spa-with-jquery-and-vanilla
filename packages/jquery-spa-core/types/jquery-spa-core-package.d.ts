@@ -1,34 +1,34 @@
 /*
-    *  ---------------------------------------------------------------------  *
-    *  -----  jq-spa-core-package.d.ts  --  /types/jq-spa-core-package.d.ts  -----  *
-    *  ---------------------------------------------------------------------  *
+    *  -----------------------------------------------------------------------------------  *
+    *  -----  jquery-spa-core-package.d.ts  --  /types/jquery-spa-core-package.d.ts  -----  *
+    *  -----------------------------------------------------------------------------------  *
 */
 
 
-//  -----  resolución de tipos para imports @antonydev/jq-spa-core en checkJs  -----
-//  -----  `JqSpaCoreStartOptions` vive solo en jq-spa-core-start.d.js (@typedef)  -----
+//  -----  resolución de tipos para imports @antonydevtech/jquery-spa-core en checkJs  -----
+//  -----  `JquerySpaCoreStartOptions` vive solo en jquery-spa-core-start.d.js (@typedef)  -----
 
 
-/// <reference path="./jq-spa-core-start.d.js" />
+/// <reference path="./jquery-spa-core-start.d.js" />
 
 
-declare module '@antonydev/jq-spa-core' {
+declare module '@antonydevtech/jquery-spa-core' {
 
     /** - `arranque del motor jQuery + plugin SPA v5` */
-    export function start(options: JqSpaCoreStartOptions): void;
+    export function start(options: JquerySpaCoreStartOptions): void;
 
 }
 
 
-declare module '@antonydev/jq-spa-core/start.js' {
+declare module '@antonydevtech/jquery-spa-core/start.js' {
 
     /** - `arranque del motor jQuery + plugin SPA v5` */
-    export function start(options: JqSpaCoreStartOptions): void;
+    export function start(options: JquerySpaCoreStartOptions): void;
 
 }
 
 
-declare module '@antonydev/jq-spa-core/libs/jquery-module/loader/load-jquery-ui-by-import.js' {
+declare module '@antonydevtech/jquery-spa-core/libs/jquery-module/loader/load-jquery-ui-by-import.js' {
 
     /** - `carga bajo demanda de un módulo jQuery UI` */
     export function loadJQueryUILib(name: string): Promise<void>;

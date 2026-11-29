@@ -51,10 +51,10 @@ import { generateMarkdownShiki } from './generate-markdown-shiki.js';
 import { buildPaths } from './build-paths.js';
 
 //  -----  base pública del sitio, leída de SITE_BASE  -----
-import { base } from '@antonydev/spa-server/site-base.js';
+import { base } from '@antonydevtech/spa-server/site-base.js';
 
 //  -----  filtrado del shell por motor (SPEC 07)  -----
-import { resolveEngineShell } from '@antonydev/spa-server/engine-shell.js';
+import { resolveEngineShell } from '@antonydevtech/spa-server/engine-shell.js';
 
 
 //  -----  tipos de tareas gulp y vinyl  -----
@@ -668,16 +668,16 @@ export const createGulpTasks = ({ projectRoot, config }) => {
 
 
     /**
-     * --------------------------------------
-     * -----  `copyFrameworkJqSpaCore()`  -----
-     * --------------------------------------
-     * - Copia packages/jq-spa-core/src/ a app/framework/jq-spa-core/ (SPEC 04 paso 4).
+     * --------------------------------------------
+     * -----  `copyFrameworkJquerySpaCore()`  -----
+     * --------------------------------------------
+     * - Copia packages/jquery-spa-core/src/ a app/framework/jquery-spa-core/ (SPEC 04 paso 4).
      */
-    const copyFrameworkJqSpaCore = createCopyTask('copyFrameworkJqSpaCore', {
-        glob: paths.jqSpaCore.publish,
-        checkPath: paths.jqSpaCore.root,
-        base: paths.jqSpaCore.root,
-        destDir: paths.jqSpaCore.appDir,
+    const copyFrameworkJquerySpaCore = createCopyTask('copyFrameworkJquerySpaCore', {
+        glob: paths.jquerySpaCore.publish,
+        checkPath: paths.jquerySpaCore.root,
+        base: paths.jquerySpaCore.root,
+        destDir: paths.jquerySpaCore.appDir,
         binary: true,
     });
 
@@ -803,13 +803,13 @@ export const createGulpTasks = ({ projectRoot, config }) => {
      * ----------------------------------
      * -----  `copyVendorJQuery()`  -----
      * ----------------------------------
-     * - Copia el módulo minificado de jQuery al árbol framework/jq-spa-core.
+     * - Copia el módulo minificado de jQuery al árbol framework/jquery-spa-core.
      */
     const copyVendorJQuery = createCopyTask('copyVendorJQuery', {
         glob: paths.vendor.jqueryDistModule,
         checkPath: paths.vendor.jqueryDistModuleDir,
         base: paths.vendor.jqueryDistModuleDir,
-        destDir: paths.jqSpaCore.vendorJqueryDest,
+        destDir: paths.jquerySpaCore.vendorJqueryDest,
     });
 
 
@@ -818,13 +818,13 @@ export const createGulpTasks = ({ projectRoot, config }) => {
      * ------------------------------------
      * -----  `copyVendorJQueryUI()`  -----
      * ------------------------------------
-     * - Copia los módulos jQuery UI usados al árbol framework/jq-spa-core.
+     * - Copia los módulos jQuery UI usados al árbol framework/jquery-spa-core.
      */
     const copyVendorJQueryUI = createCopyTask('copyVendorJQueryUI', {
         glob: paths.vendor.jqueryUIUi,
         checkPath: paths.vendor.jqueryUIUiDir,
         base: paths.vendor.jqueryUIDir,
-        destDir: paths.jqSpaCore.vendorJqueryUiDest,
+        destDir: paths.jquerySpaCore.vendorJqueryUiDest,
     });
 
 
@@ -846,7 +846,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
      * - Copia solo el runtime del motor elegido en spa.config.js (SPEC 07).
      */
     const copyEngineFramework = paths.engine.name === 'jquery'
-        ? parallel(copyFrameworkJqSpaCore, copyVendorModules)
+        ? parallel(copyFrameworkJquerySpaCore, copyVendorModules)
         : copyFrameworkVanillaSpaCore;
 
 
@@ -1082,7 +1082,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         /** @type {Array<[string | string[], import('gulp').TaskFunction]>} - `observadores del runtime del motor elegido` */
         const engineFrameworkWatchers = paths.engine.name === 'jquery'
             ? [
-                [paths.jqSpaCore.publish, copyFrameworkJqSpaCore],
+                [paths.jquerySpaCore.publish, copyFrameworkJquerySpaCore],
                 [['package.json', 'pnpm-lock.yaml'], copyVendorModules],
             ]
             : [
@@ -1499,7 +1499,7 @@ export const createGulpTasks = ({ projectRoot, config }) => {
         copyServices,
         copyScripts,
         ...(paths.engine.name === 'jquery'
-            ? { copyFrameworkJqSpaCore, copyVendorJQuery, copyVendorJQueryUI }
+            ? { copyFrameworkJquerySpaCore, copyVendorJQuery, copyVendorJQueryUI }
             : { copyFrameworkVanillaSpaCore }),
         css,
         cssPages,

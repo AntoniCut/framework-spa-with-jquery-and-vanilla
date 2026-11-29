@@ -1,5 +1,5 @@
 {
-    "name": "@antonydev/spa-build",
+    "name": "@antonydevtech/spa-build",
     "version": "0.0.0",
     "private": true,
     "description": "Pipeline Gulp y generador Shiki para la SPA (piloto del workspace)",
@@ -14,7 +14,7 @@
     },
     "license": "ISC",
     "dependencies": {
-        "@antonydev/spa-server": "workspace:*",
+        "@antonydevtech/spa-server": "workspace:*",
         "del": "catalog:",
         "dotenv": "catalog:",
         "gulp": "catalog:",

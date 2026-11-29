@@ -12,10 +12,10 @@
 /// <reference path="../../../packages/spa-loading-effect/types/spa-loading-effect-package.d.ts" />
 
 //  -----  efecto de carga inicial (framework spa-loading-effect)  -----
-import { effectLoadingPage } from '@antonydev/spa-loading-effect';
+import { effectLoadingPage } from '@antonydevtech/spa-loading-effect';
 
 //  -----  arranque del motor vanilla en el framework  -----
-import { start } from '@antonydev/vanilla-spa-core';
+import { start } from '@antonydevtech/vanilla-spa-core';
 
 //  -----  configuración SPA del sitio  -----
 import { spa } from './spa.js';

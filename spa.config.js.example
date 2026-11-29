@@ -7,10 +7,11 @@
 
 
 /*
-    Plantilla de spa.config.js para @antonydev/spa-build (SPEC 03).
+    Plantilla de spa.config.js para @antonydevtech/spa-build (SPEC 03).
 
     - Copia este archivo a spa.config.js y ajusta solo lo que tu sitio necesite.
-    - Puertos, SITE_BASE y CHOKIDAR_* siguen en .env; no van aquí.
+    - Puertos, SITE_BASE, SPA_ENGINE y CHOKIDAR_* viven en .env.
+    - SPA_ENGINE, si tiene valor, gana sobre engine. Si falta o está vacía, manda engine.
     - Rutas son relativas a la raíz del proyecto (donde corre pnpm / gulp).
     - Hasta el paso 4 de SPEC 03 el gulpfile.js sigue usando paths internos;
       este archivo ya fija el contrato que consumirá el paquete spa-build.
@@ -27,7 +28,7 @@
  * -----  `jqueryUiWidgets`  -----
  * -------------------------
  * - Lista explícita de módulos jquery-ui/ui que el build copia a app/libs.
- * - En SPEC 04 pasará al paquete jq-spa-core; hasta entonces se mantiene aquí.
+ * - En SPEC 04 pasará al paquete jquery-spa-core; hasta entonces se mantiene aquí.
  */
 const jqueryUiWidgets = [
     'node_modules/jquery-ui/ui/version.js',
@@ -58,7 +59,7 @@ const jqueryUiWidgets = [
  */
 const spaBuildConfig = {
 
-    //  -----  motor del proyecto: 'jquery' o 'vanilla' (excluyentes; requiere reiniciar pnpm dev)  -----
+    //  -----  motor por defecto. SPA_ENGINE en .env lo pisa si tiene valor  -----
     engine: 'jquery',
 
     //  -----  dirs: orígenes y carpetas de salida del pipeline  -----
@@ -104,8 +105,8 @@ const spaBuildConfig = {
 
     //  -----  framework: cores del navegador; solo se publica el del engine elegido  -----
     framework: {
-        jqSpaCore: 'packages/jq-spa-core/src',
-        jqSpaCoreApp: 'app/framework/jq-spa-core',
+        jquerySpaCore: 'packages/jquery-spa-core/src',
+        jquerySpaCoreApp: 'app/framework/jquery-spa-core',
         vanillaSpaCore: 'packages/vanilla-spa-core/src',
         vanillaSpaCoreApp: 'app/framework/vanilla-spa-core',
         spaLoadingEffect: 'packages/spa-loading-effect/src',

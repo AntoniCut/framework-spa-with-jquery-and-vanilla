@@ -5,11 +5,11 @@
 */
 
 
-//  -----  resolución de tipos para imports @antonydev/spa-build/* en checkJs  -----
+//  -----  resolución de tipos para imports @antonydevtech/spa-build/* en checkJs  -----
 /// <reference path="./spa-build-config.d.js" />
 
 
-declare module '@antonydev/spa-build/generate-markdown-shiki.js' {
+declare module '@antonydevtech/spa-build/generate-markdown-shiki.js' {
 
     /** - `genera bloques shiki según spa.config.js y las rutas del proyecto` */
     export function generateMarkdownShiki(options: {
@@ -20,7 +20,7 @@ declare module '@antonydev/spa-build/generate-markdown-shiki.js' {
 }
 
 
-declare module '@antonydev/spa-build/register-gulp.js' {
+declare module '@antonydevtech/spa-build/register-gulp.js' {
 
     /** - `registra las tareas gulp del sitio (SPEC 03 paso 4)` */
     export function registerGulp(options: {

@@ -7,7 +7,7 @@
 
 import { base } from '../../routes/paths.js';
 import { routeManifest } from '../../routes/route-manifest.js';
-import { spaLoaderContentHtml } from '@antonydev/vanilla-spa-core';
+import { spaLoaderContentHtml } from '@antonydevtech/vanilla-spa-core';
 
 
 

@@ -1,13 +1,13 @@
 /*
-    *  --------------------------------------------------------------  *
-    *  -----  start.js  --  /packages/jq-spa-core/src/start.js  -----  *
-    *  --------------------------------------------------------------  *
+    *  ------------------------------------------------------------------  *
+    *  -----  start.js  --  /packages/jquery-spa-core/src/start.js  -----  *
+    *  ------------------------------------------------------------------  *
 */
 
 
 
 //  -----  tipos de arranque del core  -----
-/// <reference path="../types/jq-spa-core-start.d.js" />
+/// <reference path="../types/jquery-spa-core-start.d.js" />
 
 //  -----  globals jQuery tras los loaders  -----
 /// <reference path="./libs/jquery/jquery-global.d.ts" />
@@ -182,7 +182,7 @@ const loadJQueryModule = (initSpa) => {
  * -----  `start()`  -----
  * -----------------------
  * - Punto de entrada del core: carga jQuery, registra el plugin e invoca initSpa.
- * @param {JqSpaCoreStartOptions} options - Modo ESM o classic y callback del sitio.
+ * @param {JquerySpaCoreStartOptions} options - Modo ESM o classic y callback del sitio.
  * @return {void}
  */
 export const start = (options) => {
@@ -190,7 +190,7 @@ export const start = (options) => {
     //  -----  validar que el sitio pasó initSpa  -----
     if (typeof options?.initSpa !== 'function') {
         //  -----  lanzar error explícito  -----
-        throw new Error('@antonydev/jq-spa-core: start() requiere options.initSpa (función)');
+        throw new Error('@antonydevtech/jquery-spa-core: start() requiere options.initSpa (función)');
     }
 
     /** - `true: módulo ESM; false: fallback CDN clásico` */

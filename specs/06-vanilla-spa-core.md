@@ -1,14 +1,14 @@
-# SPEC 06 — `@antonydev/vanilla-spa-core`
+# SPEC 06 — `@antonydevtech/vanilla-spa-core`
 
 > **Estado:** Implementado
-> **Depende de:** SPEC 04 implementada (`specs/04-jq-spa-core.md`), SPEC 05 implementada (`specs/05-spa-loading-effect.md`)
+> **Depende de:** SPEC 04 implementada (`specs/04-jquery-spa-core.md`), SPEC 05 implementada (`specs/05-spa-loading-effect.md`)
 > **Referencia:** plugin `spa-loader-content-html` v5 de JS-SPA-V5 (`spa-loader-content-html-v5/src/plugins/spa-loader-content-html/v5/spa-loader-content-html.js`) y `workflow/2026-11-28-js-spa-v5-pendiente.md`
 > **Fecha:** 2026-11-28
-> **Objetivo:** Extraer el motor SPA vanilla del plugin de JS-SPA-V5 a `@antonydev/vanilla-spa-core`, con el mismo contrato de rutas y opciones del proyecto, sin jQuery y sin acoplarse al API Node.
+> **Objetivo:** Extraer el motor SPA vanilla del plugin de JS-SPA-V5 a `@antonydevtech/vanilla-spa-core`, con el mismo contrato de rutas y opciones del proyecto, sin jQuery y sin acoplarse al API Node.
 
 ## Por qué existe
 
-El monorepo ya empaqueta el motor jQuery (`jq-spa-core`); el motor vanilla vive duplicado en JS-SPA-V5 y no se puede reutilizar. `src/routes/` es compartido por ambos motores: la única entrada específica de jQuery es `libs` (módulos jQuery UI). El motor vanilla debe ignorarla; el soporte de librerías vanilla va en otra spec.
+El monorepo ya empaqueta el motor jQuery (`jquery-spa-core`); el motor vanilla vive duplicado en JS-SPA-V5 y no se puede reutilizar. `src/routes/` es compartido por ambos motores: la única entrada específica de jQuery es `libs` (módulos jQuery UI). El motor vanilla debe ignorarla; el soporte de librerías vanilla va en otra spec.
 
 El `workflow/2026-11-28-js-spa-v5-pendiente.md` solo documenta el artefacto `.deploy-api/` y el paquete `javascript-node-api` de JS-SPA-V5. No define el motor vanilla ni el API de este repo (`jquery-node-api`).
 
@@ -16,8 +16,8 @@ El `workflow/2026-11-28-js-spa-v5-pendiente.md` solo documenta el artefacto `.de
 
 **Entra:**
 
-- Crear `packages/vanilla-spa-core/` con nombre npm `@antonydev/vanilla-spa-core` (`"type": "module"`, `"private": true`), `src/start.js`, `src/spa-loader-content-html.js`, `types/` y `test/`.
-- Registrar el paquete en `pnpm-workspace.yaml` y `"@antonydev/vanilla-spa-core": "workspace:*"` en `devDependencies` de la raíz.
+- Crear `packages/vanilla-spa-core/` con nombre npm `@antonydevtech/vanilla-spa-core` (`"type": "module"`, `"private": true`), `src/start.js`, `src/spa-loader-content-html.js`, `types/` y `test/`.
+- Registrar el paquete en `pnpm-workspace.yaml` y `"@antonydevtech/vanilla-spa-core": "workspace:*"` en `devDependencies` de la raíz.
 - API pública:
     - `spaLoaderContentHtml(options)` — fiel a la referencia; opciones `{ routeManifest, routeModulesBase, base }`.
     - `start(options)` — entrada del paquete; si recibe `initSpa`, lo invoca; si recibe las opciones del motor, llama a `spaLoaderContentHtml`.
@@ -39,7 +39,7 @@ El `workflow/2026-11-28-js-spa-v5-pendiente.md` solo documenta el artefacto `.de
     - `libs` se ignora; el desarrollador no debe declararlo en vanilla.
     - `MarkdownShikiHtml`/`pagesComponents` opcionales.
     - Sin `innerHTML`: `DOMParser` + `DocumentFragment` + `replaceChildren`/`textContent`.
-- Tipos: `VanillaSpaCoreOptions`, `VanillaSpaCoreStartOptions`, `VanillaSpaCoreRoute`, `VanillaSpaCoreRouteManifest` y `VanillaSpaCorePreloadPayload`; `vanilla-spa-core-package.d.ts` con los módulos `@antonydev/vanilla-spa-core`, `/start.js` y `/spa-loader-content-html.js`. `jsconfig.json` incluye `packages/vanilla-spa-core`.
+- Tipos: `VanillaSpaCoreOptions`, `VanillaSpaCoreStartOptions`, `VanillaSpaCoreRoute`, `VanillaSpaCoreRouteManifest` y `VanillaSpaCorePreloadPayload`; `vanilla-spa-core-package.d.ts` con los módulos `@antonydevtech/vanilla-spa-core`, `/start.js` y `/spa-loader-content-html.js`. `jsconfig.json` incluye `packages/vanilla-spa-core`.
 - Fixture de verificación: `test/fixture/` y `test/server.js` (Node, sin dependencias) con rutas de ejemplo, components, pagesComponents, MarkdownShiki, estilos, scripts, 404, back/forward y clics rápidos.
 - Actualizar `specs/arquitectura/01-framework-en-paquetes.md` con el paquete y la decisión.
 
@@ -106,7 +106,7 @@ Cada paso deja el paquete sintácticamente válido y el fixture avanzando.
 - [x] `spaLoaderContentHtml(options)` y `start({ initSpa })` funcionan según el contrato.
 - [x] `node --check` termina con código 0 en los JS del paquete.
 - [x] `rg 'innerHTML' packages/vanilla-spa-core` no encuentra asignaciones en el código (solo texto de docs si aplica).
-- [x] `rg 'jquery|@antonydev/jq-spa-core|javascript-node-api|api/' packages/vanilla-spa-core` no encuentra imports ni dependencias.
+- [x] `rg 'jquery|@antonydevtech/jquery-spa-core|javascript-node-api|api/' packages/vanilla-spa-core` no encuentra imports ni dependencias.
 - [x] El fixture carga la ruta inicial y pinta `components`, `pagesComponents` y `MarkdownShikiHtml`.
 - [x] Click `a[data-id]` navega sin recargar, actualiza URL, título, favicon, header/footer y estilos.
 - [x] Click `a[data-route]` navega por archivo de ruta.
@@ -125,7 +125,7 @@ Cada paso deja el paquete sintácticamente válido y el fixture avanzando.
 |---|---|
 | `node --check` del motor y del fixture | OK |
 | `pnpm build` | OK; 59 bloques Shiki; demo jQuery sin cambios |
-| `pnpm install` | `Scope: all 7 workspace projects`; `@antonydev/vanilla-spa-core` linkeado |
+| `pnpm install` | `Scope: all 7 workspace projects`; `@antonydevtech/vanilla-spa-core` linkeado |
 | `node packages/vanilla-spa-core/test/server.js` | fixture en `http://127.0.0.1:4173/test/fixture/` |
 | Home | header/footer, page component, Shiki, imagen relativa reescrita a `/test/fixture/assets/logo.svg`, scripts clásico + módulo + `isModule`, `route-loaded` + `first-route-loaded`, 1 View Transition |
 | Click `data-id` About | `/test/fixture/about`, state `{id:"about", path:"/test/fixture/about", routeFile:"route-about"}`, título/header, estilo de home eliminado |
@@ -134,13 +134,13 @@ Cada paso deja el paquete sintácticamente válido y el fixture avanzando.
 | Slow + About a 100 ms | queda About, `#slowPage` ausente, `⏭️ Navegación abortada por una nueva navegación: slow` |
 | 404 en `/test/fixture/missing` | `#notFound`, título 404, URL intacta |
 | Navbar | abre/cierra, body overflow y clic fuera |
-| `rg 'innerHTML'` / `rg 'jquery|@antonydev/jq-spa-core|javascript-node-api|api/'` | sin coincidencias |
+| `rg 'innerHTML'` / `rg 'jquery|@antonydevtech/jquery-spa-core|javascript-node-api|api/'` | sin coincidencias |
 | Consola | 0 errores |
 
 ## Decisiones
 
 - **Sí:** port fiel de la referencia en un solo archivo de motor (`spa-loader-content-html.js`) y `start.js` fino. Reduce el riesgo de deriva; la división en módulos va en otra spec.
-- **Sí:** `spaLoaderContentHtml` + `start({ initSpa })`. Mantiene la API de la referencia y la simetría con `jq-spa-core`.
+- **Sí:** `spaLoaderContentHtml` + `start({ initSpa })`. Mantiene la API de la referencia y la simetría con `jquery-spa-core`.
 - **Sí:** `components` acepta selector o id pelado. El repo usa `#id`; la referencia usa id pelado.
 - **Sí:** `scripts` acepta `type: 'module'` e `isModule`. El repo usa `type`; la referencia usa `isModule`.
 - **Sí:** `libs` se ignora en silencio. El contrato compartido de `src/routes/` lo declara para jQuery; en vanilla el desarrollador no debe usarlo. Un warning por navegación sería ruido.

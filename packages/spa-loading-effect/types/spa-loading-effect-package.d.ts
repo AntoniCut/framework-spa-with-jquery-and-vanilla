@@ -5,13 +5,13 @@
 */
 
 
-//  -----  resolución de tipos para imports @antonydev/spa-loading-effect en checkJs  -----
+//  -----  resolución de tipos para imports @antonydevtech/spa-loading-effect en checkJs  -----
 
 
 /// <reference path="./spa-loading-effect.d.js" />
 
 
-declare module '@antonydev/spa-loading-effect' {
+declare module '@antonydevtech/spa-loading-effect' {
 
     /** - `oculta el loader tras la primera ruta o timeout` */
     export function effectLoadingPage(): void;
@@ -19,7 +19,7 @@ declare module '@antonydev/spa-loading-effect' {
 }
 
 
-declare module '@antonydev/spa-loading-effect/effect-loading-page.js' {
+declare module '@antonydevtech/spa-loading-effect/effect-loading-page.js' {
 
     /** - `oculta el loader tras la primera ruta o timeout` */
     export function effectLoadingPage(): void;
