@@ -60,19 +60,19 @@ importers:
         specifier: ^1.14.2
         version: 1.14.2
     devDependencies:
-      '@antonydev/jq-spa-core':
+      '@antonydevtech/jquery-spa-core':
         specifier: workspace:*
-        version: link:packages/jq-spa-core
-      '@antonydev/spa-build':
+        version: link:packages/jquery-spa-core
+      '@antonydevtech/spa-build':
         specifier: workspace:*
         version: link:packages/spa-build
-      '@antonydev/spa-loading-effect':
+      '@antonydevtech/spa-loading-effect':
         specifier: workspace:*
         version: link:packages/spa-loading-effect
-      '@antonydev/spa-server':
+      '@antonydevtech/spa-server':
         specifier: workspace:*
         version: link:packages/spa-server
-      '@antonydev/vanilla-spa-core':
+      '@antonydevtech/vanilla-spa-core':
         specifier: workspace:*
         version: link:packages/vanilla-spa-core
       '@types/gulp':
@@ -112,11 +112,11 @@ importers:
         specifier: 'catalog:'
         version: 3.24.5(@types/node@26.6.4)
 
-  packages/jq-spa-core: {}
+  packages/jquery-spa-core: {}
 
   packages/spa-build:
     dependencies:
-      '@antonydev/spa-server':
+      '@antonydevtech/spa-server':
         specifier: workspace:*
         version: link:../spa-server
       del:

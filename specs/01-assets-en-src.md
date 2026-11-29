@@ -33,7 +33,7 @@ Antes de extraer `server/` y Gulp a paquetes, el proyecto tiene que seguir una s
 
 **Fuera de alcance (para specs futuras):**
 
-- Extraer `server/` a `@antonydev/spa-server` (SPEC 02).
+- Extraer `server/` a `@antonydevtech/spa-server` (SPEC 02).
 - Cualquier cambio en el plugin SPA. El comentario de la línea 800 sobre `../../../assets/...` es un ejemplo genérico y no se toca.
 - Reorganizar el contenido interno de `assets/` (`favicon/`, `fonts/`, `img/`).
 - Cambiar las carpetas vacías `src/fonts/` y `src/pdfs/` que ya declara Gulp.

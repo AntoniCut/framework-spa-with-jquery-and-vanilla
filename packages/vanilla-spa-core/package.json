@@ -1,5 +1,5 @@
 {
-    "name": "@antonydev/vanilla-spa-core",
+    "name": "@antonydevtech/vanilla-spa-core",
     "version": "0.0.0",
     "private": true,
     "description": "Motor SPA vanilla, sin jQuery, para el navegador (piloto del workspace)",

@@ -21,13 +21,13 @@ El día que se publiquen en npm solo cambia esa versión.
 
 | Paquete | Contenido | Corre en |
 |---|---|---|
-| `@antonydev/spa-server` | `server/` (dev, preview, stop, puerto libre) y `src/config/site-base.js` | Node, solo local |
-| `@antonydev/spa-build` | Tareas de `gulpfile.js` y motor de `generate-markdown-shiki.js` | Node, build |
-| `@antonydev/spa-loading-effect` | `packages/spa-loading-effect/src/` → `app/framework/spa-loading-effect/` | Navegador |
-| `@antonydev/jq-spa-core` | `packages/jq-spa-core/src/` (libs jQuery, loaders ESM, plugin SPA v5, `start()`) → `app/framework/jq-spa-core/` | Navegador |
-| `@antonydev/vanilla-spa-core` | `packages/vanilla-spa-core/src/` (motor SPA vanilla, sin jQuery, `start()` y `spaLoaderContentHtml()`) → `app/framework/vanilla-spa-core/` | Navegador |
+| `@antonydevtech/spa-server` | `server/` (dev, preview, stop, puerto libre) y `src/config/site-base.js` | Node, solo local |
+| `@antonydevtech/spa-build` | Tareas de `gulpfile.js` y motor de `generate-markdown-shiki.js` | Node, build |
+| `@antonydevtech/spa-loading-effect` | `packages/spa-loading-effect/src/` → `app/framework/spa-loading-effect/` | Navegador |
+| `@antonydevtech/jquery-spa-core` | `packages/jquery-spa-core/src/` (libs jQuery, loaders ESM, plugin SPA v5, `start()`) → `app/framework/jquery-spa-core/` | Navegador |
+| `@antonydevtech/vanilla-spa-core` | `packages/vanilla-spa-core/src/` (motor SPA vanilla, sin jQuery, `start()` y `spaLoaderContentHtml()`) → `app/framework/vanilla-spa-core/` | Navegador |
 
-`spa-server`, `spa-build` y `spa-loading-effect` no dependen de jQuery y se diseñan para que JS-SPA-V5 los consuma igual. `jq-spa-core` y `vanilla-spa-core` son **motores excluyentes**: el proyecto elige uno en `spa.config.js` → `engine`.
+`spa-server`, `spa-build` y `spa-loading-effect` no dependen de jQuery y se diseñan para que JS-SPA-V5 los consuma igual. `jquery-spa-core` y `vanilla-spa-core` son **motores excluyentes**: `SPA_ENGINE` elige uno y, si no tiene valor, manda `spa.config.js` → `engine`.
 
 ## Qué queda en el proyecto
 
@@ -49,9 +49,9 @@ El día que se publiquen en npm solo cambia esa versión.
 El navegador no resuelve `node_modules` y el proyecto no usa bundler.
 
 1. El proyecto elige `engine: 'jquery' | 'vanilla'` en `spa.config.js`.
-2. `@antonydev/spa-build` copia los archivos de navegador del **motor elegido** a `app/framework/<paquete>/` y su entrada a `app/engines/<engine>/`.
+2. `@antonydevtech/spa-build` copia los archivos de navegador del **motor elegido** a `app/framework/<paquete>/` y su entrada a `app/engines/<engine>/`.
 3. `index.html` declara un import map por motor dentro de su bloque `@engine:*`; dev/build dejan solo el motor elegido.
-4. El código del desarrollador importa por nombre: `import { start } from '@antonydev/jq-spa-core'` o `from '@antonydev/vanilla-spa-core'`.
+4. El código del desarrollador importa por nombre: `import { start } from '@antonydevtech/jquery-spa-core'` o `from '@antonydevtech/vanilla-spa-core'`.
 
 Las URLs del import map son relativas al `<base href>`, así que siguen la regla de `SITE_BASE` sin hardcodear el prefijo.
 
@@ -70,11 +70,11 @@ Las URLs del import map son relativas al `<base href>`, así que siguen la regla
 | Spec | Objetivo |
 |---|---|
 | SPEC 01 — `assets/` en `src/` | Mover `assets/` a `src/assets/` y servirlo desde `app/assets/` |
-| SPEC 02 — `@antonydev/spa-server` | Extraer `server/` y `site-base.js` al primer paquete del workspace |
-| SPEC 03 — `@antonydev/spa-build` | Convertir `gulpfile.js` y el motor de Shiki en paquete configurable con `spa.config.js` |
-| SPEC 04 — `@antonydev/jq-spa-core` | Empaquetar jQuery, el plugin v5 y `start()`, y añadir el import map |
-| SPEC 05 — `@antonydev/spa-loading-effect` | Empaquetar el efecto de loading |
-| SPEC 06 — `@antonydev/vanilla-spa-core` | Extraer el motor SPA vanilla del plugin de JS-SPA-V5 |
+| SPEC 02 — `@antonydevtech/spa-server` | Extraer `server/` y `site-base.js` al primer paquete del workspace |
+| SPEC 03 — `@antonydevtech/spa-build` | Convertir `gulpfile.js` y el motor de Shiki en paquete configurable con `spa.config.js` |
+| SPEC 04 — `@antonydevtech/jquery-spa-core` | Empaquetar jQuery, el plugin v5 y `start()`, y añadir el import map |
+| SPEC 05 — `@antonydevtech/spa-loading-effect` | Empaquetar el efecto de loading |
+| SPEC 06 — `@antonydevtech/vanilla-spa-core` | Extraer el motor SPA vanilla del plugin de JS-SPA-V5 |
 | SPEC 07 — Selector de motor | Elegir `jquery` o `vanilla` desde `spa.config.js` y publicar solo el elegido |
 | SPEC 08 — Librerías vanilla | Equivalente a `libs` para el motor vanilla (futura) |
 | SPEC 09 — Documentación | Actualizar `AGENTS.md`, el README y la guía para crear un proyecto nuevo |
@@ -86,14 +86,14 @@ La ejecución de cada spec se sigue con ODD en `odd/tasks/<spec>.md`, que refere
 
 - **Sí:** documento de arquitectura más una spec por paquete. Cada spec cabe en una PR revisable.
 - **No:** una sola spec con todo. Toca más de tres zonas y no cabe en una PR.
-- **Sí:** `packages/*` dentro de este repo como piloto, con scope `@antonydev/*`. Se extraen a un repo propio cuando JS-SPA-V5 los adopte.
+- **Sí:** `packages/*` dentro de este repo como piloto, con scope `@antonydevtech/*`. Se extraen a un repo propio cuando JS-SPA-V5 los adopte.
 - **No:** repo del framework desde el primer día. Es más fricción mientras la forma de los paquetes no está probada.
 - **Sí:** Gulp copia a `app/framework/<paquete>/` y un import map da los nombres. Mantiene el modelo sin bundler.
 - **No:** imports con rutas relativas a `app/framework/`. Atan el código del desarrollador a la ruta física.
 - **No:** bundler (esbuild o Vite) para resolver `node_modules`. Cambia el modelo de build del prototipo.
 - **Sí:** el arranque de la entrada del motor (modo módulo, fallback CDN, precarga de jQuery UI en jQuery; fetch y View Transitions en vanilla) pasa al core como `start()`.
 - **Sí:** cinco paquetes. jQuery y su plugin van juntos porque el plugin no funciona sin jQuery; el motor vanilla va separado.
-- **Sí:** dos motores excluyentes, `jquery` y `vanilla`. El proyecto elige uno en `spa.config.js` → `engine`.
+- **Sí:** dos motores excluyentes, `jquery` y `vanilla`. `SPA_ENGINE` elige uno y, si no tiene valor, manda `spa.config.js` → `engine`.
 - **Sí:** plantillas por motor en `src/engines/<engine>/main.js` y `spa.js`; el build copia solo la elegida.
 - **Sí:** un shell con bloques `@engine:*`; dev/build dejan solo el motor elegido.
 - **No:** publicar ambos motores en `app/` o `dist/`.

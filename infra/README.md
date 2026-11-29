@@ -1,6 +1,6 @@
 # infra/ — configuración del servidor de producción
 
-El runtime de desarrollo y preview vive en `packages/spa-server/` (`@antonydev/spa-server`). Esta carpeta describe el proceso Node que atiende `{SITE_BASE}/api` en el VPS (este demo: `/framework-spa-with-jquery-and-vanilla/api/`). Nada de `infra/` se ejecuta con `pnpm dev` ni con `pnpm preview`.
+El runtime de desarrollo y preview vive en `packages/spa-server/` (`@antonydevtech/spa-server`). Esta carpeta describe el proceso Node que atiende `{SITE_BASE}/api` en el VPS (este demo: `/framework-spa-with-jquery-and-vanilla/api/`). Nada de `infra/` se ejecuta con `pnpm dev` ni con `pnpm preview`.
 
 ```
 infra/

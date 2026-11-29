@@ -1,5 +1,5 @@
 {
-    "name": "@antonydev/spa-server",
+    "name": "@antonydevtech/spa-server",
     "version": "0.0.0",
     "private": true,
     "description": "Servidores de desarrollo y preview locales para la SPA (piloto del workspace)",

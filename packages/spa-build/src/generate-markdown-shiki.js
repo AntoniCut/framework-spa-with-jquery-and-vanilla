@@ -48,7 +48,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 
 //  -----  base pública del sitio, leída de SITE_BASE  -----
-import { base } from '@antonydev/spa-server/site-base.js';
+import { base } from '@antonydevtech/spa-server/site-base.js';
 
 
 //  -----  tipos de las rutas del proyecto  -----

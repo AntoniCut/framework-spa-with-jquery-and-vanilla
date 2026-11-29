@@ -23,7 +23,7 @@ Con dos motores, el framework no puede publicar los dos a la vez: el desarrollad
     - Tipos `SpaBuildEngine`, `SpaBuildConfig.engine`, `SpaBuildFramework.vanillaSpaCore*`, paths `engine`/`vanillaSpaCore`.
     - `copyEngine` (copia `src/engines/<engine>/**/*` → `app/engines/<engine>/`).
     - `copyFrameworkVanillaSpaCore`.
-    - Copia condicional: jQuery → `copyFrameworkJqSpaCore` + `copyVendorModules`; vanilla → `copyFrameworkVanillaSpaCore`; siempre `copyFrameworkSpaLoadingEffect`.
+    - Copia condicional: jQuery → `copyFrameworkJquerySpaCore` + `copyVendorModules`; vanilla → `copyFrameworkVanillaSpaCore`; siempre `copyFrameworkSpaLoadingEffect`.
     - `buildSources`, `copyAll`, `watchSrc` y exports condicionales.
     - `minifyRootIndex` filtra el shell por motor antes de `%SITE_BASE%` y htmlmin.
 - `packages/spa-server`:
@@ -33,8 +33,8 @@ Con dos motores, el framework no puede publicar los dos a la vez: el desarrollad
     - `preview` sigue sirviendo `dist/index.html` ya filtrado.
 - `index.html`:
     - Bloques `<!-- @engine:jquery:start --> ... <!-- @engine:jquery:end -->` y `<!-- @engine:vanilla:start --> ... <!-- @engine:vanilla:end -->`.
-    - jQuery: preload/stylesheet de jQuery UI themes, import map `@antonydev/jq-spa-core` + `/` + `@antonydev/spa-loading-effect`, entry `app/engines/jquery/main.js`.
-    - Vanilla: import map `@antonydev/vanilla-spa-core` + `/` + `@antonydev/spa-loading-effect`, entry `app/engines/vanilla/main.js`.
+    - jQuery: preload/stylesheet de jQuery UI themes, import map `@antonydevtech/jquery-spa-core` + `/` + `@antonydevtech/spa-loading-effect`, entry `app/engines/jquery/main.js`.
+    - Vanilla: import map `@antonydevtech/vanilla-spa-core` + `/` + `@antonydevtech/spa-loading-effect`, entry `app/engines/vanilla/main.js`.
     - El resto del shell (base, loader, layout, globals) queda compartido.
 - `jsconfig`, `AGENTS.md`, `README.md`, `specs/arquitectura/01-framework-en-paquetes.md`.
 
@@ -53,8 +53,8 @@ Con dos motores, el framework no puede publicar los dos a la vez: el desarrollad
 // spa.config.js
 engine: 'jquery', // 'jquery' | 'vanilla'
 framework: {
-    jqSpaCore: 'packages/jq-spa-core/src',
-    jqSpaCoreApp: 'app/framework/jq-spa-core',
+    jquerySpaCore: 'packages/jquery-spa-core/src',
+    jquerySpaCoreApp: 'app/framework/jquery-spa-core',
     vanillaSpaCore: 'packages/vanilla-spa-core/src',
     vanillaSpaCoreApp: 'app/framework/vanilla-spa-core',
     spaLoadingEffect: 'packages/spa-loading-effect/src',
@@ -84,9 +84,9 @@ Cada paso deja `pnpm refresh`/`pnpm build` funcionando para el motor jQuery.
 ## Criterios de aceptación
 
 - [ ] `spa.config.js` expone `engine` con default `'jquery'`; un valor inválido falla con error claro.
-- [ ] `engine: 'jquery'`: `pnpm dev` y `pnpm preview` mantienen el demo actual; `app/framework/` solo tiene `jq-spa-core` + `spa-loading-effect`; el `index.html` servido tiene solo el import map/entry jQuery.
-- [ ] `engine: 'vanilla'`: `pnpm refresh` deja `app/framework/vanilla-spa-core/` + `spa-loading-effect`; `app/framework/jq-spa-core/` no existe; el `index.html` servido tiene solo el import map/entry vanilla.
-- [ ] `pnpm build` con vanilla incluye `dist/app/framework/vanilla-spa-core/` y no `dist/app/framework/jq-spa-core/`; con jQuery, al revés.
+- [ ] `engine: 'jquery'`: `pnpm dev` y `pnpm preview` mantienen el demo actual; `app/framework/` solo tiene `jquery-spa-core` + `spa-loading-effect`; el `index.html` servido tiene solo el import map/entry jQuery.
+- [ ] `engine: 'vanilla'`: `pnpm refresh` deja `app/framework/vanilla-spa-core/` + `spa-loading-effect`; `app/framework/jquery-spa-core/` no existe; el `index.html` servido tiene solo el import map/entry vanilla.
+- [ ] `pnpm build` con vanilla incluye `dist/app/framework/vanilla-spa-core/` y no `dist/app/framework/jquery-spa-core/`; con jQuery, al revés.
 - [ ] `pnpm dev` con vanilla sirve `app/engines/vanilla/main.js` y el fixture del paquete sigue funcionando.
 - [ ] `src/routes/` no cambia; `libs` se ignora en vanilla.
 - [ ] Cambiar `engine` requiere reiniciar `pnpm dev` y está documentado.
@@ -97,7 +97,7 @@ Cada paso deja `pnpm refresh`/`pnpm build` funcionando para el motor jQuery.
 
 ## Decisiones
 
-- **Sí:** `spa.config.js` → `engine`. Es configuración de proyecto/build; `.env` queda para puertos y `SITE_BASE`.
+- **Sí:** `spa.config.js` → `engine`. Es configuración de proyecto/build; `.env` queda para puertos y `SITE_BASE`. SPEC 08 añade `SPA_ENGINE`: si tiene valor, gana sobre `engine`.
 - **Sí:** `src/engines/<engine>/main.js` + `spa.js`. Cada motor tiene su entrada y su config; el build copia solo el elegido.
 - **Sí:** shell con marcadores. Un solo `index.html` mantiene el layout compartido.
 - **Sí:** helper compartido en `spa-server`. Evita duplicar el parser de bloques en dev y build.

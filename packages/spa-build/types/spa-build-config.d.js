@@ -91,8 +91,8 @@
  * -----  `SpaBuildFramework`  -----
  * ----------------------------------
  * @typedef {Object} SpaBuildFramework - Fuentes del runtime del navegador en workspace (SPEC 04).
- * @property {string} jqSpaCore - Raíz publicable bajo packages/jq-spa-core/src (libs y plugin SPA).
- * @property {string} [jqSpaCoreApp] - Destino bajo app/ (p. ej. app/framework/jq-spa-core).
+ * @property {string} jquerySpaCore - Raíz publicable bajo packages/jquery-spa-core/src (libs y plugin SPA).
+ * @property {string} [jquerySpaCoreApp] - Destino bajo app/ (p. ej. app/framework/jquery-spa-core).
  * @property {string} [vanillaSpaCore] - Raíz publicable del paquete vanilla-spa-core (SPEC 06).
  * @property {string} [vanillaSpaCoreApp] - Destino bajo app/framework/vanilla-spa-core.
  * @property {string} [spaLoadingEffect] - Raíz publicable del paquete spa-loading-effect (SPEC 05).
@@ -125,7 +125,7 @@
  * @property {SpaBuildRoot} root - index.html y .htaccess.
  * @property {SpaBuildConvertImages} convertImages - Conversión AVIF de capturas.
  * @property {SpaBuildVendor} vendor - Vendors copiados desde node_modules.
- * @property {SpaBuildFramework} [framework] - Runtime jq-spa-core hasta copyFramework (SPEC 04 paso 4).
+ * @property {SpaBuildFramework} [framework] - Runtime jquery-spa-core hasta copyFramework (SPEC 04 paso 4).
  * @property {SpaBuildExtraCopyEntry[]} extraCopy - Copias opcionales; vacío en el piloto.
  */
 

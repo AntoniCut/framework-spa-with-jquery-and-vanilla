@@ -1,6 +1,6 @@
 # Publicar `@antonydevtech/spa-loading-effect`
 
-> Estado: guía de la primera publicación. El paquete sigue en `0.0.0`, `"private": true` y el `name` local sigue siendo `@antonydev/spa-loading-effect`.
+> Estado: guía de la primera publicación. El paquete sigue en `0.0.0`, `"private": true` y el `name` local sigue siendo `@antonydevtech/spa-loading-effect`.
 > Fecha: 2026-11-29
 > Usuario npm: `antonydevtech`. El scope publicado es `@antonydevtech`.
 > Alcance: solo este paquete. El demo local sigue resolviendo `workspace:*`.
@@ -14,7 +14,7 @@ La URL canónica en GitHub, a 2026-11-29 10:59, es `https://github.com/AntoniCut
 ## Camino corto
 
 1. Crear la cuenta `antonydevtech` en npmjs.com, verificar el email y activar 2FA.
-2. Cambiar `name` a `@antonydevtech/spa-loading-effect`, quitar `"private": true`, subir la versión a `0.1.0` y añadir `files`, `publishConfig` y `repository`.
+2. El `name` ya es `@antonydevtech/spa-loading-effect`. Quitar `"private": true`, subir la versión a `0.1.0` y añadir `files`, `publishConfig` y `repository`.
 3. Añadir `packages/spa-loading-effect/README.md` (es la página que ve npmjs.com).
 4. `pnpm pack` y revisar el `.tgz`.
 5. `pnpm publish --dry-run` y, si el listado es el esperado, `pnpm publish --access public`.
@@ -23,7 +23,7 @@ La URL canónica en GitHub, a 2026-11-29 10:59, es `https://github.com/AntoniCut
 
 | Campo | Hoy | Para publicar |
 | --- | --- | --- |
-| `name` | `@antonydev/spa-loading-effect` | `@antonydevtech/spa-loading-effect` |
+| `name` | `@antonydevtech/spa-loading-effect` | `@antonydevtech/spa-loading-effect` |
 | `version` | `0.0.0` | `0.1.0` |
 | `private` | `true` | quitar la clave |
 | `exports` | `"."` y `"./effect-loading-page.js"` → `src/effect-loading-page.js` | se queda |
@@ -67,9 +67,9 @@ No hace falta `.npmrc` en el repo. El login vive en `~/.npmrc` de la máquina.
 
 Una versión publicada no se puede volver a subir. `0.1.0` deja margen para romper el API antes de un `1.0.0`. Si el primer tarball sale mal, la corrección es `0.1.1`. `npm deprecate` retira una versión del registro; no libera el número.
 
-Cambiar el `name` a `@antonydevtech/spa-loading-effect`. npm publica el valor de `name`. Con `@antonydev/...` el paquete no entra en la cuenta `antonydevtech`.
+El `name` ya es `@antonydevtech/spa-loading-effect`. npm publica el valor de `name`, y ese scope es el de la cuenta `antonydevtech`.
 
-Ese cambio de nombre también toca la dependencia `"@antonydev/spa-loading-effect"` de la raíz y los import maps del demo. Esta guía no renombra el código. La cuenta se puede crear antes.
+La dependencia `"@antonydevtech/spa-loading-effect"` de la raíz y los import maps del demo ya usan el mismo nombre. La cuenta se puede crear antes de quitar `"private"`.
 
 Quitar `"private": true`. Con esa clave, `pnpm publish` se niega.
 
@@ -170,7 +170,7 @@ No uses `pnpm -r publish`. Publicaría el resto de paquetes, y todos siguen en `
 
 ## 7. Este repo después del publish
 
-La raíz declara `"@antonydev/spa-loading-effect": "workspace:*"`. pnpm sigue usando `packages/spa-loading-effect`, no la copia del registro. Cuando el `name` del paquete pase a `@antonydevtech/spa-loading-effect`, esa dependencia y los import maps tienen que usar el mismo nombre. Si no, `pnpm install` deja de resolver el workspace.
+La raíz declara `"@antonydevtech/spa-loading-effect": "workspace:*"`. pnpm sigue usando `packages/spa-loading-effect`, no la copia del registro. El `name` del paquete, esa dependencia y los import maps ya coinciden. Si divergen, `pnpm install` deja de resolver el workspace.
 
 El demo no pasa a descargar el paquete de npm. Gulp sigue copiando `packages/spa-loading-effect/src` a `app/framework/spa-loading-effect/`.
 
@@ -190,4 +190,4 @@ El demo no pasa a descargar el paquete de npm. Gulp sigue copiando `packages/spa
 
 ## Siguiente
 
-El siguiente paquete a publicar es uno que tampoco dependa de otro paquete de este workspace, con el mismo scope `@antonydevtech`. `jq-spa-core` espera: jQuery como `peerDependency` y la ruta de themes de jQuery UI no sirve tal cual fuera de este demo.
+El siguiente paquete a publicar es uno que tampoco dependa de otro paquete de este workspace, con el mismo scope `@antonydevtech`. `jquery-spa-core` espera: jQuery como `peerDependency` y la ruta de themes de jQuery UI no sirve tal cual fuera de este demo.

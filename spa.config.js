@@ -39,11 +39,11 @@ const jqueryUiWidgets = [
  * -----  `spaBuildConfig = {}`  -----
  * -----------------------------------
  * @type {import('./packages/spa-build/types/spa-build-config.d.js').SpaBuildConfig}
- * - Valores por defecto del prototipo; @antonydev/spa-build los consumirá desde SPEC 03 paso 4.
+ * - Valores por defecto del prototipo; @antonydevtech/spa-build los consumirá desde SPEC 03 paso 4.
  */
 const spaBuildConfig = {
 
-    //  -----  motor del proyecto: 'jquery' o 'vanilla' (excluyentes)  -----
+    //  -----  motor por defecto. SPA_ENGINE en .env lo pisa si tiene valor  -----
     engine: 'vanilla',
 
     dirs: {
@@ -82,8 +82,8 @@ const spaBuildConfig = {
     },
 
     framework: {
-        jqSpaCore: 'packages/jq-spa-core/src',
-        jqSpaCoreApp: 'app/framework/jq-spa-core',
+        jquerySpaCore: 'packages/jquery-spa-core/src',
+        jquerySpaCoreApp: 'app/framework/jquery-spa-core',
         vanillaSpaCore: 'packages/vanilla-spa-core/src',
         vanillaSpaCoreApp: 'app/framework/vanilla-spa-core',
         spaLoadingEffect: 'packages/spa-loading-effect/src',

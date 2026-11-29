@@ -1,10 +1,10 @@
-# SPEC 04 — `@antonydev/jq-spa-core`
+# SPEC 04 — `@antonydevtech/jquery-spa-core`
 
 > **Estado:** Implementado
 > **Depende de:** SPEC 03 implementada (`specs/03-spa-build.md`)
 > **Referencia:** SPEC 04 en `specs/arquitectura/01-framework-en-paquetes.md`
 > **Fecha:** 2026-11-22
-> **Objetivo:** Empaquetar jQuery (classic y módulo), los loaders, el plugin SPA v5 y la lógica de arranque de `src/main.js` en `@antonydev/jq-spa-core`; publicar el runtime del navegador bajo `app/framework/jq-spa-core/`; añadir **import map** en `index.html`; dejar `src/main.js` como entrada mínima que llama a `start()` con la config del sitio.
+> **Objetivo:** Empaquetar jQuery (classic y módulo), los loaders, el plugin SPA v5 y la lógica de arranque de `src/main.js` en `@antonydevtech/jquery-spa-core`; publicar el runtime del navegador bajo `app/framework/jquery-spa-core/`; añadir **import map** en `index.html`; dejar `src/main.js` como entrada mínima que llama a `start()` con la config del sitio.
 
 ## Por qué existe
 
@@ -16,13 +16,13 @@ SPEC 04 unifica ese motor en un paquete workspace, alinea la arquitectura con **
 
 **Entra:**
 
-- Crear `packages/jq-spa-core/` con nombre npm `@antonydev/jq-spa-core` (`"type": "module"`, `"private": true` en el piloto).
-- Registrar el paquete en `pnpm-workspace.yaml` y `"@antonydev/jq-spa-core": "workspace:*"` en `devDependencies` de la raíz (solo desarrollo / resolución del workspace; el navegador no importa desde `node_modules`).
-- Mover con `git mv` al paquete (rutas sugeridas bajo `packages/jq-spa-core/src/`):
+- Crear `packages/jquery-spa-core/` con nombre npm `@antonydevtech/jquery-spa-core` (`"type": "module"`, `"private": true` en el piloto).
+- Registrar el paquete en `pnpm-workspace.yaml` y `"@antonydevtech/jquery-spa-core": "workspace:*"` en `devDependencies` de la raíz (solo desarrollo / resolución del workspace; el navegador no importa desde `node_modules`).
+- Mover con `git mv` al paquete (rutas sugeridas bajo `packages/jquery-spa-core/src/`):
     - `src/libs/jquery/` → runtime classic (CDN fallback, locales, themes UI copiados hoy a `app/libs/jquery/`).
     - `src/libs/jquery-module/` → loaders ESM y módulos UI que hoy Gulp copia desde `node_modules` + `src/libs/jquery-module/jquery-ui/`.
     - `src/plugins/spa-with-method-load-from-jquery/v5/` → plugin `spaWithMethodLoadFromJQuery` (contrato `jQuery.load()` / `.html()` intacto).
-- Extraer de `src/main.js` la lógica de arranque a **`start(options)`** en el paquete (p. ej. `packages/jq-spa-core/src/start.js`):
+- Extraer de `src/main.js` la lógica de arranque a **`start(options)`** en el paquete (p. ej. `packages/jquery-spa-core/src/start.js`):
     - Modo **`isJQueryModule`** (default `true`, como hoy): `loadJQueryCoreByImport` → registrar plugin → `options.initSpa()` → `preloadAllJQueryUI` en `window` `load`.
     - Modo classic: `fallbackJQueryJQueryUI()` → registrar plugin → `options.initSpa()`.
     - Errores y mensajes de consola equivalentes al `main.js` actual (sin `alert`/`confirm`).
@@ -30,21 +30,21 @@ SPEC 04 unifica ese motor en un paquete workspace, alinea la arquitectura con **
 - Reducir **`src/main.js`** del proyecto a:
     - `effectLoadingPage()` (**sigue aquí hasta SPEC 05**; no bloquea esta spec).
     - `export { base } from './routes/paths.js'` (compatibilidad).
-    - `import { start } from '@antonydev/jq-spa-core'`.
+    - `import { start } from '@antonydevtech/jquery-spa-core'`.
     - `import { spa } from './spa/spa.js'`.
     - `start({ isJQueryModule: true, initSpa: spa })` (u objeto de opciones documentado en tipos).
-- **`index.html`**: bloque `<script type="importmap">` **antes** de `<script type="module" src="app/main.js">`, con URLs **relativas al `<base href>`** (p. ej. `app/framework/jq-spa-core/...`). Entradas mínimas del piloto:
-    - `@antonydev/jq-spa-core` → punto de entrada `start.js` (o subpath acordado en `exports` del paquete).
+- **`index.html`**: bloque `<script type="importmap">` **antes** de `<script type="module" src="app/main.js">`, con URLs **relativas al `<base href>`** (p. ej. `app/framework/jquery-spa-core/...`). Entradas mínimas del piloto:
+    - `@antonydevtech/jquery-spa-core` → punto de entrada `start.js` (o subpath acordado en `exports` del paquete).
     - Subpaths internos solo si hace falta (p. ej. loaders usados desde `src/spa/spa.js`); preferir que el código del sitio importe por nombre del map, no rutas `app/framework/...` en fuentes.
-- **`@antonydev/spa-build`**:
-    - Nueva tarea (o extensión de `spa.config.js`) que copia el árbol publicable del paquete a `app/framework/jq-spa-core/` en cada `refresh` / `build`.
+- **`@antonydevtech/spa-build`**:
+    - Nueva tarea (o extensión de `spa.config.js`) que copia el árbol publicable del paquete a `app/framework/jquery-spa-core/` en cada `refresh` / `build`.
     - **Dejar de copiar** a `app/libs/jquery-module/` desde `node_modules` lo que pase a vivir en el framework del core (retirar o vaciar `vendor.jquery*` en `spa.config.js` cuando el paquete publique esos archivos).
     - Mantener copia de **themes** y assets jQuery classic que el HTML preload siga pidiendo (`app/libs/jquery/ui/themes/base/jquery-ui.min.css`, etc.), salvo que esta spec mueva también esas URLs al framework con actualización de `index.html`.
-- Ajustar **`src/spa/spa.js`**: imports que hoy apuntan a `../libs/jquery-module/loader/...` deben resolver vía **import map** (`@antonydev/jq-spa-core/...`) tras copiar `spa.js` a `app/spa/`.
+- Ajustar **`src/spa/spa.js`**: imports que hoy apuntan a `../libs/jquery-module/loader/...` deben resolver vía **import map** (`@antonydevtech/jquery-spa-core/...`) tras copiar `spa.js` a `app/spa/`.
 - Declarar `exports` en `package.json` del paquete para Node/tests y documentar el mapa del navegador (no hace falta que el navegador resuelva `exports` de npm).
-- Tipos: `types/jq-spa-core-start.d.js` (o dentro del paquete) con `@typedef` de `JqSpaCoreStartOptions`.
-- Actualizar `jsconfig.json` con `packages/jq-spa-core` y, si hace falta, ampliar `types/spa-build-package.d.ts` o nuevo `.d.ts` para `@antonydev/jq-spa-core` en checkJs del `main.js` del proyecto.
-- Documentar en README / AGENTS el import map y `app/framework/jq-spa-core/`.
+- Tipos: `types/jquery-spa-core-start.d.js` (o dentro del paquete) con `@typedef` de `JquerySpaCoreStartOptions`.
+- Actualizar `jsconfig.json` con `packages/jquery-spa-core` y, si hace falta, ampliar `types/spa-build-package.d.ts` o nuevo `.d.ts` para `@antonydevtech/jquery-spa-core` en checkJs del `main.js` del proyecto.
+- Documentar en README / AGENTS el import map y `app/framework/jquery-spa-core/`.
 
 **Decisión explícita (arquitectura pendiente):**
 
@@ -52,7 +52,7 @@ SPEC 04 unifica ese motor en un paquete workspace, alinea la arquitectura con **
 
 **Fuera de alcance (SPEC 05+):**
 
-- SPEC 05 — `@antonydev/spa-loading-effect` (implementada; `effectLoadingPage` por import map).
+- SPEC 05 — `@antonydevtech/spa-loading-effect` (implementada; `effectLoadingPage` por import map).
 - Publicar en npm.
 - Bundler, Vite ni esbuild.
 - Cambiar el contrato del plugin (`load` / `.html()`), el manifiesto de rutas o las vistas.
@@ -62,7 +62,7 @@ SPEC 04 unifica ese motor en un paquete workspace, alinea la arquitectura con **
 
 ```js
 // Uso previsto en src/main.js (proyecto)
-import { start } from '@antonydev/jq-spa-core';
+import { start } from '@antonydevtech/jquery-spa-core';
 import { spa } from './spa/spa.js';
 
 start({
@@ -73,7 +73,7 @@ start({
 
 ```js
 /**
- * @typedef {Object} JqSpaCoreStartOptions
+ * @typedef {Object} JquerySpaCoreStartOptions
  * @property {boolean} [isJQueryModule=true] - true: ESM desde framework; false: fallback CDN → local classic.
  * @property {() => void} initSpa - Registra el plugin y arranca la SPA del sitio (hoy `spa()` en spa.js).
  */
@@ -87,7 +87,7 @@ El HTML del desarrollador declara algo equivalente (rutas relativas al `<base>`)
 <script type="importmap">
 {
     "imports": {
-        "@antonydev/jq-spa-core": "./app/framework/jq-spa-core/start.js"
+        "@antonydevtech/jquery-spa-core": "./app/framework/jquery-spa-core/start.js"
     }
 }
 </script>
@@ -98,9 +98,9 @@ Subpaths adicionales se añaden solo donde `app/spa/spa.js` u otros módulos del
 ## Contrato del paquete (extracto)
 
 ```js
-// packages/jq-spa-core/package.json (extracto)
+// packages/jquery-spa-core/package.json (extracto)
 {
-  "name": "@antonydev/jq-spa-core",
+  "name": "@antonydevtech/jquery-spa-core",
   "exports": {
     ".": "./src/start.js",
     "./start.js": "./src/start.js",
@@ -111,32 +111,32 @@ Subpaths adicionales se añaden solo donde `app/spa/spa.js` u otros módulos del
 
 ## Plan de implementación
 
-1. Esqueleto `packages/jq-spa-core`, workspace, `pnpm install`. Tipos `JqSpaCoreStartOptions`.
+1. Esqueleto `packages/jquery-spa-core`, workspace, `pnpm install`. Tipos `JquerySpaCoreStartOptions`.
 2. `git mv` libs jQuery, jquery-module y plugin v5 al paquete; corregir imports internos relativos dentro del paquete.
 3. Implementar `start.js` (extracción fiel de `main.js`); tests manuales en consola (mensajes de carga jQuery / UI).
-4. Tarea Gulp / `spa.config.js` → `copyFrameworkJqSpaCore`; retirar copia vendor duplicada; `pnpm refresh` deja `app/framework/jq-spa-core/` completo.
+4. Tarea Gulp / `spa.config.js` → `copyFrameworkJquerySpaCore`; retirar copia vendor duplicada; `pnpm refresh` deja `app/framework/jquery-spa-core/` completo.
 5. Import map en `index.html`; reducir `src/main.js`; actualizar imports en `src/spa/spa.js`.
 6. Docs, criterios de aceptación, verificación dev/preview/manifiesto.
 
 ## Criterios de aceptación
 
-- [x] Existe `packages/jq-spa-core/` como `@antonydev/jq-spa-core` en el workspace.
+- [x] Existe `packages/jquery-spa-core/` como `@antonydevtech/jquery-spa-core` en el workspace.
 - [x] No queda el plugin v5 ni los árboles movidos bajo `src/libs/jquery/` o `src/libs/jquery-module/` (salvo carpetas vacías o notas si se dejan de transición).
 - [x] `src/main.js` solo orquesta `effectLoadingPage`, reexport de `base`, `start()` e `initSpa: spa` (sin funciones `loadJQueryModule` / `loadJQueryClassic` locales).
 - [x] `index.html` incluye import map **antes** del `<script type="module">` de `app/main.js`.
-- [x] Tras `pnpm refresh`, existe `app/framework/jq-spa-core/` y el navegador carga la SPA sin error de resolución de módulos en consola.
+- [x] Tras `pnpm refresh`, existe `app/framework/jquery-spa-core/` y el navegador carga la SPA sin error de resolución de módulos en consola.
 - [x] `pnpm dev` y `pnpm preview` (tras `build`): home + rutas del manifiesto sin 404 del shell; jQuery UI (datepicker, draggable, tooltips) sigue funcionando en las páginas que lo usan.
-- [x] `pnpm build` genera `dist/` con import map y carpeta `dist/app/framework/jq-spa-core/` (o rutas equivalentes bajo `dist/app/`).
+- [x] `pnpm build` genera `dist/` con import map y carpeta `dist/app/framework/jquery-spa-core/` (o rutas equivalentes bajo `dist/app/`).
 - [x] `src/plugins/actions-navbars-with-jquery-jquery-ui/` sigue en el repo y **no** se importa desde el core ni desde `main.js`.
-- [x] Ningún archivo en `packages/jq-spa-core/src/` importa estáticamente rutas bajo `src/` del proyecto (salvo `import()` dinámico si en el futuro hiciera falta, no requerido aquí).
-- [x] `rg 'jquery-module/jquery' app/` tras refresh: los entrypoints del core vienen de `app/framework/jq-spa-core/` o del map, no duplicados innecesarios en `app/libs/jquery-module/` por la misma versión vendor (criterio visual: una sola fuente de verdad documentada en AGENTS).
+- [x] Ningún archivo en `packages/jquery-spa-core/src/` importa estáticamente rutas bajo `src/` del proyecto (salvo `import()` dinámico si en el futuro hiciera falta, no requerido aquí).
+- [x] `rg 'jquery-module/jquery' app/` tras refresh: los entrypoints del core vienen de `app/framework/jquery-spa-core/` o del map, no duplicados innecesarios en `app/libs/jquery-module/` por la misma versión vendor (criterio visual: una sola fuente de verdad documentada en AGENTS).
 
 ## Verificación (paso 6)
 
 | Comando / comprobación | Resultado (2026-11-22) |
 |---|---|
-| `pnpm refresh` | `app/framework/jq-spa-core/start.js` y vendor bajo `app/framework/.../jquery-module/` |
-| `pnpm build` | `dist/index.html` conserva `importmap`; `dist/app/framework/jq-spa-core/` presente |
+| `pnpm refresh` | `app/framework/jquery-spa-core/start.js` y vendor bajo `app/framework/.../jquery-module/` |
+| `pnpm build` | `dist/index.html` conserva `importmap`; `dist/app/framework/jquery-spa-core/` presente |
 | `rg 'jquery-module/jquery' app/` | Sin coincidencias en `app/libs/` (solo framework) |
 | `grep actions-navbars src/main.js` | Sin import |
 | Dev / preview en navegador | Validar home, `stack/jquery-ui-page` (datepicker, draggable, tooltips) y menú de themes |
@@ -145,7 +145,7 @@ Subpaths adicionales se añaden solo donde `app/spa/spa.js` u otros módulos del
 
 - **Sí:** un solo paquete jQuery + plugin + `start()` (arquitectura).
 - **Sí:** import map en `index.html`; URLs relativas al `<base>`.
-- **Sí:** publicación a `app/framework/jq-spa-core/` vía spa-build (extender `spa.config.js` si hace falta sección `framework`).
+- **Sí:** publicación a `app/framework/jquery-spa-core/` vía spa-build (extender `spa.config.js` si hace falta sección `framework`).
 - **Sí:** `actions-navbars` queda como plugin de terceros en `src/plugins/`.
 - **No:** mover `effectLoadingPage` (SPEC 05).
 - **No:** cambiar `src/spa/spa.js` a “solo opciones” en esta spec (sigue exportando `spa()`; solo cambian imports de loaders).
@@ -162,6 +162,6 @@ Subpaths adicionales se añaden solo donde `app/spa/spa.js` u otros módulos del
 
 ## Qué **no** entra en esta spec
 
-- `@antonydev/spa-loading-effect`, SPEC 06 documentación masiva del curso.
+- `@antonydevtech/spa-loading-effect`, SPEC 06 documentación masiva del curso.
 - Eliminar `jquery` / `jquery-ui` de `dependencies` del proyecto si aún hace falta para scripts Node o referencia de versión; revisar en paso de implementación sin romper `pnpm install`.
 - Port a JS-SPA-V5.

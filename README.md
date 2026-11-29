@@ -1,6 +1,6 @@
 # Framework SPA with jQuery and Vanilla JS/TS
 
-Monorepo de referencia para sitios SPA sobre paquetes compartidos (`spa-build`, `spa-server`, `jq-spa-core`, `spa-loading-effect`). Incluye el plugin **`jquery.spa-with-method-load-from-jquery.js`** (carga con **`jQuery.load()`**), manifiesto de rutas, **jQuery UI**, **Markdown Shiki** y build con Gulp.
+Monorepo de referencia para sitios SPA sobre paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`). Incluye el plugin **`jquery.spa-with-method-load-from-jquery.js`** (carga con **`jQuery.load()`**), manifiesto de rutas, **jQuery UI**, **Markdown Shiki** y build con Gulp.
 
 Este repositorio es la base de los plugins SPA jQuery y vanilla que consuman estos paquetes. El código que se edita vive en `src/`. `app/` y `dist/` los genera Gulp.
 
@@ -148,20 +148,20 @@ SITE_BASE=/framework-spa-with-jquery-and-vanilla
 
 El prefijo empieza por `/` y no lleva `/` final. Si copias el framework como **plantilla bajo otra ruta**, cambia `SITE_BASE` (por ejemplo `/mis-plugins-spa/mi-proyecto`).
 
-Ese prefijo se escribe una sola vez, en `.env`, como `SITE_BASE`. En Node lo resuelve `@antonydev/spa-server` (`packages/spa-server/src/site-base.js`); Gulp lo copia a `app/config/site-base.js` para el navegador. `src/config/site-base.js` es solo un reexport para `paths.js` en `src/`. En el navegador también sale de `<base href>`. `index.html` y `.htaccess` llevan el marcador `%SITE_BASE%`: el dev server lo sustituye al servir y `pnpm build` lo deja resuelto en `dist/`. Tras cambiar `SITE_BASE`, ejecuta `pnpm refresh` o `pnpm build`.
+Ese prefijo se escribe una sola vez, en `.env`, como `SITE_BASE`. En Node lo resuelve `@antonydevtech/spa-server` (`packages/spa-server/src/site-base.js`); Gulp lo copia a `app/config/site-base.js` para el navegador. `src/config/site-base.js` es solo un reexport para `paths.js` en `src/`. En el navegador también sale de `<base href>`. `index.html` y `.htaccess` llevan el marcador `%SITE_BASE%`: el dev server lo sustituye al servir y `pnpm build` lo deja resuelto en `dist/`. Tras cambiar `SITE_BASE`, ejecuta `pnpm refresh` o `pnpm build`.
 
 ---
 
 ## Motores y arranque
 
-El proyecto elige un motor en `spa.config.js` → `engine: 'jquery' | 'vanilla'` (default `'jquery'`). Son excluyentes: `pnpm refresh`/`pnpm build` publican solo el elegido. Cambiar `engine` exige reiniciar `pnpm dev`.
+El proyecto elige un motor con `SPA_ENGINE` en `.env` (`jquery` o `vanilla`). Si tiene valor, gana sobre `spa.config.js` → `engine` (default `'jquery'`). Si falta o está vacía, manda el config. Son excluyentes: `pnpm refresh`/`pnpm build` publican solo el elegido. Cambiar el motor exige reiniciar `pnpm dev` y volver a generar `app/` o `dist/`.
 
 | Motor | Paquete | Entrada | Runtime publicado |
 |---|---|---|---|
-| `jquery` | `@antonydev/jq-spa-core` | `src/engines/jquery/main.js` | `app/framework/jq-spa-core/` + `app/engines/jquery/` |
-| `vanilla` | `@antonydev/vanilla-spa-core` | `src/engines/vanilla/main.js` | `app/framework/vanilla-spa-core/` + `app/engines/vanilla/` |
+| `jquery` | `@antonydevtech/jquery-spa-core` | `src/engines/jquery/main.js` | `app/framework/jquery-spa-core/` + `app/engines/jquery/` |
+| `vanilla` | `@antonydevtech/vanilla-spa-core` | `src/engines/vanilla/main.js` | `app/framework/vanilla-spa-core/` + `app/engines/vanilla/` |
 
-El **loader** inicial (`@antonydev/spa-loading-effect`) es común y se publica en `app/framework/spa-loading-effect/`.
+El **loader** inicial (`@antonydevtech/spa-loading-effect`) es común y se publica en `app/framework/spa-loading-effect/`.
 
 `index.html` guarda bloques `@engine:*` por motor con su import map y su entry (jQuery añade un bloque para los themes de jQuery UI). El crudo no se sirve: el dev server y `minifyRootIndex` dejan solo los bloques del motor elegido con `resolveEngineShell` (`packages/spa-server/src/engine-shell.js`).
 
@@ -171,9 +171,9 @@ Bloque jQuery:
 <script type="importmap">
 {
     "imports": {
-        "@antonydev/jq-spa-core": "./app/framework/jq-spa-core/start.js",
-        "@antonydev/jq-spa-core/": "./app/framework/jq-spa-core/",
-        "@antonydev/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
+        "@antonydevtech/jquery-spa-core": "./app/framework/jquery-spa-core/start.js",
+        "@antonydevtech/jquery-spa-core/": "./app/framework/jquery-spa-core/",
+        "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
     }
 }
 </script>
@@ -187,9 +187,9 @@ Bloque vanilla:
 <script type="importmap">
 {
     "imports": {
-        "@antonydev/vanilla-spa-core": "./app/framework/vanilla-spa-core/start.js",
-        "@antonydev/vanilla-spa-core/": "./app/framework/vanilla-spa-core/",
-        "@antonydev/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
+        "@antonydevtech/vanilla-spa-core": "./app/framework/vanilla-spa-core/start.js",
+        "@antonydevtech/vanilla-spa-core/": "./app/framework/vanilla-spa-core/",
+        "@antonydevtech/spa-loading-effect": "./app/framework/spa-loading-effect/effect-loading-page.js"
     }
 }
 </script>
@@ -200,8 +200,8 @@ Bloque vanilla:
 `src/engines/jquery/main.js` aplica el loader, reexporta `base` y delega en `start()`:
 
 ```javascript
-import { effectLoadingPage } from '@antonydev/spa-loading-effect';
-import { start } from '@antonydev/jq-spa-core';
+import { effectLoadingPage } from '@antonydevtech/spa-loading-effect';
+import { start } from '@antonydevtech/jquery-spa-core';
 import { spa } from './spa.js';
 
 effectLoadingPage();
@@ -296,27 +296,27 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── types/                            # Tipos JSDoc del dominio del sitio (rutas, plugin…)
 ├── api/                              # Runtime Node de producción (health, MySQL, tareas)
 ├── infra/                            # systemd, nginx (subdominio mis-frameworks-spa) y provision del API
-├── packages/spa-server/              # @antonydev/spa-server: dev, preview y SITE_BASE
-├── packages/spa-build/               # @antonydev/spa-build: Gulp, Shiki, types/
-├── packages/jq-spa-core/             # @antonydev/jq-spa-core → app/framework/jq-spa-core/, types/
-├── packages/vanilla-spa-core/        # @antonydev/vanilla-spa-core → app/framework/vanilla-spa-core/, types/
-├── packages/spa-loading-effect/      # @antonydev/spa-loading-effect → app/framework/, types/
+├── packages/spa-server/              # @antonydevtech/spa-server: dev, preview y SITE_BASE
+├── packages/spa-build/               # @antonydevtech/spa-build: Gulp, Shiki, types/
+├── packages/jquery-spa-core/             # @antonydevtech/jquery-spa-core → app/framework/jquery-spa-core/, types/
+├── packages/vanilla-spa-core/        # @antonydevtech/vanilla-spa-core → app/framework/vanilla-spa-core/, types/
+├── packages/spa-loading-effect/      # @antonydevtech/spa-loading-effect → app/framework/, types/
 ├── spa.config.js                     # Carpetas, framework.* y vendors (plantilla: .example)
-└── gulpfile.js                       # Registro fino: dotenv + spa.config + @antonydev/spa-build
+└── gulpfile.js                       # Registro fino: dotenv + spa.config + @antonydevtech/spa-build
 ```
 
 ---
 
 ## Pipeline de build
 
-El motor está en **`@antonydev/spa-build`** (`packages/spa-build/`). El proyecto solo declara rutas y vendors en **`spa.config.js`** (copiar desde `spa.config.js.example`). El `gulpfile.js` de la raíz carga `.env`, importa ese config y registra las tareas del paquete. Puertos y `SITE_BASE` siguen en `.env`.
+El motor está en **`@antonydevtech/spa-build`** (`packages/spa-build/`). El proyecto solo declara rutas y vendors en **`spa.config.js`** (copiar desde `spa.config.js.example`). El `gulpfile.js` de la raíz carga `.env`, importa ese config y registra las tareas del paquete. Puertos y `SITE_BASE` siguen en `.env`.
 
 1. **`pnpm dev`** — Gulp limpia, copia y compila `src/` → `app/`, regenera Shiki al cambiar SCSS y BrowserSync recarga.
-2. **`pnpm code-highlight`** — `@antonydev/spa-build` genera bloques Shiki en `src/markdown-shiki/` (entradas `MarkdownShikiHtml` de las rutas).
+2. **`pnpm code-highlight`** — `@antonydevtech/spa-build` genera bloques Shiki en `src/markdown-shiki/` (entradas `MarkdownShikiHtml` de las rutas).
 3. **`pnpm build`** — Limpia `dist/`, regenera `app/` y minifica HTML, CSS y JS hacia `dist/`.
 4. **`pnpm preview`** — Sirve `dist/` con fallback SPA.
 
-`copyEngine` publica `src/engines/<engine>/` en `app/engines/<engine>/`. `copyFrameworkJqSpaCore` + `copyVendorModules` publican el árbol jQuery en `app/framework/jq-spa-core/`; `copyFrameworkVanillaSpaCore` publica el vanilla en `app/framework/vanilla-spa-core/`. Solo corre la rama del `engine` elegido. El módulo ESM de jQuery y los widgets UI de `node_modules` se copian dentro del árbol jQuery (`spa.config.js` → `framework` y `vendor`). No se editan a mano en `app/`.
+`copyEngine` publica `src/engines/<engine>/` en `app/engines/<engine>/`. `copyFrameworkJquerySpaCore` + `copyVendorModules` publican el árbol jQuery en `app/framework/jquery-spa-core/`; `copyFrameworkVanillaSpaCore` publica el vanilla en `app/framework/vanilla-spa-core/`. Solo corre la rama del `engine` elegido. El módulo ESM de jQuery y los widgets UI de `node_modules` se copian dentro del árbol jQuery (`spa.config.js` → `framework` y `vendor`). No se editan a mano en `app/`.
 
 ---
 

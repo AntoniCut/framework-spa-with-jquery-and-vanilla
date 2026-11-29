@@ -52,11 +52,11 @@
         "node": ">=24.0.0"
     },
     "devDependencies": {
-        "@antonydev/spa-loading-effect": "workspace:*",
-        "@antonydev/jq-spa-core": "workspace:*",
-        "@antonydev/vanilla-spa-core": "workspace:*",
-        "@antonydev/spa-build": "workspace:*",
-        "@antonydev/spa-server": "workspace:*",
+        "@antonydevtech/spa-loading-effect": "workspace:*",
+        "@antonydevtech/jquery-spa-core": "workspace:*",
+        "@antonydevtech/vanilla-spa-core": "workspace:*",
+        "@antonydevtech/spa-build": "workspace:*",
+        "@antonydevtech/spa-server": "workspace:*",
         "@types/gulp": "^4.0.18",
         "@types/jquery": "^4.0.0",
         "@types/jqueryui": "^1.12.24",
