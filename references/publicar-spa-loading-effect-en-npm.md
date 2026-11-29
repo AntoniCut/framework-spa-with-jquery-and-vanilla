@@ -1,10 +1,11 @@
-# Publicar `@antonydev/spa-loading-effect`
+# Publicar `@antonydevtech/spa-loading-effect`
 
-> Estado: guía de la primera publicación. El paquete sigue en `0.0.0` y `"private": true`.
+> Estado: guía de la primera publicación. El paquete sigue en `0.0.0`, `"private": true` y el `name` local sigue siendo `@antonydev/spa-loading-effect`.
 > Fecha: 2026-11-29
+> Usuario npm: `antonydevtech`. El scope publicado es `@antonydevtech`.
 > Alcance: solo este paquete. El demo local sigue resolviendo `workspace:*`.
 
-Primera publicación del monorepo. Este paquete no depende de otros `@antonydev/*`: un solo export ESM de navegador, `effectLoadingPage()`.
+Primera publicación del monorepo. Este paquete no depende de otros paquetes del workspace: un solo export ESM de navegador, `effectLoadingPage()`.
 
 El paquete se desarrolla en este repo, en `packages/spa-loading-effect/`. npm no pide un proyecto aparte. `repository.url` es este monorepo y `repository.directory` marca la carpeta del paquete.
 
@@ -12,8 +13,8 @@ La URL canónica en GitHub, a 2026-11-29 10:59, es `https://github.com/AntoniCut
 
 ## Camino corto
 
-1. Confirmar que el usuario o una organización de npmjs.com posee el scope `@antonydev`.
-2. Quitar `"private": true`, subir la versión a `0.1.0` y añadir `files`, `publishConfig` y `repository`.
+1. Crear la cuenta `antonydevtech` en npmjs.com, verificar el email y activar 2FA.
+2. Cambiar `name` a `@antonydevtech/spa-loading-effect`, quitar `"private": true`, subir la versión a `0.1.0` y añadir `files`, `publishConfig` y `repository`.
 3. Añadir `packages/spa-loading-effect/README.md` (es la página que ve npmjs.com).
 4. `pnpm pack` y revisar el `.tgz`.
 5. `pnpm publish --dry-run` y, si el listado es el esperado, `pnpm publish --access public`.
@@ -22,7 +23,7 @@ La URL canónica en GitHub, a 2026-11-29 10:59, es `https://github.com/AntoniCut
 
 | Campo | Hoy | Para publicar |
 | --- | --- | --- |
-| `name` | `@antonydev/spa-loading-effect` | se queda |
+| `name` | `@antonydev/spa-loading-effect` | `@antonydevtech/spa-loading-effect` |
 | `version` | `0.0.0` | `0.1.0` |
 | `private` | `true` | quitar la clave |
 | `exports` | `"."` y `"./effect-loading-page.js"` → `src/effect-loading-page.js` | se queda |
@@ -34,20 +35,32 @@ La URL canónica en GitHub, a 2026-11-29 10:59, es `https://github.com/AntoniCut
 
 `engines.node` queda `>=24.0.0`, igual que la raíz. El efecto corre en el navegador; ese campo no lo ejecuta en Node.
 
-## 1. Cuenta y scope
+## 1. Alta de la cuenta
 
-El nombre publicado es `@antonydev/spa-loading-effect`. npm solo deja publicar ese scope si el login es el usuario `antonydev` o un miembro de la organización `antonydev`.
+El usuario es `antonydevtech`, sin `@`. El `@` lo añade npm al publicar: el paquete queda `@antonydevtech/spa-loading-effect`. Con ese usuario no hace falta una organización. El 2026-11-29 la ficha `https://www.npmjs.com/~antonydevtech` respondió 404.
 
-La organización gratuita se crea en npmjs.com → Add Organization. El nombre de la organización es el scope, sin `@`.
-
-Activar 2FA en la cuenta. npm lo pide al publicar.
+1. Abrir [https://www.npmjs.com/signup](https://www.npmjs.com/signup).
+2. Username: `antonydevtech`. Minúsculas. npm admite letras, números y guiones.
+3. Email. npm lo escribe en los metadatos del paquete y cualquiera que lo descargue puede verlo.
+4. Password. El formulario muestra las reglas.
+5. Aceptar el acuerdo de usuario y la política de privacidad.
+6. Create An Account.
+7. Abrir el correo y verificar la cuenta. Sin eso, npm no deja publicar.
 
 ```bash
 npm login
 npm whoami
 ```
 
-`npm whoami` tiene que imprimir el usuario con el que vas a publicar. Tiene que ser `antonydev` o una cuenta con permiso de publish en la organización `antonydev`.
+`npm login` pide usuario, contraseña y email. `npm whoami` tiene que imprimir `antonydevtech`. Si el usuario se escribe mal en el login, npm puede crear otra cuenta con ese nombre mal escrito.
+
+Activar 2FA en modo escritura. Publicar exige 2FA, o un token granular con bypass, y npm está restringiendo esos tokens.
+
+```bash
+npm profile enable-2fa auth-and-writes
+```
+
+El comando muestra un QR. Escanearlo con una app de códigos (1Password, Aegis, Google Authenticator) y confirmar el código de un uso. Guardar los códigos de recuperación fuera del repo.
 
 No hace falta `.npmrc` en el repo. El login vive en `~/.npmrc` de la máquina.
 
@@ -55,11 +68,16 @@ No hace falta `.npmrc` en el repo. El login vive en `~/.npmrc` de la máquina.
 
 Una versión publicada no se puede volver a subir. `0.1.0` deja margen para romper el API antes de un `1.0.0`. Si el primer tarball sale mal, la corrección es `0.1.1`. `npm deprecate` retira una versión del registro; no libera el número.
 
+Cambiar el `name` a `@antonydevtech/spa-loading-effect`. npm publica el valor de `name`. Con `@antonydev/...` el paquete no entra en la cuenta `antonydevtech`.
+
+Ese cambio de nombre también toca la dependencia `"@antonydev/spa-loading-effect"` de la raíz y los import maps del demo. Esta guía no renombra el código. La cuenta se puede crear antes.
+
 Quitar `"private": true`. Con esa clave, `pnpm publish` se niega.
 
 Añadir:
 
 ```json
+"name": "@antonydevtech/spa-loading-effect",
 "version": "0.1.0",
 "author": "Antonio Francisco Cutillas García",
 "files": ["src", "types"],
@@ -85,7 +103,7 @@ npmjs.com muestra `packages/spa-loading-effect/README.md`. Sin ese archivo la fi
 
 El README tiene que decir, en este orden:
 
-1. Qué exporta: `effectLoadingPage()` desde `@antonydev/spa-loading-effect`.
+1. Qué exporta: `effectLoadingPage()` desde `@antonydevtech/spa-loading-effect`.
 2. Qué tiene que existir en la página: `#loader`, `#layout`, y `window.__spaFirstRouteLoaded` cuando la primera ruta termina.
 3. Qué no viaja en el paquete: el CSS. Las clases `fade-out` (loader) y `fade-in` (layout) las pone el JS; las reglas están en el demo (`src/scss/components/layout/_loader.scss` y `_layout.scss`).
 
@@ -108,8 +126,8 @@ Quien instale el paquete desde npm importa el módulo ESM. El CSS y los dos nodo
 Desde la raíz del repo:
 
 ```bash
-pnpm --filter @antonydev/spa-loading-effect pack
-tar -tzf packages/spa-loading-effect/antonydev-spa-loading-effect-0.1.0.tgz
+pnpm --filter @antonydevtech/spa-loading-effect pack
+tar -tzf packages/spa-loading-effect/antonydevtech-spa-loading-effect-0.1.0.tgz
 ```
 
 El listado esperado, bajo `package/`:
@@ -128,23 +146,23 @@ Si aparece `.env`, `desktop.ini`, `node_modules` o un test, ajustar `files` y re
 El árbol git tiene que estar limpio en los archivos de este paquete. Si no, `pnpm publish` se detiene. El commit de `0.1.0` va antes del publish.
 
 ```bash
-pnpm --filter @antonydev/spa-loading-effect publish --dry-run --access public
+pnpm --filter @antonydevtech/spa-loading-effect publish --dry-run --access public
 ```
 
 El dry-run imprime la versión, el acceso `public` y la lista de archivos. No sube nada.
 
 ```bash
-pnpm --filter @antonydev/spa-loading-effect publish --access public
+pnpm --filter @antonydevtech/spa-loading-effect publish --access public
 ```
 
 npm pide el código 2FA. Al terminar, la ficha es:
 
-`https://www.npmjs.com/package/@antonydev/spa-loading-effect`
+`https://www.npmjs.com/package/@antonydevtech/spa-loading-effect`
 
 Comprobar en otra carpeta, fuera de este repo:
 
 ```bash
-npm view @antonydev/spa-loading-effect version
+npm view @antonydevtech/spa-loading-effect version
 ```
 
 Tiene que imprimir `0.1.0`.
@@ -153,14 +171,16 @@ No uses `pnpm -r publish`. Publicaría el resto de paquetes, y todos siguen en `
 
 ## 7. Este repo después del publish
 
-La raíz declara `"@antonydev/spa-loading-effect": "workspace:*"`. pnpm sigue usando `packages/spa-loading-effect`, no la copia del registro.
+La raíz declara `"@antonydev/spa-loading-effect": "workspace:*"`. pnpm sigue usando `packages/spa-loading-effect`, no la copia del registro. Cuando el `name` del paquete pase a `@antonydevtech/spa-loading-effect`, esa dependencia y los import maps tienen que usar el mismo nombre. Si no, `pnpm install` deja de resolver el workspace.
 
 El demo no pasa a descargar el paquete de npm. Gulp sigue copiando `packages/spa-loading-effect/src` a `app/framework/spa-loading-effect/`.
 
 ## Checklist
 
-- [ ] `npm whoami` es un usuario que puede publicar `@antonydev/*`
-- [ ] 2FA activo
+- [ ] Cuenta `antonydevtech` creada y email verificado
+- [ ] `npm whoami` imprime `antonydevtech`
+- [ ] 2FA en `auth-and-writes`
+- [ ] `name` es `@antonydevtech/spa-loading-effect`
 - [ ] `"private"` fuera del `package.json` del paquete
 - [ ] versión `0.1.0`
 - [ ] `files`, `publishConfig.access` y `repository` presentes
@@ -171,4 +191,4 @@ El demo no pasa a descargar el paquete de npm. Gulp sigue copiando `packages/spa
 
 ## Siguiente
 
-El siguiente paquete a publicar es uno que tampoco dependa de otro `@antonydev/*`. `jq-spa-core` espera: jQuery como `peerDependency` y la ruta de themes de jQuery UI no sirve tal cual fuera de este demo.
+El siguiente paquete a publicar es uno que tampoco dependa de otro paquete de este workspace, con el mismo scope `@antonydevtech`. `jq-spa-core` espera: jQuery como `peerDependency` y la ruta de themes de jQuery UI no sirve tal cual fuera de este demo.
