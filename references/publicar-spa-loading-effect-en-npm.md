@@ -41,7 +41,7 @@ El usuario es `antonydevtech`, sin `@`. El `@` lo añade npm al publicar: el paq
 
 1. Abrir [https://www.npmjs.com/signup](https://www.npmjs.com/signup).
 2. Username: `antonydevtech`. Minúsculas. npm admite letras, números y guiones.
-3. Email. npm lo escribe en los metadatos del paquete y cualquiera que lo descargue puede verlo.
+3. Email. npm lo escribe en los metadatos del paquete y cualquiera que lo descargue puede verlo. Se puede cambiar después en [https://www.npmjs.com/email-edit](https://www.npmjs.com/email-edit). Las versiones ya publicadas conservan el email de ese momento.
 4. Password. El formulario muestra las reglas.
 5. Aceptar el acuerdo de usuario y la política de privacidad.
 6. Create An Account.
@@ -54,13 +54,12 @@ npm whoami
 
 `npm login` pide usuario, contraseña y email. `npm whoami` tiene que imprimir `antonydevtech`. Si el usuario se escribe mal en el login, npm puede crear otra cuenta con ese nombre mal escrito.
 
-Activar 2FA en modo escritura. Publicar exige 2FA, o un token granular con bypass, y npm está restringiendo esos tokens.
+Activar 2FA con una llave de seguridad. Publicar exige 2FA, o un token granular con bypass, y npm está restringiendo esos tokens. `npm profile enable-2fa` ya no da de alta un código de app: el registro responde 404 y pide una security key.
 
-```bash
-npm profile enable-2fa auth-and-writes
-```
-
-El comando muestra un QR. Escanearlo con una app de códigos (1Password, Aegis, Google Authenticator) y confirmar el código de un uso. Guardar los códigos de recuperación fuera del repo.
+1. Abrir [https://www.npmjs.com/settings/antonydevtech/tfa](https://www.npmjs.com/settings/antonydevtech/tfa).
+2. Enable 2FA. Confirmar la contraseña de la cuenta.
+3. Elegir security key y ponerle un nombre. El navegador pide una passkey: la de esta máquina, el teléfono o una llave USB.
+4. Copiar los códigos de recuperación a un gestor de contraseñas, fuera del repo. Cada código vale una vez. Entrar con uno deja la cuenta 72 horas sin poder publicar.
 
 No hace falta `.npmrc` en el repo. El login vive en `~/.npmrc` de la máquina.
 
@@ -155,7 +154,7 @@ El dry-run imprime la versión, el acceso `public` y la lista de archivos. No su
 pnpm --filter @antonydevtech/spa-loading-effect publish --access public
 ```
 
-npm pide el código 2FA. Al terminar, la ficha es:
+npm pide la passkey. Al terminar, la ficha es:
 
 `https://www.npmjs.com/package/@antonydevtech/spa-loading-effect`
 
@@ -179,7 +178,7 @@ El demo no pasa a descargar el paquete de npm. Gulp sigue copiando `packages/spa
 
 - [ ] Cuenta `antonydevtech` creada y email verificado
 - [ ] `npm whoami` imprime `antonydevtech`
-- [ ] 2FA en `auth-and-writes`
+- [ ] 2FA con security key en https://www.npmjs.com/settings/antonydevtech/tfa
 - [ ] `name` es `@antonydevtech/spa-loading-effect`
 - [ ] `"private"` fuera del `package.json` del paquete
 - [ ] versión `0.1.0`
