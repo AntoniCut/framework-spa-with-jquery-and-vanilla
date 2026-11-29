@@ -85,7 +85,7 @@ pnpm install
 
 | Comando | Descripción |
 |---|---|
-| `pnpm dev` | Vacía `app/` y `src/markdown-shiki/`, regenera todo desde `src/` y arranca watch + servidor |
+| `pnpm dev` | Vacía `app/` y `src/markdown-shiki/`, regenera todo desde `src/`, arranca watch + servidor y abre el navegador |
 | `pnpm dev:watch` | Observa `src/` y sincroniza `app/`. No resetea ni levanta el servidor |
 | `pnpm reset` | Vacía `app/` y `src/markdown-shiki/`. No vuelve a copiar ni compilar |
 | `pnpm refresh` | Vacía y vuelve a copiar/compilar `src/` → `app/`, sin quedar a la escucha |
@@ -96,7 +96,7 @@ pnpm install
 | `pnpm code-highlight` | Genera los bloques HTML de Shiki en `src/markdown-shiki/` |
 | `pnpm convert-images` | Convierte las capturas PNG de `src/assets/img/clase-*` a AVIF |
 | `pnpm build` | Limpia `dist/`, `app/` y markdown-shiki, regenera `app/` y minifica a `dist/` |
-| `pnpm preview` | Sirve `dist/` en local. El puerto de `.env` es el de partida |
+| `pnpm preview` | Sirve `dist/` en local y abre el navegador. El puerto de `.env` es el de partida |
 | `pnpm add:ts-nocheck` | Añade `// @ts-nocheck` a los JS de desarrollo que lo necesiten |
 
 ### Variables de entorno

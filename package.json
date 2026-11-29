@@ -21,11 +21,11 @@
         "test": "echo \"Error: no test specified\" && exit 1"
     },
     "scriptsDoc": {
-        "dev": "Resetea app/ y src/markdown-shiki/, regenera todo desde src/ y arranca watch + servidor de desarrollo.",
+        "dev": "Resetea app/ y src/markdown-shiki/, regenera todo desde src/, arranca watch + servidor de desarrollo y abre el navegador.",
         "dev:watch": "Solo observa cambios en src/ y sincroniza app/. No resetea ni levanta el servidor.",
         "reset": "Vacía app/ y src/markdown-shiki/. No vuelve a copiar ni compilar.",
         "refresh": "Vacía app/ y src/markdown-shiki/ y vuelve a copiar/compilar src/ → app/, sin quedar a la escucha.",
-        "serve:dev": "Levanta el servidor de desarrollo (Express + BrowserSync) sobre app/ ya generado.",
+        "serve:dev": "Levanta el servidor de desarrollo (Express + BrowserSync) sobre app/ ya generado y abre el navegador.",
         "stop:dev": "Cierra el servidor de desarrollo si sigue en marcha.",
         "server": "Alias de serve:dev.",
         "code-highlight": "Genera los bloques HTML de Shiki en src/markdown-shiki/ a partir de las rutas.",

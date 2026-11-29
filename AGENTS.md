@@ -126,12 +126,12 @@ No reformatees un archivo entero si el cambio es local. Aplica las convenciones 
 
 ```bash
 pnpm install
-pnpm dev          # reset + watch + servidor en :9876
+pnpm dev          # reset + watch + servidor en :9876 y abre el navegador
 pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
-pnpm preview      # sirve dist/ en :8765
+pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```
 
 El detalle de cada script está en `package.json` → `scriptsDoc` y en el README.

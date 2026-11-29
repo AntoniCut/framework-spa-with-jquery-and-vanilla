@@ -619,7 +619,7 @@ const internalServer = app.listen(0, '127.0.0.1', () => {
 
         proxy: `http://127.0.0.1:${address.port}`,
         port: devServerPort,
-        open: false,
+        open: 'local',
         notify: false,
         ui: false,
         startPath: `${DEV_ROUTE_BASE}/`,

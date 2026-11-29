@@ -456,6 +456,49 @@ app.use((
 
 
 
+/** - `true si se lanzó con --open (pnpm preview)` */
+const SHOULD_OPEN_BROWSER = process.argv.includes('--open');
+
+
+
+/**
+ * ----------------------------------
+ * -----  `openInBrowser(url)`  -----
+ * ----------------------------------
+ * - Abre la url en el navegador por defecto, sin añadir dependencias.
+ * - Si el comando del sistema no existe, avisa y deja el servidor en marcha.
+ * @param {string} url - Dirección que se abre.
+ * @return {void}
+ */
+const openInBrowser = (url) => {
+
+    /** @type {Record<string, [string, string[]]>} - `comando de apertura por sistema operativo` */
+    const openers = {
+        win32: ['cmd', ['/c', 'start', '""', url]],
+        darwin: ['open', [url]],
+    };
+
+    /** - `comando y argumentos; en Linux y el resto, xdg-open` */
+    const [command, args] = openers[process.platform] ?? ['xdg-open', [url]];
+
+    /** - `proceso que abre el navegador, desacoplado del servidor` */
+    const opener = spawn(command, args, { detached: true, stdio: 'ignore' });
+
+    //  -----  si el comando no existe, avisar sin tumbar el servidor  -----
+    opener.on('error', () => {
+
+        //  -----  indicar la url para abrirla a mano  -----
+        console.warn(`No se pudo abrir el navegador. Abre ${url} a mano.`);
+
+    });
+
+    //  -----  no esperar al proceso del navegador  -----
+    opener.unref();
+
+};
+
+
+
 /**
  * -----------------------------
  * -----  `previewServer`  -----
@@ -464,14 +507,25 @@ app.use((
  */
 const previewServer = app.listen(previewServerPort, PREVIEW_SERVER_HOST, () => {
 
+    /** - `url pública del preview` */
+    const previewUrl = `http://localhost:${previewServerPort}${DEV_ROUTE_BASE}/`;
+
     //  -----  separar el aviso en consola  -----
     console.log('\n');
 
     //  -----  mostrar la url del preview  -----
-    console.log(`Preview disponible en http://localhost:${previewServerPort}${DEV_ROUTE_BASE}/`);
+    console.log(`Preview disponible en ${previewUrl}`);
 
     //  -----  separar el aviso en consola  -----
     console.log('\n');
+
+    //  -----  si se pidió --open, abrir el navegador  -----
+    if (SHOULD_OPEN_BROWSER) {
+
+        //  -----  abrir la url del preview  -----
+        openInBrowser(previewUrl);
+
+    }
 
 });
 
