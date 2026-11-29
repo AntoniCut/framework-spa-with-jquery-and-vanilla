@@ -31,7 +31,7 @@ export const routeJqueryUiPage = {
         id: 'jqueryUiPage',
         favicon: `${favicon}/jquery-ui-icon.svg`,
         pageTitle: 'jQuery UI — Interactions, Widgets & Effects',
-        path: 'stack/jquery-ui-page',
+        path: 'demos/frontend/jquery-ui',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

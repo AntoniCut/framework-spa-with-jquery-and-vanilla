@@ -21,8 +21,6 @@ const {
     layoutFooter,
     styles,
     scripts,
-    markdownShikiHtml,
-    jquerySpaCorePlugins,
 } = paths;
 
 
@@ -45,15 +43,7 @@ export const routeHome = {
             { url: `${pagesComponents}/home-description.html`, target: '[data-component-page="homeDescription"]' },
             { url: `${pagesComponents}/home-demo.html`, target: '[data-component-page="homeDemo"]' },
         ],
-        MarkdownShikiHtml: [
-            {
-                fileName: 'jquery.spa-with-method-load-from-jquery-v5.html',
-                fileExtension: 'js',
-                urlInput: `${jquerySpaCorePlugins}/spa-with-method-load-from-jquery/v5/jquery.spa-with-method-load-from-jquery.js`,
-                urlOutput: `${markdownShikiHtml}/plugins/v5`,
-                target: '[data-shiki="plugins"]',
-            },
-        ],
+        MarkdownShikiHtml: [],
         headerTitle: 'Framework SPA With jQuery and Vanilla JS/TS',
         styles: [
             { href: `${styles}/pages/home.css` },

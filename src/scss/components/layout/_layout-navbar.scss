@@ -506,14 +506,22 @@
     -----  Navegación y secciones  -----
     ---------------------------------
     Markup de demostración del prototipo SPA
-    (secciones Home y Stack). El shell de arriba
-    es el que se copia a los demás proyectos.
+    (secciones Inicio, Engines, Demos Frontend y
+    Demos Backend). El shell de arriba es el que
+    se copia a los demás proyectos.
+    Mobile-first, en rejilla (scroll interno):
+    - < 768px            1 columna
+    - $tablet 768px      2 columnas
+    - $desktop-sm 1024px 3 columnas
 */
 
 .navbar__nav {
     width: 100%;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
+    align-content: start;
+    align-items: start;
     gap: 2rem;
     flex: 1 1 0;
     min-height: 0;
@@ -533,6 +541,29 @@
         background-color: rgba(var.$bg-scrollbar, 0.75);
         border-radius: 4px;
     }
+
+    @include mix.mobile {
+        gap: 2.4rem;
+    }
+
+    @include mix.tablet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+    }
+
+    @include mix.desktopSM {
+        width: 90%;
+        margin: 0 auto;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+//  -----  columna que apila Inicio y Engines  -----
+.navbar__group {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
 
     @include mix.mobile {
         gap: 2.4rem;
@@ -664,7 +695,8 @@
     box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12);
 }
 
-.navbar__list--stack .navbar__link-icon {
+.navbar__list--stack .navbar__link-icon,
+.navbar__list--engine .navbar__link-icon {
     width: 2rem;
     height: 2rem;
     border-radius: 0;
@@ -697,6 +729,13 @@
 }
 
 .navbar__item--home { --navbar-accent: #036aad; }
+
+//  -----  acentos de los engines  -----
+.navbar__item--jquery-spa-core { --navbar-accent: #0769ad; }
+.navbar__item--vanilla-spa-core { --navbar-accent: #f7df1e; color: #1e293b; }
+.navbar__item--vanilla-spa-core a { color: #1e293b; }
+
+//  -----  acentos de las demos  -----
 .navbar__item--html { --navbar-accent: #e44d26; }
 .navbar__item--css { --navbar-accent: #264de4; }
 .navbar__item--js { --navbar-accent: #f7df1e; color: #1e293b; }

@@ -88,8 +88,8 @@ Contratos existentes:
 - [x] `gulpfile.js` y `generate-markdown-shiki.js` importan `base` desde `@antonydevtech/spa-server/site-base.js`, no desde `src/config/site-base.js`.
 - [x] `pnpm refresh` crea `app/config/site-base.js` con el mismo comportamiento (Sass `site-base()`, rutas del navegador).
 - [x] `pnpm dev` arranca; la consola muestra la URL con `SITE_BASE`; BrowserSync recarga al cambiar `app/**/*`.
-- [x] En `pnpm dev`, las páginas `stack/node-express-page` y `stack/node-mysql-page` siguen respondiendo en `/api` (mismo comportamiento que antes del refactor).
-- [x] `pnpm preview` sirve `dist/` y no monta API; `stack/node-express-page` sigue mostrando el fallo esperado en el DOM.
+- [x] En `pnpm dev`, las páginas `demos/backend/node-express` y `demos/backend/node-mysql` siguen respondiendo en `/api` (mismo comportamiento que antes del refactor).
+- [x] `pnpm preview` sirve `dist/` y no monta API; `demos/backend/node-express` sigue mostrando el fallo esperado en el DOM.
 - [x] `pnpm stop:dev` y `pnpm stop:preview` solo matan la instancia de **este** proyecto (`cwd`), no otra copia del repo en otro puerto.
 - [x] Navegar todas las rutas del manifiesto en `pnpm dev` y `pnpm preview` no produce 404 de assets ni del shell.
 - [x] `rg 'from \\.\\./src/config/site-base|from '\\''\\.\\./src/config/site-base' packages server'` no devuelve coincidencias (servidores y paquete no dependen del path viejo).

@@ -31,7 +31,7 @@ export const routeReactPage = {
         id: 'reactPage',
         favicon: `${favicon}/react-icon.svg`,
         pageTitle: 'React — Biblioteca UI Declarativa',
-        path: 'stack/react-page',
+        path: 'demos/frontend/react',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

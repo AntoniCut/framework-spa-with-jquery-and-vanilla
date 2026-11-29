@@ -1,0 +1,19 @@
+/*
+    *  ---------------------------------------------------------------------------------------------  *
+    *  -----  jquery-spa-core-page.scss  --  /src/scss/pages/engine/jquery-spa-core-page.scss  -----  *
+    *  ---------------------------------------------------------------------------------------------  *
+*/
+
+@use '../../base/engine-page' as ep;
+
+
+//  -----  tema del motor jQuery (azul jQuery)  -----
+@include ep.engine-page(
+    $block: 'jquery-spa-core-page',
+    $primary: #0769ad,
+    $secondary: #2f9ae0,
+    $hero-base: #08243a,
+    $accent-bg: #eef6fc,
+    $text: #0b1f33,
+    $text-light: #3d5870
+);

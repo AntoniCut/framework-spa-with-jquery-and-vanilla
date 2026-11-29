@@ -31,7 +31,7 @@ export const routeJavascriptPage = {
         id: 'javascriptPage',
         favicon: `${favicon}/javascript-icon.svg`,
         pageTitle: 'JavaScript ES6+ — El Lenguaje de la Web',
-        path: 'stack/javascript-page',
+        path: 'demos/frontend/javascript',
         components: {
             "#layoutHeader": layoutHeader,
             "#btnNavbar": btnNavbar,

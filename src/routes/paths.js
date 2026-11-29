@@ -35,4 +35,5 @@ export const paths = {
     markdownShikiHtml: `${base}/app/markdown-shiki`,
     pluginsSource: `${base}/src/plugins`,
     jquerySpaCorePlugins: `${base}/packages/jquery-spa-core/src/plugins`,
+    vanillaSpaCoreSrc: `${base}/packages/vanilla-spa-core/src`,
 }
