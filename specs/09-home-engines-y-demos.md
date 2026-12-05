@@ -2,7 +2,7 @@
 
 > **Estado:** Implementada (pendiente de commits del usuario)
 > **Depende de:** SPEC 08 (`specs/08-scope-npm-y-motor.md`)
-> **Referencia:** `references/plan-home-engines-y-demos.md`, `workflow/2026-11-29-prompts.txt` (Tareas de Maquetación)
+> **Referencia:** `references/plan/plan-home-engines-y-demos.md`, `workflow/2026-11-29-prompts.txt` (Tareas de Maquetación)
 > **Fecha:** 2026-11-29
 > **Objetivo:** Convertir la home en una introducción al proyecto, añadir las páginas de los dos motores y agrupar las demos bajo `demos/frontend/*` y `demos/backend/*`, con navbar y footer organizados por grupos.
 
@@ -49,7 +49,7 @@ La home actual describe solo el plugin jQuery v5, y las 11 demos cuelgan de `sta
 
 ## Plan de implementación
 
-1. Rama `feat/home-engines-and-demos-routes`, esta spec, `odd/tasks/09-home-engines-y-demos.md` y `references/plan-home-engines-y-demos.md`.
+1. Rama `feat/home-engines-and-demos-routes`, esta spec, `odd/tasks/09-home-engines-y-demos.md` y `references/plan/plan-home-engines-y-demos.md`.
 2. Rutas: `path` de las 11 demos y comprobación de coincidencia manifiesto/módulo.
 3. Páginas `engine/*` y regeneración de `src/markdown-shiki/` con `pnpm code-highlight`.
 4. Home como introducción, sin el bloque Markdown del plugin.

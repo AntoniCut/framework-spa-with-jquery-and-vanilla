@@ -16,7 +16,7 @@ Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (
 | `dist/` | Build de producción. No se edita a mano |
 | `src/markdown-shiki/` | HTML generado por `pnpm code-highlight`. Se regenera, no se reescribe |
 | `packages/jquery-spa-core/src/libs/`, vendors `*.min.js` en el core | Vendors del core. No se reformatean ni se comentan |
-| `specs/`, `odd/tasks/`, `references/` | Specs, seguimiento ODD y planes. Se versionan y se actualizan al cambiar la funcionalidad que describen |
+| `specs/`, `odd/tasks/`, `references/plan/` | Specs, seguimiento ODD y planes. Se versionan y se actualizan al cambiar la funcionalidad que describen |
 | `prompts/`, `workflow/` | Notas locales (ignoradas por git). No forman parte del producto |
 
 Tras tocar `src/`, el navegador lee `app/`. Hay que correr `pnpm refresh` o tener `pnpm dev` en marcha para ver el cambio.

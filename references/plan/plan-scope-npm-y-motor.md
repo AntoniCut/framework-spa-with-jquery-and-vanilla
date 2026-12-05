@@ -25,7 +25,7 @@ Commit: `chore: rename packages to @antonydevtech and jquery-spa-core`
 - `git mv packages/jq-spa-core packages/jquery-spa-core`.
 - `name` y dependencias en los cinco `packages/*/package.json`, `package.json` y `pnpm-workspace.yaml`. Después `pnpm install` para reescribir `pnpm-lock.yaml`.
 - Rutas e import maps: `spa.config.js`, `spa.config.js.example`, `index.html`, `jsconfig.json`, `gulpfile.js`, tipos y tareas de `spa-build`, imports de `src/engines/jquery/`.
-- Docs que citan el nombre viejo: `AGENTS.md`, `README.md`, `specs/`, `references/`, `odd/tasks/`. `app/`, `dist/` y el HTML de `src/markdown-shiki/` no se editan a mano.
+- Docs que citan el nombre viejo: `AGENTS.md`, `README.md`, `specs/`, `references/plan/`, `odd/tasks/`. `app/`, `dist/` y el HTML de `src/markdown-shiki/` no se editan a mano.
 
 ## Corte 2 — motor
 

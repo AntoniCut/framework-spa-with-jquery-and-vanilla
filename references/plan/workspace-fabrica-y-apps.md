@@ -25,7 +25,7 @@ framework-spa-with-jquery-and-vanilla/            # raíz del workspace (fábric
 ├── .gitignore                                   # apps/*/app, apps/*/dist, apps/*/src/markdown-shiki
 ├── AGENTS.md
 ├── README.md                                    # qué es la fábrica y cómo se usan las apps
-├── references/                                  # notas y propuestas de arquitectura
+├── references/plan/                             # notas y propuestas de arquitectura
 │   └── workspace-fabrica-y-apps.md
 ├── types/                                       # tipos de dominio compartidos (Route, RouteManifest...)
 │

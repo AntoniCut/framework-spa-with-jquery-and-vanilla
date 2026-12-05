@@ -2,7 +2,7 @@
 
 > **Estado:** Implementada, pendiente de commit del usuario
 > **Depende de:** SPEC 07 (`specs/07-selector-de-motor.md`)
-> **Referencia:** `references/plan-scope-npm-y-motor.md`, `spa.config.js`, `packages/spa-server/src/engine-shell.js`
+> **Referencia:** `references/plan/plan-scope-npm-y-motor.md`, `spa.config.js`, `packages/spa-server/src/engine-shell.js`
 > **Fecha:** 2026-11-29
 > **Objetivo:** Publicar el workspace bajo el scope `@antonydevtech`, llamar al motor jQuery `jquery-spa-core`, y elegir el motor con `SPA_ENGINE` por encima de `spa.config.js`.
 
@@ -20,7 +20,7 @@ Los cinco paquetes siguen en `"private": true` y el `name` local es `@antonydev/
 - Tipos `JquerySpaCoreStartOptions` y `SpaBuildPathsJquerySpaCore`. Archivos `jquery-spa-core-start.d.js` y `jquery-spa-core-package.d.ts`.
 - `SPA_ENGINE` en `.env`. Si el valor, ya recortado, no está vacío, gana. Si falta o está vacío, manda `spa.config.js` → `engine`. Otro valor falla al cargar gulp o el dev server.
 - Un solo helper, `resolveConfiguredEngine()`, en `packages/spa-server/src/engine-shell.js`, usado por `build-paths.js` y `dev-server.js`.
-- Docs vivas: `AGENTS.md`, `README.md`, `spa.config.js.example`, `.env.example`, `specs/`, `references/`, `odd/tasks/`.
+- Docs vivas: `AGENTS.md`, `README.md`, `spa.config.js.example`, `.env.example`, `specs/`, `references/plan/`, `odd/tasks/`.
 
 **Fuera de alcance:**
 
@@ -46,7 +46,7 @@ resolveConfiguredEngine(configEngine)
 
 ## Plan de implementación
 
-1. Rama `chore/antonydevtech-scope-and-spa-engine`, esta spec, `odd/tasks/08-scope-npm-y-motor.md` y `references/plan-scope-npm-y-motor.md`.
+1. Rama `chore/antonydevtech-scope-and-spa-engine`, esta spec, `odd/tasks/08-scope-npm-y-motor.md` y `references/plan/plan-scope-npm-y-motor.md`.
 2. Renombrar carpeta, scope, import maps, claves y docs. `pnpm install` reescribe el lockfile.
 3. `resolveConfiguredEngine` y documentación de `SPA_ENGINE`.
 
@@ -83,6 +83,6 @@ El commit lo hace el usuario, un corte por funcionalidad.
 
 ## Qué **no** entra en esta spec
 
-- La publicación npm de `spa-loading-effect` (sigue en `references/publicar-spa-loading-effect-en-npm.md`).
+- La publicación npm de `spa-loading-effect` (sigue en `references/plan/publicar-spa-loading-effect-en-npm.md`).
 - Modularizar `actionNavbar()` o `changeThemesJQueryUI()`.
 - Un wizard `npx` de creación de proyecto.

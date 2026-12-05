@@ -7,7 +7,7 @@ Spec: `specs/09-home-engines-y-demos.md`. Seguimiento: `odd/tasks/09-home-engine
 ## Decisiones ya tomadas
 
 - Las páginas `stack/*` cambian **solo la URL** (`path` en `src/routes/route-manifest.js` y en cada `src/routes/route-*.js`). Carpetas, ids (`htmlPage`, ...) y nombres de archivo no se tocan.
-- Rama, spec y commits siguen el flujo del usuario: rama nueva, spec en `specs/`, plan en `references/`, el agente da nombre de commit y de PR, el usuario commitea.
+- Rama, spec y commits siguen el flujo del usuario: rama nueva, spec en `specs/`, plan en `references/plan/`, el agente da nombre de commit y de PR, el usuario commitea.
 
 ## Supuestos
 

@@ -1,0 +1,42 @@
+# ODD — SPEC 10 API jquery-and-vanilla-node-api
+
+Objetivo, alcance y criterios: `specs/10-jquery-and-vanilla-node-api.md` (fuente de verdad, no se copia aquí).
+Rama: `feat/jquery-and-vanilla-node-api` (desde `main`). Entrega: una PR, commits del usuario. Verificación: tests `node:test`, `curl` en 3300, demos en `pnpm dev`, `pnpm code-highlight` y `pnpm build`.
+
+## Specs
+
+- S1 — Renombrar `api/` a `jquery-and-vanilla-node-api` y publicar el runtime en el puerto 3300 con service y path nuevos. El `jquery-node` legado del 3200 queda intacto.
+- S2 — Mantener el contrato actual de `/health`, `/mysql/query` y `/tasks`, con una sola instancia para los dos motores.
+- S3 — Extraer `createApp()` y cubrir health, tasks, validación de MySQL, 405 y JSON inválido con `node:test`.
+- S4 — Actualizar la infraestructura de este repo al 3300 (unit, provision, nginx, `deploy.sh` local) y conservar la del `jquery-node` legado.
+- S5 — Actualizar docs vivas, copias de las demos y Shiki; mover los planes a `references/plan/`.
+
+## Tasks
+
+- [x] T1 — S1, S2 — inline — rama, spec, ODD, plan y movimiento de planes. Rama `feat/jquery-and-vanilla-node-api` desde `main` limpio. `specs/10-jquery-and-vanilla-node-api.md`, `odd/tasks/10-jquery-and-vanilla-node-api.md` y `references/plan/10-jquery-and-vanilla-node-api.md` creados. Los cuatro planes movidos a `references/plan/`; enlaces de `AGENTS.md`, `README.md`, specs 08/09, `odd/tasks/08` y los planes actualizados. `git diff --check` limpio. Sin commit.
+- [ ] T2 — S1, S2 — inline — paquete, `app.js`, `server.js`, health y `.env.example`.
+- [ ] T3 — S3 — inline — tests y scripts.
+- [ ] T4 — S4 — inline — unit, provision, nginx y `deploy.sh`.
+- [ ] T5 — S5 — inline — docs, Shiki y verificación final.
+
+## Log
+
+- L1 (2026-12-05, pedido original, verbatim):
+
+```text
+-  Necesito crear una API que consuma mi proyecto para asi no utilizar las de:
+   -  javascript-node-api
+   -  jquery-node-api
+-  la api se va a llamar jquery-and-vanilla-node-api.
+-  Utiliza la metodologia ODD.
+-  crear las specs dentro de la carpeta specs.
+-  Siempre crear una rama.
+-  decir el nombre del commit y nombre y descripcion de la PR, cuando termines la implementación.
+-  cuando termines una funcionalidad me dices el nombre del commit, yo reviso el diff y commiteo.
+-  crea una carpeta en references/ llamada plan/ donde se meten todos los planes de este proyecto.
+-  ante cualquier duda,, o implementación de riesgo, PREGUNTAME !!!.
+-  Cuidado de, exponer secretos, variables de entorno, etc.
+```
+
+- L2 (2026-12-05, decisiones): evolucionar `api/`; mismo contrato; puerto 3300; solo este repo con `jquery_mis_plugins_spa`; nginx del subdominio a 3300; tests con `node:test`; conservar infra legada; mover todos los planes a `references/plan/`.
+- L3 (2026-12-05, artefactos): rama `feat/jquery-and-vanilla-node-api` creada desde `main` limpio. Spec, ODD y plan 10 escritos; los cuatro planes movidos con `git mv` a `references/plan/` y los enlaces actualizados. `git diff --check` sin errores. Sin commit; el usuario revisa y commitea.

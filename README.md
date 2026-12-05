@@ -299,9 +299,9 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── docker/mysql/init/                # SQL del primer arranque del contenedor local
 ├── docker-compose.yml                # MySQL 8.4 local, puerto 3307
 ├── types/                            # Tipos JSDoc del dominio del sitio (rutas, plugin…)
-├── specs/                            # Specs ODD por funcionalidad (01..09)
+├── specs/                            # Specs ODD por funcionalidad (01..10)
 ├── odd/tasks/                        # Seguimiento de tareas ODD de las funcionalidades grandes
-├── references/                       # Planes y guías (publicar en npm, home y motores, scope npm)
+├── references/plan/                  # Planes y guías (publicar en npm, home y motores, scope npm)
 ├── api/                              # Runtime Node de producción (health, MySQL, tareas)
 ├── infra/                            # systemd, nginx (subdominio mis-frameworks-spa) y provision del API
 ├── packages/spa-server/              # @antonydevtech/spa-server: dev, preview y SITE_BASE
