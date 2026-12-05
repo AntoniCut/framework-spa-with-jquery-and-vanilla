@@ -10,7 +10,7 @@
 
 El monorepo ya empaqueta el motor jQuery (`jquery-spa-core`); el motor vanilla vive duplicado en JS-SPA-V5 y no se puede reutilizar. `src/routes/` es compartido por ambos motores: la única entrada específica de jQuery es `libs` (módulos jQuery UI). El motor vanilla debe ignorarla; el soporte de librerías vanilla va en otra spec.
 
-El `workflow/2026-11-28-js-spa-v5-pendiente.md` solo documenta el artefacto `.deploy-api/` y el paquete `javascript-node-api` de JS-SPA-V5. No define el motor vanilla ni el API de este repo (`jquery-node-api`).
+El `workflow/2026-11-28-js-spa-v5-pendiente.md` solo documenta el artefacto `.deploy-api/` y el paquete `javascript-node-api` de JS-SPA-V5. No define el motor vanilla ni el API de este repo (`jquery-and-vanilla-node-api`).
 
 ## Alcance
 

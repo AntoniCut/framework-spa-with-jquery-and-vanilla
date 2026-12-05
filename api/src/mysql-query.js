@@ -360,7 +360,7 @@ const handleHealth = (req, res) => {
     //  -----  responder estado, uptime y fecha actual  -----
     res.json({
         ok: true,
-        service: 'jquery-node-api',
+        service: 'jquery-and-vanilla-node-api',
         uptime: process.uptime(),
         timestamp: new Date().toISOString(),
     });

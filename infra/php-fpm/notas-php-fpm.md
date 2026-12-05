@@ -25,7 +25,9 @@ configuración de pool: es la checklist que evita el fallo clásico de
 
 En producción esas variables viven en el `.env` del directorio del sitio
 y las carga `src/services/load-env.php` subiendo carpetas. El mismo archivo
-se copia a `/opt/jquery-node-api/.env` para el proceso Node.
+se copia a `/opt/jquery-and-vanilla-node-api/.env` para el proceso Node nuevo.
+El `jquery-node` legado del sitio v5 conserva su propio `.env` en
+`/opt/jquery-node-api/.env`.
 
 ## Puerto de producción
 

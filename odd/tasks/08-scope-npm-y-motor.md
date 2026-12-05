@@ -7,7 +7,7 @@ Rama: `chore/antonydevtech-scope-and-spa-engine` (desde `main`). Entrega: una PR
 
 - S1 — Scope `@antonydevtech` en los cinco paquetes y en cada import, import map y dependencia `workspace:*`.
 - S2 — `jq-spa-core` pasa a `jquery-spa-core` (carpeta, runtime `app/framework/jquery-spa-core`, claves y tarea gulp). `vanilla-spa-core` conserva el nombre.
-- S3 — Docs vivas (`AGENTS.md`, `README.md`, `specs/`, `references/`, `odd/tasks/`) y `pnpm-lock.yaml` alineados. `app/` y `dist/` salen de `pnpm refresh`, no se editan a mano.
+- S3 — Docs vivas (`AGENTS.md`, `README.md`, `specs/`, `references/plan/`, `odd/tasks/`) y `pnpm-lock.yaml` alineados. `app/` y `dist/` salen de `pnpm refresh`, no se editan a mano.
 - S4 — `SPA_ENGINE` gana sobre `spa.config.js` → `engine` cuando tiene valor. Vacía o ausente: manda el config. Valor inválido: `engine inválido` nombrando `SPA_ENGINE` y `spa.config.js`.
 - S5 — `resolveConfiguredEngine()` es el único sitio que aplica esa regla, desde `build-paths.js` y `dev-server.js`.
 - S6 — `.env.example` documenta `SPA_ENGINE` comentada. El `.env` local no se toca.

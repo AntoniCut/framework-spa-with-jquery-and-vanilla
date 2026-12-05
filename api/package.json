@@ -1,12 +1,13 @@
 {
-  "name": "jquery-node-api",
+  "name": "jquery-and-vanilla-node-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Runtime Node de producción del API de jquery.antonydev.tech",
+  "description": "Runtime Node de producción del API para los motores jQuery y vanilla",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js"
+    "start": "node src/server.js",
+    "test": "node --test test/api.test.js"
   },
   "license": "ISC",
   "engines": {
