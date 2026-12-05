@@ -16,7 +16,7 @@ Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (
 | `dist/` | Build de producción. No se edita a mano |
 | `src/markdown-shiki/` | HTML generado por `pnpm code-highlight`. Se regenera, no se reescribe |
 | `packages/jquery-spa-core/src/libs/`, vendors `*.min.js` en el core | Vendors del core. No se reformatean ni se comentan |
-| `specs/`, `odd/tasks/`, `references/plan/` | Specs, seguimiento ODD y planes. Se versionan y se actualizan al cambiar la funcionalidad que describen |
+| `specs/`, `odd/tasks/`, `references/plan/`, `references/env-files.md` | Specs, seguimiento ODD, planes y guía de variables de entorno. Se versionan y se actualizan al cambiar la funcionalidad que describen |
 | `prompts/`, `workflow/` | Notas locales (ignoradas por git). No forman parte del producto |
 
 Tras tocar `src/`, el navegador lee `app/`. Hay que correr `pnpm refresh` o tener `pnpm dev` en marcha para ver el cambio.
@@ -40,7 +40,7 @@ El prefijo público vive en `.env` como `SITE_BASE` (plantilla en `.env.example`
 
 ## Infra y Nginx
 
-- **Framework (este repo):** `infra/nginx/mis-frameworks-spa.antonydev.tech.conf` y `mis-frameworks-spa.antonydev.tech-api.conf` (`/framework-spa-with-jquery-and-vanilla/api/` → `127.0.0.1:3200`). Web root en el VPS: `/var/www/mis-frameworks-spa.antonydev.tech`; el build de este demo va en la subcarpeta `framework-spa-with-jquery-and-vanilla/`.
+- **Framework (este repo):** `infra/nginx/mis-frameworks-spa.antonydev.tech.conf` y `mis-frameworks-spa.antonydev.tech-api.conf` (`/framework-spa-with-jquery-and-vanilla/api/` → `127.0.0.1:3300`). El `3200` queda para el `jquery-node` legado del sitio v5. Web root en el VPS: `/var/www/mis-frameworks-spa.antonydev.tech`; el build de este demo va en la subcarpeta `framework-spa-with-jquery-and-vanilla/`.
 - **`jquery.antonydev.tech.conf`** en `infra/nginx/` es referencia del **otro dominio** (Astro, v4, udemy, escuelait). No despliega este framework; no borrarlo si ese sitio sigue en el mismo VPS.
 - No versionar fragmentos nginx obsoletos bajo path largo en `jquery.antonydev.tech`; el API del demo va solo en el subdominio.
 
@@ -78,14 +78,14 @@ Los tipos del **proyecto** están en `types/route.d.js`, `types/route-manifest.d
 
 La página `demos/backend/php-con-mysql` hace `POST` a `app/services/mysql/query.php`. Ese PHP está en `src/services/mysql/query.php` y Gulp lo copia a `app/services/` y luego a `dist/`. El navegador lo pide igual en `pnpm dev` y en Nginx.
 
-La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo al `<base>`. El handler vive en `api/src/mysql-query.js` y exporta `createApiRouter()`. `packages/spa-server/src/dev-server.js` (import dinámico desde `api/`) y el proceso de producción (`api/src/server.js`, puerto `3200`) montan ese router junto con `api/src/tasks-router.js`. `pnpm preview` no lo monta.
+La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo al `<base>`. El handler vive en `api/src/mysql-query.js` y exporta `createApiRouter()`. `packages/spa-server/src/dev-server.js` (import dinámico desde `api/`) y el proceso de producción (`api/src/server.js`, puerto `3300`) montan ese router junto con `api/src/tasks-router.js`. `pnpm preview` no lo monta.
 
 - No cambies el `fetch` de la página PHP a `api/mysql/query`. Son dos entradas del mismo contrato.
-- En el VPS, el subdominio `mis-frameworks-spa.antonydev.tech` incluye `infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf` como `location ^~ /framework-spa-with-jquery-and-vanilla/api/` hacia `127.0.0.1:3200`. Con el `SITE_BASE` de este demo, las páginas piden `api/...` relativo al `<base>`. Sin ese proceso, el `POST` cae en `index.html` y responde 405 con HTML.
+- En el VPS, el subdominio `mis-frameworks-spa.antonydev.tech` incluye `infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf` como `location ^~ /framework-spa-with-jquery-and-vanilla/api/` hacia `127.0.0.1:3300`. El `3200` queda para el `jquery-node` legado. Con el `SITE_BASE` de este demo, las páginas piden `api/...` relativo al `<base>`. Sin ese proceso, el `POST` cae en `index.html` y responde 405 con HTML.
 - La validación de solo lectura vive en el PHP y en `api/src/mysql-query.js`. Si tocas uno, deja el mismo contrato JSON (`ok`, `message`, `columns`, `rows`) o las páginas divergen.
 - `src/services/load-env.php` sube directorios hasta encontrar `.env`. En producción ese archivo está junto al `index.html`, no dentro de `app/`.
 - Local: Docker, `MYSQL_PORT=3307`, base `jquery_mis_plugins_spa`, archivo `.env`.
-- VPS: el MySQL del sistema en el puerto **3306**, la misma base y el usuario `jquery_user` del curso. Las credenciales van en `.env.production`. La plantilla versionada es `.env.production.example`. `deploy.sh` lo sube como `.env` con modo `640` y grupo `www-data`, al web root de PHP y a `/opt/jquery-node-api/.env`. Sin ese grupo, PHP-FPM no lo lee y conecta al 3307 (`Connection refused`).
+- VPS: el MySQL del sistema en el puerto **3306**, la misma base y el usuario `jquery_user` del curso. Las credenciales van en `.env.production`. La plantilla versionada es `.env.production.example`. `deploy.sh` lo sube como `.env` con modo `640` y grupo `www-data`, al web root de PHP y a `/opt/jquery-and-vanilla-node-api/.env`. El `jquery-node` legado del sitio v5 conserva `/opt/jquery-node-api/.env`. Sin ese grupo, PHP-FPM no lo lee y conecta al 3307 (`Connection refused`).
 - No uses la base `jquery_escuelait_classicmodels` para esta página.
 
 ### Dependencias de `api/`
@@ -95,13 +95,13 @@ La página `demos/backend/node-mysql` hace `POST` a `api/mysql/query`, relativo 
 - `pnpm install` en la raíz cubre las dos zonas: hay un único `pnpm-lock.yaml` versionado.
 - `allowBuilds` del workspace deja correr los scripts de `sharp` y `@parcel/watcher`. pnpm 10+ los bloquea por defecto y sin ellos falla el build.
 - La versión de Node está fijada en `.nvmrc` (`24.22.3`, la misma del VPS) y declarada en `engines` de los dos `package.json`. Con nvm, `nvm use` la toma del archivo; `pnpm` lo resuelve corepack desde `packageManager`.
-- El proceso de producción no instala nada: `deploy.sh` arma el artefacto con `pnpm --filter jquery-node-api deploy .deploy-api --prod` y sube ese directorio, `node_modules` incluido.
+- El proceso de producción no instala nada: `deploy.sh` arma el artefacto con `pnpm --filter jquery-and-vanilla-node-api deploy .deploy-api --prod` y sube ese directorio, `node_modules` incluido.
 
 ## Demos PHP y Express
 
 `demos/backend/php` hace `POST` a `app/services/php/validate.php` (`src/services/php/validate.php`). Gulp lo copia igual que el PHP de MySQL. No usa `.env` ni la base.
 
-`demos/backend/node-express` hace `GET`, `POST` y `DELETE` a `api/tasks`, relativo al `<base>`. El router está en `api/src/tasks-router.js`. `packages/spa-server/src/dev-server.js` lo monta en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). En producción lo sirve `jquery-node` detrás del fragmento nginx del subdominio. Preview no ejecuta ese proceso: la página tiene que mostrar el fallo en el DOM.
+`demos/backend/node-express` hace `GET`, `POST` y `DELETE` a `api/tasks`, relativo al `<base>`. El router está en `api/src/tasks-router.js`. `packages/spa-server/src/dev-server.js` lo monta en `{SITE_BASE}/api` (con `SITE_BASE` vacío, `/api`). En producción lo sirve `jquery-and-vanilla-node` detrás del fragmento nginx del subdominio. Preview no ejecuta ese proceso: la página tiene que mostrar el fallo en el DOM.
 
 ## Convenciones de código
 
@@ -132,6 +132,7 @@ pnpm stop:dev
 pnpm refresh      # regenera app/ sin quedar a la escucha
 pnpm code-highlight
 pnpm build
+pnpm test         # tests de integración del API (node:test)
 pnpm preview      # sirve dist/ en :8765 y abre el navegador
 ```
 

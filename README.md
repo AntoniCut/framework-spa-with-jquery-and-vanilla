@@ -96,12 +96,13 @@ pnpm install
 | `pnpm code-highlight` | Genera los bloques HTML de Shiki en `src/markdown-shiki/` |
 | `pnpm convert-images` | Convierte las capturas PNG de `src/assets/img/clase-*` a AVIF |
 | `pnpm build` | Limpia `dist/`, `app/` y markdown-shiki, regenera `app/` y minifica a `dist/` |
+| `pnpm test` | Ejecuta los tests de integración del API con `node:test` |
 | `pnpm preview` | Sirve `dist/` en local y abre el navegador. El puerto de `.env` es el de partida |
 | `pnpm add:ts-nocheck` | Añade `// @ts-nocheck` a los JS de desarrollo que lo necesiten |
 
 ### Variables de entorno
 
-Los `.env` con secretos no se versionan (`.gitignore` ignora `.env` y `.env.*`). Sí se versionan `.env.example` y `.env.production.example`.
+Los `.env` con secretos no se versionan (`.gitignore` ignora `.env` y `.env.*`). Sí se versionan `.env.example` y `.env.production.example`. La guía completa de archivos, precedencia y despliegue está en `references/env-files.md`.
 
 El servidor de desarrollo lee la base, los puertos de partida y el watch desde `.env`:
 
@@ -126,7 +127,7 @@ MYSQL_PASSWORD=
 MYSQL_DATABASE=jquery_mis_plugins_spa
 ```
 
-Producción usa otro archivo, `.env.production`. La plantilla versionada es `.env.production.example`: mismas claves `MYSQL_*`, más `API_HOST` y `API_PORT` (`3200`), con el MySQL del VPS en el **3306**, no el 3307 de Docker. `deploy.sh` copia ese archivo al VPS con el nombre `.env`, al web root de PHP y a `/opt/jquery-node-api/.env`.
+Producción usa otro archivo, `.env.production`. La plantilla versionada es `.env.production.example`: mismas claves `MYSQL_*`, más `API_HOST` y `API_PORT` (`3300`), con el MySQL del VPS en el **3306**, no el 3307 de Docker. `deploy.sh` copia ese archivo al VPS con el nombre `.env`, al web root de PHP y a `/opt/jquery-and-vanilla-node-api/.env`. El `jquery-node` legado del sitio v5 conserva su propio `.env` en `/opt/jquery-node-api/.env`.
 
 ---
 
@@ -302,7 +303,8 @@ framework-spa-with-jquery-and-vanilla-js-ts/
 ├── specs/                            # Specs ODD por funcionalidad (01..10)
 ├── odd/tasks/                        # Seguimiento de tareas ODD de las funcionalidades grandes
 ├── references/plan/                  # Planes y guías (publicar en npm, home y motores, scope npm)
-├── api/                              # Runtime Node de producción (health, MySQL, tareas)
+├── references/env-files.md           # Guía de variables de entorno y archivos .env
+├── api/                              # Runtime Node unificado (health, MySQL, tareas)
 ├── infra/                            # systemd, nginx (subdominio mis-frameworks-spa) y provision del API
 ├── packages/spa-server/              # @antonydevtech/spa-server: dev, preview y SITE_BASE
 ├── packages/spa-build/               # @antonydevtech/spa-build: Gulp, Shiki, types/
@@ -334,7 +336,7 @@ La página `demos/backend/php-con-mysql` no abre MySQL desde el navegador. El fo
 
 `demos/backend/php` hace `POST` a `app/services/php/validate.php`. Ese PHP no usa base de datos y responde igual en `pnpm dev`, en preview y en el VPS.
 
-`demos/backend/node-express` consume `api/tasks` y `demos/backend/node-mysql` consume `api/mysql/query`, ambos relativos al `<base>`. Los routers viven en `api/src/` y los monta `pnpm dev` en `/api` (con `SITE_BASE` vacío). El mismo proceso, en `127.0.0.1:3200`, lo levanta systemd (`jquery-node`) en el VPS. Nginx en `mis-frameworks-spa.antonydev.tech` proxya `/api/` hacia ese puerto (`infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf`). `pnpm preview` no monta `/api`: esas páginas muestran el fallo en el DOM.
+`demos/backend/node-express` consume `api/tasks` y `demos/backend/node-mysql` consume `api/mysql/query`, ambos relativos al `<base>`. Los routers viven en `api/src/` y los monta `pnpm dev` en `/api` (con `SITE_BASE` vacío). El mismo proceso, en `127.0.0.1:3300`, lo levanta systemd (`jquery-and-vanilla-node`) en el VPS. Nginx en `mis-frameworks-spa.antonydev.tech` proxya `/api/` hacia ese puerto (`infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf`). El `jquery-node` legado del sitio v5 sigue en `127.0.0.1:3200`. `pnpm preview` no monta `/api`: esas páginas muestran el fallo en el DOM.
 
 Ese PHP es el mismo en desarrollo y en el VPS. Sin el proceso Node, un `POST` a `api/mysql/query` cae en `index.html` y responde **405** con HTML.
 
@@ -365,8 +367,10 @@ La base del curso, `jquery_escuelait_classicmodels`, no se usa aquí. En el VPS 
 `deploy.sh` está en `.gitignore` (IP y rutas del VPS) y no forma parte del repositorio. Hace tres pasos:
 
 1. `pnpm run build` (con `SITE_BASE=/framework-spa-with-jquery-and-vanilla` en `.env`) y sube `dist/` a `/var/www/mis-frameworks-spa.antonydev.tech/framework-spa-with-jquery-and-vanilla/`. El `rsync --delete` excluye `.env` para no borrarlo.
-2. `pnpm --filter jquery-node-api deploy .deploy-api --prod` arma el artefacto del API con sus `node_modules` ya resueltos desde el `pnpm-lock.yaml` del workspace, y lo sube a `/opt/jquery-node-api`. El VPS no ejecuta pnpm: recibe las mismas versiones que se probaron en local.
-3. Si existe `.env.production`, lo sube a esos directorios con el nombre `.env`, modo `640` y grupo `www-data`. Si el archivo no existe, avisa y deja el `.env` remoto como esté. Después reinicia `jquery-node`.
+2. `pnpm --filter jquery-and-vanilla-node-api deploy .deploy-api --prod` arma el artefacto del API con sus `node_modules` ya resueltos desde el `pnpm-lock.yaml` del workspace, y lo sube a `/opt/jquery-and-vanilla-node-api`. El VPS no ejecuta pnpm: recibe las mismas versiones que se probaron en local.
+3. Si existe `.env.production`, lo sube a esos directorios con el nombre `.env`, modo `640` y grupo `www-data`. Si el archivo no existe, avisa y deja el `.env` remoto como esté. Después reinicia `jquery-and-vanilla-node`; el `jquery-node` legado del sitio v5 no se toca.
+
+Antes del primer deploy hay que ejecutar `bash infra/provision/provision-jquery-and-vanilla-node-api.sh` y verificar `curl http://127.0.0.1:3300/health`. El provision del `jquery-node` legado queda como referencia y no se ejecuta para este API.
 
 PHP-FPM corre como `www-data`. Con dueño `root:root` no puede leer el `.env`, ignora `MYSQL_PORT=3306` y prueba el **3307**. En el VPS nadie escucha ahí y MySQL responde `Connection refused`.
 

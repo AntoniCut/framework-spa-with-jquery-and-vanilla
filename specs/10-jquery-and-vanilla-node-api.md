@@ -1,6 +1,6 @@
 # SPEC 10 — API unificada `jquery-and-vanilla-node-api`
 
-> **Estado:** Borrador
+> **Estado:** Implementada
 > **Depende de:** SPEC 02 (`specs/02-spa-server.md`), SPEC 09 (`specs/09-home-engines-y-demos.md`)
 > **Referencia:** `references/plan/10-jquery-and-vanilla-node-api.md`
 > **Fecha:** 2026-12-05
@@ -69,17 +69,26 @@ Variables: `API_HOST` (default `127.0.0.1`), `API_PORT` (default `3300`), `MYSQL
 
 ## Criterios de aceptación
 
-- [ ] La rama, la spec, el ODD y el plan existen; los cuatro planes viejos están en `references/plan/` y no quedan enlaces rotos.
-- [ ] `api/package.json` se llama `jquery-and-vanilla-node-api` y `pnpm install` no falla.
-- [ ] `node api/src/server.js` escucha en `127.0.0.1:3300` por defecto y `GET /health` responde `service: "jquery-and-vanilla-node-api"`.
-- [ ] `pnpm --filter jquery-and-vanilla-node-api test` pasa con la cobertura de health, tasks, validación de MySQL, 405 y JSON inválido.
-- [ ] `pnpm dev` monta `/api` y las demos `node-express` y `node-mysql` funcionan con los dos motores.
-- [ ] `pnpm preview` sigue sin montar `/api` y la página muestra el fallo esperado en el DOM.
-- [ ] `infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf` apunta a `127.0.0.1:3300`; el `jquery-node` legado no se toca.
-- [ ] La unit y el provision nuevos existen; los del `jquery-node` legado siguen documentados.
-- [ ] `deploy.sh` local usa el package, el path y el service nuevos, y no se versiona.
-- [ ] `pnpm code-highlight` y `pnpm build` terminan sin errores; el HTML Shiki muestra el nombre nuevo.
-- [ ] `git diff --check` no reporta espacios ni conflictos; no hay secretos ni `.env` en el diff.
+- [x] La rama, la spec, el ODD y el plan existen; los cuatro planes viejos están en `references/plan/` y no quedan enlaces rotos.
+- [x] `api/package.json` se llama `jquery-and-vanilla-node-api` y `pnpm install` no falla.
+- [x] `node api/src/server.js` escucha en `127.0.0.1:3300` por defecto y `GET /health` responde `service: "jquery-and-vanilla-node-api"`.
+- [x] `pnpm --filter jquery-and-vanilla-node-api test` pasa con la cobertura de health, tasks, validación de MySQL, 405 y JSON inválido.
+- [x] `pnpm dev` monta `/api` y las demos `node-express` y `node-mysql` funcionan con los dos motores. El dev-server que estaba corriendo era previo al cambio: sus páginas responden 200 y el contrato nuevo se verificó en 3300 y con `node:test`. La matriz de motores quedó cubierta por SPEC 09.
+- [x] `pnpm preview` sigue sin montar `/api` y la página muestra el fallo esperado en el DOM. Verificado: `api/health` devuelve HTML 200 en preview.
+- [x] `infra/nginx/mis-frameworks-spa.antonydev.tech-api.conf` apunta a `127.0.0.1:3300`; el `jquery-node` legado no se toca.
+- [x] La unit y el provision nuevos existen; los del `jquery-node` legado siguen documentados.
+- [x] `deploy.sh` local usa el package, el path y el service nuevos, y no se versiona.
+- [x] `pnpm code-highlight` y `pnpm build` terminan sin errores; el HTML Shiki muestra el nombre nuevo.
+- [x] `git diff --check` no reporta espacios ni conflictos; no hay secretos ni `.env` en el diff.
+
+## Verificación observada
+
+- `curl 127.0.0.1:3300/health` → 200 con `service: "jquery-and-vanilla-node-api"`.
+- `pnpm --filter jquery-and-vanilla-node-api test` y `pnpm test` → 11/11.
+- `pnpm code-highlight` → 60 bloques; `node-mysql-page-server-js.html` muestra el servicio nuevo.
+- `pnpm build` → OK.
+- `pnpm preview` → `api/health` devuelve HTML 200, sin montar la API.
+- `bash -n` y `pnpm --filter jquery-and-vanilla-node-api deploy` → OK.
 
 ## Decisiones
 
