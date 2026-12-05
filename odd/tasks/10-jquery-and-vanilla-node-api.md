@@ -14,7 +14,7 @@ Rama: `feat/jquery-and-vanilla-node-api` (desde `main`). Entrega: una PR, commit
 ## Tasks
 
 - [x] T1 — S1, S2 — inline — rama, spec, ODD, plan y movimiento de planes. Rama `feat/jquery-and-vanilla-node-api` desde `main` limpio. `specs/10-jquery-and-vanilla-node-api.md`, `odd/tasks/10-jquery-and-vanilla-node-api.md` y `references/plan/10-jquery-and-vanilla-node-api.md` creados. Los cuatro planes movidos a `references/plan/`; enlaces de `AGENTS.md`, `README.md`, specs 08/09, `odd/tasks/08` y los planes actualizados. `git diff --check` limpio. Sin commit.
-- [ ] T2 — S1, S2 — inline — paquete, `app.js`, `server.js`, health y `.env.example`.
+- [x] T2 — S1, S2 — inline — paquete, `app.js`, `server.js`, health y `.env.example`. Paquete renombrado, `createApp()` extraído, puerto 3300 y health nuevo. `api/.env.example` con 3300 y el path nuevo. Verificado con `node --check` y `curl` en 3300 (health, tasks y rechazo de SQL de escritura). `pnpm install` sin cambios de lockfile. Sin commit.
 - [ ] T3 — S3 — inline — tests y scripts.
 - [ ] T4 — S4 — inline — unit, provision, nginx y `deploy.sh`.
 - [ ] T5 — S5 — inline — docs, Shiki y verificación final.
@@ -40,3 +40,5 @@ Rama: `feat/jquery-and-vanilla-node-api` (desde `main`). Entrega: una PR, commit
 
 - L2 (2026-12-05, decisiones): evolucionar `api/`; mismo contrato; puerto 3300; solo este repo con `jquery_mis_plugins_spa`; nginx del subdominio a 3300; tests con `node:test`; conservar infra legada; mover todos los planes a `references/plan/`.
 - L3 (2026-12-05, artefactos): rama `feat/jquery-and-vanilla-node-api` creada desde `main` limpio. Spec, ODD y plan 10 escritos; los cuatro planes movidos con `git mv` a `references/plan/` y los enlaces actualizados. `git diff --check` sin errores. Sin commit; el usuario revisa y commitea.
+- L4 (2026-12-05, T2 verificado): `api/package.json` es `jquery-and-vanilla-node-api`; `api/src/app.js` exporta `createApp()`; `server.js` arranca con `createApp()` y el puerto por defecto es 3300; el health responde `jquery-and-vanilla-node-api`. `node --check` OK; `curl` en 3300: health 200, tasks 200 y SQL de escritura 400. `pnpm install` sin cambios de lockfile. `api/.env.example` sigue con 3200 y el path legado: la regla de permisos bloquea la edición de `.env.*`; pendiente de autorización. Sin commit.
+- L5 (2026-12-05, T2 cerrado): el usuario actualizó `api/.env.example` con `API_PORT=3300` y el path `/opt/jquery-and-vanilla-node-api/.env`; la clave sigue siendo un placeholder. T2 queda completo. Sin commit.
