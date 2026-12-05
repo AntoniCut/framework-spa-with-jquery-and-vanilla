@@ -6,6 +6,19 @@ Guía para agentes que editen este repositorio. El README describe el producto; 
 
 Monorepo **framework-spa-with-jquery-and-vanilla-js-ts**: paquetes compartidos (`spa-build`, `spa-server`, `jquery-spa-core`, `spa-loading-effect`) y un sitio demo con el plugin **jQuery SPA with Method Load from jQuery v5**. Sirve de plantilla para futuros SPA jQuery o vanilla que consuman esos paquetes. Un cambio en un paquete, el navbar, el servidor o Gulp afecta a todos los consumidores: mantenlo genérico y no lo ates a una sola vista.
 
+## Forma de trabajo (ODD)
+
+Todo cambio de este repo sigue **ODD (Organic Driven Development)**. El orden es:
+
+1. **Spec primero.** Cada funcionalidad o cambio de comportamiento se define en `specs/NN-slug.md` antes de escribir código. La spec fija objetivo, alcance, criterios de aceptación, decisiones y riesgos.
+2. **Rama siempre.** El trabajo se hace en una rama desde `main` (`feat/...`, `fix/...`, `chore/...`, `docs/...`). `main` se mantiene limpia. Un cambio documental pedido explícitamente puede aplicarse directo en `main`.
+3. **Plan en `references/plan/`.** El plan de implementación de cada funcionalidad vive en `references/plan/NN-slug.md`. Todos los planes de este proyecto se guardan ahí; no se dejan planes sueltos en `references/`.
+4. **Seguimiento ODD.** Las funcionalidades grandes se siguen en `odd/tasks/NN-slug.md`, con specs `S#`, tareas `T#` y un log `L#` con el pedido original, las decisiones y la evidencia.
+5. **Una unidad a la vez.** Cada unidad funcional se implementa y verifica antes de pasar a la siguiente.
+6. **Commit y PR.** Al terminar una unidad, el agente informa el nombre del commit; el usuario revisa el diff y commitea. Al cerrar la implementación, informa también el nombre y la descripción de la PR. Por defecto el agente no commitea, no hace push y no abre la PR: solo lo hace si el usuario lo pide explícitamente.
+7. **Preguntar antes de asumir.** Ante una duda de alcance, producto o una implementación de riesgo, el agente pregunta y espera. No asume credenciales, permisos, despliegues, migraciones ni operaciones destructivas.
+8. **Secretos y entorno.** No se commitean `.env`, `.env.production`, `api/.env`, `deploy.sh` ni credenciales. Los `.example` solo llevan placeholders. No se imprimen secretos en logs, docs, commits ni respuestas. La guía de archivos de entorno está en `references/env-files.md`.
+
 ## Dónde se edita
 
 | Carpeta | Trato |
